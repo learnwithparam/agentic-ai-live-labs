@@ -92,9 +92,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Use the official MCP SDK and keep each server running. Search the tool descriptions, and show the model only the top few.
 
-![Open an MCP door behind the same walls.](../images/canvas/mcp.svg)
+![Open an MCP server with the same rules.](../images/canvas/mcp.svg)
 
-Step through [Open an MCP door behind the same walls](https://canvas.learnwithparam.com/case.html#hcp/38) one part at a time.
+Step through [Open an MCP server with the same rules](https://canvas.learnwithparam.com/case.html#hcp/38) one part at a time.
 
 ## Read the code
 

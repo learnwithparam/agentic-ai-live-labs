@@ -84,9 +84,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Write every tool error for a reader that cannot ask questions. Name the allowed values, and count how often each error appears.
 
-![Retry a failed tool call with the error.](../images/canvas/error-retry.svg)
+![Retry a failed tool call using the error.](../images/canvas/error-retry.svg)
 
-Step through [Retry a failed tool call with the error](https://canvas.learnwithparam.com/case.html#teammates/7) one part at a time.
+Step through [Retry a failed tool call using the error](https://canvas.learnwithparam.com/case.html#teammates/7) one part at a time.
 
 ## Read the code
 

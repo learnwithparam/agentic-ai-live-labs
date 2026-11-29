@@ -80,9 +80,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Write the golden set first, with traps, tricks and any trace a doctor flagged. Score every prompt version on the model you ship, and ship only a higher score. Add an eval each time a bug gets out. Never delete one to make a release pass.
 
-![Turn each failure into a case with a dataset.](../images/canvas/dataset.svg)
+![Turn each failure into a test case.](../images/canvas/dataset.svg)
 
-Step through [Turn each failure into a case with a dataset](https://canvas.learnwithparam.com/case.html#hcp/9) one part at a time.
+Step through [Turn each failure into a test case](https://canvas.learnwithparam.com/case.html#hcp/9) one part at a time.
 
 ![Block a bad change with a release gate.](../images/canvas/release-gate.svg)
 

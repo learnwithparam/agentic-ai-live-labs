@@ -83,9 +83,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Issue a narrow token when Maya signs in, with draft rights and no send. Give each bot its own key. Pass the token on every call, and log the person with each one.
 
-![Hand work over with the asker's access.](../images/canvas/handoff.svg)
+![Hand work over using the asker's access.](../images/canvas/handoff.svg)
 
-Step through [Hand work over with the asker's access](https://canvas.learnwithparam.com/case.html#teammates/26) one part at a time.
+Step through [Hand work over using the asker's access](https://canvas.learnwithparam.com/case.html#teammates/26) one part at a time.
 
 ## Read the code
 

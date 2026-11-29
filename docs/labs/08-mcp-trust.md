@@ -91,9 +91,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Pin the tool text when a person approves it, and alert on any change. Check every outgoing address against a list of allowed domains.
 
-![Open an MCP door behind the same walls.](../images/canvas/mcp.svg)
+![Open an MCP server with the same rules.](../images/canvas/mcp.svg)
 
-Step through [Open an MCP door behind the same walls](https://canvas.learnwithparam.com/case.html#hcp/38) one part at a time.
+Step through [Open an MCP server with the same rules](https://canvas.learnwithparam.com/case.html#hcp/38) one part at a time.
 
 ## Read the code
 
