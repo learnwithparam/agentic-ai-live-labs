@@ -82,6 +82,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 A real agent saves its progress after every step, in a database. Then any worker can pick the job up again. Ask your email service to honour the idempotency key. Then a crash between our two writes is still safe.
 
+![Resume a long job after a crash.](../images/canvas/resume.svg)
+
+Step through [Resume a long job after a crash](https://canvas.learnwithparam.com/case.html#teammates/8) one part at a time.
+
 ## Read the code
 
 Open `labs/21-crash-and-resume.ts`. Read the code from the top. It holds only the lesson.

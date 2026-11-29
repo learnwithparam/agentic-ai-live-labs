@@ -78,6 +78,18 @@ Run `bun run lab agent-loop` with nothing else to pick an example from a menu.
 
 A step is one trip round the loop. A turn is one reply, and it can hold many steps. A real loop stops on four things: steps, time, money, or a repeat call. Start the caps high, then shrink them after a week of traces.
 
+![Ask a model one question.](../images/canvas/model-call.svg)
+
+Step through [Ask a model one question](https://canvas.learnwithparam.com/case.html#hcp/1) one part at a time.
+
+![Let the agent look things up with tools.](../images/canvas/tool-use.svg)
+
+Step through [Let the agent look things up with tools](https://canvas.learnwithparam.com/case.html#hcp/2) one part at a time.
+
+![See why a chatbot cannot do a job.](../images/canvas/chatbot-limits.svg)
+
+Step through [See why a chatbot cannot do a job](https://canvas.learnwithparam.com/case.html#teammates/1) one part at a time.
+
 ## Read the code
 
 Open `labs/01-agent-loop.ts`. Read the code from the top. It holds only the lesson.

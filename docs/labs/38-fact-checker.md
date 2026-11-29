@@ -79,6 +79,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Use a trained claim finder to catch claims that name no drug. Send each blocked sentence to a medical reviewer, and keep the result in the log.
 
+![Check every sentence of a sales email.](../images/canvas/fact-check.svg)
+
+Step through [Check every sentence of a sales email](https://canvas.learnwithparam.com/case.html#hcp/37) one part at a time.
+
 ## Read the code
 
 Open `labs/38-fact-checker.ts`. Read the code from the top. It holds only the lesson.

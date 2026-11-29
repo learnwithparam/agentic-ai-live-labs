@@ -92,6 +92,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Every tool gets a schema, and the sign-in fills in who and where. Real systems use a schema library and the model API's own tool format.
 
+![Let the agent look things up with tools.](../images/canvas/tool-use.svg)
+
+Step through [Let the agent look things up with tools](https://canvas.learnwithparam.com/case.html#hcp/2) one part at a time.
+
+![Give the agent only the tools it needs.](../images/canvas/tool-scope.svg)
+
+Step through [Give the agent only the tools it needs](https://canvas.learnwithparam.com/case.html#hcp/4) one part at a time.
+
 ## Read the code
 
 Open `labs/05-tool-schemas.ts`. Read the code from the top. It holds only the lesson.

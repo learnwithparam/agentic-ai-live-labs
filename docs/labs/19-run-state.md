@@ -84,6 +84,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Keep run records in a database, show them on a board, and alert on a stalled run.
 
+![Keep the review waiting when the server restarts.](../images/canvas/durable-review.svg)
+
+Step through [Keep the review waiting when the server restarts](https://canvas.learnwithparam.com/case.html#hcp/33) one part at a time.
+
+![Resume a long job after a crash.](../images/canvas/resume.svg)
+
+Step through [Resume a long job after a crash](https://canvas.learnwithparam.com/case.html#teammates/8) one part at a time.
+
 ## Read the code
 
 Open `labs/19-run-state.ts`. Read the code from the top. It holds only the lesson.

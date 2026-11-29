@@ -81,6 +81,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Route the sorting to the small model, and check each draft in code. After two failed small tries, route the job to the strong model. Log which tier answered.
 
+![Route each call to the right model.](../images/canvas/model-routing.svg)
+
+Step through [Route each call to the right model](https://canvas.learnwithparam.com/case.html#teammates/15) one part at a time.
+
 ## Read the code
 
 Open `labs/23-model-routing.ts`. Read the code from the top. It holds only the lesson.

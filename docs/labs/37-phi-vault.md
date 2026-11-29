@@ -79,6 +79,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Keep the vault in an encrypted store with its own access list. Let your identity system say who is a reviewer. Never log the real values.
 
+![Hide patient details from the model with a vault.](../images/canvas/vault.svg)
+
+Step through [Hide patient details from the model with a vault](https://canvas.learnwithparam.com/case.html#hcp/28) one part at a time.
+
+![Prove that no patient name reaches the model.](../images/canvas/phi-proof.svg)
+
+Step through [Prove that no patient name reaches the model](https://canvas.learnwithparam.com/case.html#hcp/29) one part at a time.
+
 ## Read the code
 
 Open `labs/37-phi-vault.ts`. Read the code from the top. It holds only the lesson.

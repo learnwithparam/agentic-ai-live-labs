@@ -86,6 +86,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Use your scheduler or a queue, and keep the keys in a database. Alert Maya when a card says failed, or waits too long.
 
+![Catch every event once with a durable inbox.](../images/canvas/durable-inbox.svg)
+
+Step through [Catch every event once with a durable inbox](https://canvas.learnwithparam.com/case.html#teammates/3) one part at a time.
+
+![Wake the teammate on a timer.](../images/canvas/timer.svg)
+
+Step through [Wake the teammate on a timer](https://canvas.learnwithparam.com/case.html#teammates/4) one part at a time.
+
 ## Read the code
 
 Open `labs/35-wakeups-and-board.ts`. Read the code from the top. It holds only the lesson.

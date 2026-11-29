@@ -86,6 +86,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Keep the bounced addresses in a list, so no later run tries them. Add a random wait so many bots do not retry together.
 
+![Retry a failed tool call with the error.](../images/canvas/error-retry.svg)
+
+Step through [Retry a failed tool call with the error](https://canvas.learnwithparam.com/case.html#teammates/7) one part at a time.
+
 ## Read the code
 
 Open `labs/20-tool-failures.ts`. Read the code from the top. It holds only the lesson.

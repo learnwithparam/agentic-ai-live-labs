@@ -84,6 +84,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Give each worker its own result file, so none overwrites another. Set the deadline from how long the team can wait. The merge keeps the parts that came back.
 
+![Run workers side by side.](../images/canvas/parallel-workers.svg)
+
+Step through [Run workers side by side](https://canvas.learnwithparam.com/case.html#teammates/28) one part at a time.
+
 ## Read the code
 
 Open `labs/31-parallel-workers.ts`. Read the code from the top. It holds only the lesson.

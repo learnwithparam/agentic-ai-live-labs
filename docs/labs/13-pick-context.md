@@ -85,6 +85,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Let the model choose with a tool call, and log which sources each answer used.
 
+![Keep only the passages that answer with a rerank.](../images/canvas/rerank.svg)
+
+Step through [Keep only the passages that answer with a rerank](https://canvas.learnwithparam.com/case.html#hcp/18) one part at a time.
+
+![Choose what the model reads with a context budget.](../images/canvas/context-budget.svg)
+
+Step through [Choose what the model reads with a context budget](https://canvas.learnwithparam.com/case.html#teammates/14) one part at a time.
+
 ## Read the code
 
 Open `labs/13-pick-context.ts`. Read the code from the top. It holds only the lesson.

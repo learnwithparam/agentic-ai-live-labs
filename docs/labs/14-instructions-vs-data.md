@@ -87,6 +87,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Stack the layers, because any one can fail. A real guard is a trained model, not a word list. Give the bot the fewest tools, as the gates lab does.
 
+![Never obey orders hidden in an invoice.](../images/canvas/hidden-orders.svg)
+
+Step through [Never obey orders hidden in an invoice](https://canvas.learnwithparam.com/case.html#teammates/9) one part at a time.
+
 ## Read the code
 
 Open `labs/14-instructions-vs-data.ts`. Read the code from the top. It holds only the lesson.

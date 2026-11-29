@@ -84,6 +84,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Save each fact in the brief the moment it is said, not at trim time. Show the brief to the client and let them fix it.
 
+![Shrink a long history so it still fits.](../images/canvas/history-trimming.svg)
+
+Step through [Shrink a long history so it still fits](https://canvas.learnwithparam.com/case.html#teammates/16) one part at a time.
+
 ## Read the code
 
 Open `labs/11-history-trimming.ts`. Read the code from the top. It holds only the lesson.

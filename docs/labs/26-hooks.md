@@ -89,6 +89,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Keep hooks in one list for every tool. Log each block with the hook name. Test a hook by making it crash.
 
+![Ask a person before a risky action.](../images/canvas/human-approval.svg)
+
+Step through [Ask a person before a risky action](https://canvas.learnwithparam.com/case.html#teammates/12) one part at a time.
+
 ## Read the code
 
 Open `labs/26-hooks.ts`. Read the code from the top. It holds only the lesson.

@@ -91,6 +91,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Label with a workflow, because the rules never change. Use one agent where the path changes, such as reproducing a bug. Add an auditor and a person where a bad fix would reach the main branch.
 
+![Give each step to code or the model.](../images/canvas/code-or-model.svg)
+
+Step through [Give each step to code or the model](https://canvas.learnwithparam.com/case.html#hcp/3) one part at a time.
+
+![Read an invoice with a graph you can trace.](../images/canvas/invoice-graph.svg)
+
+Step through [Read an invoice with a graph you can trace](https://canvas.learnwithparam.com/case.html#teammates/6) one part at a time.
+
 ## Read the code
 
 Open `labs/04-shapes.ts`. Read the code from the top. It holds only the lesson.

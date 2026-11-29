@@ -85,6 +85,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Price the worst case before each call. Refuse any call that would pass the run cap or the day cap. Keep the ledger in a shared database, and tell Maya when a cap is hit.
 
+![Send every model call through one gateway.](../images/canvas/ai-gateway.svg)
+
+Step through [Send every model call through one gateway](https://canvas.learnwithparam.com/case.html#hcp/23) one part at a time.
+
+![Stop every run inside clear limits.](../images/canvas/run-limits.svg)
+
+Step through [Stop every run inside clear limits](https://canvas.learnwithparam.com/case.html#teammates/5) one part at a time.
+
 ## Read the code
 
 Open `labs/22-budgets.ts`. Read the code from the top. It holds only the lesson.

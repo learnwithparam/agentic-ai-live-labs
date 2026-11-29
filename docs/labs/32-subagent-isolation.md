@@ -79,6 +79,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Give the helper its own model call and its own tools. Cap the size of the report. Log how much the helper read, so you can see a helper that reads too much.
 
+![Give each helper its own clean context.](../images/canvas/subagent-context.svg)
+
+Step through [Give each helper its own clean context](https://canvas.learnwithparam.com/case.html#teammates/29) one part at a time.
+
 ## Read the code
 
 Open `labs/32-subagent-isolation.ts`. Read the code from the top. It holds only the lesson.

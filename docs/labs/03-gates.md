@@ -95,6 +95,18 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 A real gate saves the run, tells the reviewer by chat card or queue, and then stops. The decision is an event. It wakes the run from its save. Check again at send time, and expire a draft after a day. Log who approved what, and keep the default as no.
 
+![Route each question by its risk.](../images/canvas/risk-routing.svg)
+
+Step through [Route each question by its risk](https://canvas.learnwithparam.com/case.html#hcp/32) one part at a time.
+
+![Sign exactly the reply the reviewer saw.](../images/canvas/signed-reply.svg)
+
+Step through [Sign exactly the reply the reviewer saw](https://canvas.learnwithparam.com/case.html#hcp/34) one part at a time.
+
+![Ask a person before a risky action.](../images/canvas/human-approval.svg)
+
+Step through [Ask a person before a risky action](https://canvas.learnwithparam.com/case.html#teammates/12) one part at a time.
+
 ## Read the code
 
 Open `labs/03-gates.ts`. Read the code from the top. It holds only the lesson.

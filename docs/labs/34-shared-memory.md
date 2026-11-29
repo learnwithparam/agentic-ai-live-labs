@@ -79,6 +79,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Keep memory in a database with the writer on every row. Let Maya delete a poisoned note, and log every read.
 
+![Keep memory as plain notes.](../images/canvas/plain-notes.svg)
+
+Step through [Keep memory as plain notes](https://canvas.learnwithparam.com/case.html#teammates/17) one part at a time.
+
+![Decide what the teammate remembers.](../images/canvas/memory-choice.svg)
+
+Step through [Decide what the teammate remembers](https://canvas.learnwithparam.com/case.html#teammates/19) one part at a time.
+
 ## Read the code
 
 Open `labs/34-shared-memory.ts`. Read the code from the top. It holds only the lesson.

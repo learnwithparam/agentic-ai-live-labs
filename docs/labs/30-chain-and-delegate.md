@@ -86,6 +86,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Run the same chain for every receipt, and hand each to its own worker. Never guess a match. Send what does not fit to Maya, with the reason. Cap how many workers an open ended lead may start.
 
+![Hand work over with the asker's access.](../images/canvas/handoff.svg)
+
+Step through [Hand work over with the asker's access](https://canvas.learnwithparam.com/case.html#teammates/26) one part at a time.
+
 ## Read the code
 
 Open `labs/30-chain-and-delegate.ts`. Read the code from the top. It holds only the lesson.
