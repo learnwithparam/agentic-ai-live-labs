@@ -93,9 +93,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Run the bot in a container with the network off and no secrets. Keep the allow-list and the throwaway copy as well.
 
-![Let the teammate search its notes with a shell.](../images/canvas/shell-search.svg)
+![Let the teammate search its notes with safe commands.](../images/canvas/shell-search.svg)
 
-Step through [Let the teammate search its notes with a shell](https://canvas.learnwithparam.com/case.html#teammates/18) one part at a time.
+Step through [Let the teammate search its notes with safe commands](https://canvas.learnwithparam.com/case.html#teammates/18) one part at a time.
 
 ## Read the code
 

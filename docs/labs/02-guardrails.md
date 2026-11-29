@@ -88,17 +88,17 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Rules catch only the formats we wrote. A name finder can miss a rare name, so a person should review what slips through. Never log the raw note.
 
-![Turn away questions outside medicine with a guardrail.](../images/canvas/guardrail.svg)
+![Refuse off-topic questions with a guardrail.](../images/canvas/guardrail.svg)
 
-Step through [Turn away questions outside medicine with a guardrail](https://canvas.learnwithparam.com/case.html#hcp/27) one part at a time.
+Step through [Refuse off-topic questions with a guardrail](https://canvas.learnwithparam.com/case.html#hcp/27) one part at a time.
 
 ![Check each invoice in plain code before it posts.](../images/canvas/code-check.svg)
 
 Step through [Check each invoice in plain code before it posts](https://canvas.learnwithparam.com/case.html#teammates/10) one part at a time.
 
-![Attack the teammate before you trust it.](../images/canvas/red-team.svg)
+![Try to break the teammate before you trust it.](../images/canvas/red-team.svg)
 
-Step through [Attack the teammate before you trust it](https://canvas.learnwithparam.com/case.html#teammates/22) one part at a time.
+Step through [Try to break the teammate before you trust it](https://canvas.learnwithparam.com/case.html#teammates/22) one part at a time.
 
 ## Read the code
 

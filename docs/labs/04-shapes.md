@@ -95,9 +95,9 @@ Label with a workflow, because the rules never change. Use one agent where the p
 
 Step through [Give each step to code or the model](https://canvas.learnwithparam.com/case.html#hcp/3) one part at a time.
 
-![Read an invoice with a graph you can trace.](../images/canvas/invoice-graph.svg)
+![Read an invoice in steps you can trace.](../images/canvas/invoice-graph.svg)
 
-Step through [Read an invoice with a graph you can trace](https://canvas.learnwithparam.com/case.html#teammates/6) one part at a time.
+Step through [Read an invoice in steps you can trace](https://canvas.learnwithparam.com/case.html#teammates/6) one part at a time.
 
 ## Read the code
 

@@ -89,9 +89,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Start with a function. Prefer an answer with fields a program can read. Move to MCP when an outside app or a second team needs the tool.
 
-![Open an MCP door behind the same walls.](../images/canvas/mcp.svg)
+![Open an MCP server with the same rules.](../images/canvas/mcp.svg)
 
-Step through [Open an MCP door behind the same walls](https://canvas.learnwithparam.com/case.html#hcp/38) one part at a time.
+Step through [Open an MCP server with the same rules](https://canvas.learnwithparam.com/case.html#hcp/38) one part at a time.
 
 ![Ask from the terminal with the same permissions.](../images/canvas/cli.svg)
 

@@ -83,9 +83,9 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Send each line to storage that cannot be changed. Save the head in a second place with a different owner. Check the chain on a schedule.
 
-![See every step the agent takes with a trace.](../images/canvas/trace.svg)
+![Record every step the agent takes in a trace.](../images/canvas/trace.svg)
 
-Step through [See every step the agent takes with a trace](https://canvas.learnwithparam.com/case.html#hcp/6) one part at a time.
+Step through [Record every step the agent takes in a trace](https://canvas.learnwithparam.com/case.html#hcp/6) one part at a time.
 
 ## Read the code
 

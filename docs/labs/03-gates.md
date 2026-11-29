@@ -99,9 +99,9 @@ A real gate saves the run, tells the reviewer by chat card or queue, and then st
 
 Step through [Route each question by its risk](https://canvas.learnwithparam.com/case.html#hcp/32) one part at a time.
 
-![Sign exactly the reply the reviewer saw.](../images/canvas/signed-reply.svg)
+![Tie each approval to the exact reply.](../images/canvas/signed-reply.svg)
 
-Step through [Sign exactly the reply the reviewer saw](https://canvas.learnwithparam.com/case.html#hcp/34) one part at a time.
+Step through [Tie each approval to the exact reply](https://canvas.learnwithparam.com/case.html#hcp/34) one part at a time.
 
 ![Ask a person before a risky action.](../images/canvas/human-approval.svg)
 
