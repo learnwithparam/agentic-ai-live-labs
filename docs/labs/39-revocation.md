@@ -80,6 +80,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Keep the withdrawal list in the same store as the documents. Revoke every saved answer that uses the document. Alert the medical team when a saved answer is dropped.
 
+![Answer only from the label in force today.](../images/canvas/label-in-force.svg)
+
+Step through [Answer only from the label in force today](https://canvas.learnwithparam.com/case.html#hcp/20) one part at a time.
+
 ## Read the code
 
 Open `labs/39-revocation.ts`. Read the code from the top. It holds only the lesson.

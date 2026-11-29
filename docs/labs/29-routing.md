@@ -81,6 +81,18 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 A cheap check reads the intent and says how sure it is. A side effect goes to safety, a question to medical, a complaint to legal. Low confidence goes to a person. Log every route with the message id. Add a danger word when one slips past.
 
+![Pick the right tool with a small model.](../images/canvas/tool-choice.svg)
+
+Step through [Pick the right tool with a small model](https://canvas.learnwithparam.com/case.html#hcp/5) one part at a time.
+
+![Route each question by its risk.](../images/canvas/risk-routing.svg)
+
+Step through [Route each question by its risk](https://canvas.learnwithparam.com/case.html#hcp/32) one part at a time.
+
+![Send each job to the teammate that owns it.](../images/canvas/job-routing.svg)
+
+Step through [Send each job to the teammate that owns it](https://canvas.learnwithparam.com/case.html#teammates/27) one part at a time.
+
 ## Read the code
 
 Open `labs/29-routing.ts`. Read the code from the top. It holds only the lesson.

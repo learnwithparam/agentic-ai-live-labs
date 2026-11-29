@@ -86,6 +86,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Show Maya the plan and keep it with the run. Then compare what ran with the plan.
 
+![Let the agent check its own search.](../images/canvas/self-check.svg)
+
+Step through [Let the agent check its own search](https://canvas.learnwithparam.com/case.html#hcp/19) one part at a time.
+
 ## Read the code
 
 Open `labs/17-plan-then-act.ts`. Read the code from the top. It holds only the lesson.

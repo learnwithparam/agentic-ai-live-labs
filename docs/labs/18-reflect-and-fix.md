@@ -87,6 +87,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Check what code can check, like numbers and citations. The model fills a small form. Code looks the number up in the newest label. A critic that sees only the draft and the source checks the rest. Send what is left to a person, and keep every round in the log.
 
+![Let the agent check its own search.](../images/canvas/self-check.svg)
+
+Step through [Let the agent check its own search](https://canvas.learnwithparam.com/case.html#hcp/19) one part at a time.
+
 ## Read the code
 
 Open `labs/18-reflect-and-fix.ts`. Read the code from the top. It holds only the lesson.

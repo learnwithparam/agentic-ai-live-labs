@@ -87,6 +87,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Set the limits for each task. Alert when a run hits one. Show the stop reason to the person.
 
+![Stop every run inside clear limits.](../images/canvas/run-limits.svg)
+
+Step through [Stop every run inside clear limits](https://canvas.learnwithparam.com/case.html#teammates/5) one part at a time.
+
 ## Read the code
 
 Open `labs/15-stop-conditions.ts`. Read the code from the top. It holds only the lesson.

@@ -3,7 +3,9 @@
 //
 // The page is made from the lab's own words (about, terms, challenge, promise, production, cases)
 // and its picture in src/pictures.ts, so it cannot drift from the code. Nobody writes these by hand.
+// The drawings under "In production" come from src/drawings.ts, which lwp-canvas writes.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { DRAWINGS } from "../src/drawings";
 import { GLOSSARY, type Word } from "../src/glossary";
 import { PICTURES } from "../src/pictures";
 import { STUCK } from "../src/stuck";
@@ -63,6 +65,19 @@ export function pictureOf(file: string): string {
   return picture;
 }
 
+// The system drawings this lab belongs to. A lab with none, or a missing file, is an error.
+export function drawingsOf(file: string): string[] {
+  const slug = slugFromFile(file);
+  const list = DRAWINGS[slug];
+  if (!list?.length) throw new Error(`No drawing for "${slug}". Run bun run drawings in lwp-canvas.`);
+  return list.flatMap((drawing) => {
+    const path = `docs/images/canvas/${drawing.file}`;
+    if (!existsSync(path)) throw new Error(`${path} is missing. Run bun run drawings in lwp-canvas.`);
+    const link = `Step through [${drawing.title}](${drawing.href}) one part at a time.`;
+    return [`![${drawing.title}.](../images/canvas/${drawing.file})`, "", link, ""];
+  });
+}
+
 export function pageFor(file: string, lab: Lab): string {
   const name = slugFromFile(file);
   const out: string[] = [`# ${lab.title}`, "", lab.about, ""];
@@ -93,7 +108,9 @@ export function pageFor(file: string, lab: Lab): string {
     out.push("```bash", `bun test tests/promises/${file.slice(0, 2)}.test.ts`, "```", "");
     out.push("To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.", "");
   }
-  if (lab.production) out.push("## In production", "", lab.production, "");
+  out.push("## In production", "");
+  if (lab.production) out.push(lab.production, "");
+  out.push(...drawingsOf(file));
   out.push("## Read the code", "", `Open \`labs/${file}\`. Read the code from the top. It holds only the lesson.`);
   out.push("The screen output is in `show/`. You do not need it to learn.", "");
   return out.join("\n");

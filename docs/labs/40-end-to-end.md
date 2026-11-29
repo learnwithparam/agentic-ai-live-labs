@@ -84,6 +84,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Run each guard as its own service with its own owner. Alert a person when a guard blocks, and keep the record in storage that cannot be changed.
 
+![Follow one doctor's question through the whole system.](../images/canvas/hcp-whole-map.svg)
+
+Step through [Follow one doctor's question through the whole system](https://canvas.learnwithparam.com/case.html#hcp/47) one part at a time.
+
+![Follow one invoice email through the whole system.](../images/canvas/teammates-whole-map.svg)
+
+Step through [Follow one invoice email through the whole system](https://canvas.learnwithparam.com/case.html#teammates/33) one part at a time.
+
 ## Read the code
 
 Open `labs/40-end-to-end.ts`. Read the code from the top. It holds only the lesson.

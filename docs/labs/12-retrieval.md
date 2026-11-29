@@ -87,6 +87,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 The search ranks with BM25, a standard ranking for words. Rank by meaning too, as src/meaning.ts does with --meaning --live. Clean the data first. Filter by country and approval before the search. Log which chunk ids were sent on every answer.
 
+![Read the approved labels from the PDF files.](../images/canvas/label-parsing.svg)
+
+Step through [Read the approved labels from the PDF files](https://canvas.learnwithparam.com/case.html#hcp/16) one part at a time.
+
 ## Read the code
 
 Open `labs/12-retrieval.ts`. Read the code from the top. It holds only the lesson.

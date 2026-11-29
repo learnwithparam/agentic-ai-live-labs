@@ -85,6 +85,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Count tokens in your own code, not in the model. Save every big result to disk and keep a receipt in the prompt. Fold old phases into notes at 40 percent.
 
+![Choose what the model reads with a context budget.](../images/canvas/context-budget.svg)
+
+Step through [Choose what the model reads with a context budget](https://canvas.learnwithparam.com/case.html#teammates/14) one part at a time.
+
 ## Read the code
 
 Open `labs/10-context-budget.ts`. Read the code from the top. It holds only the lesson.

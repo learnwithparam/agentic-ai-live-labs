@@ -87,6 +87,14 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Country and scopes come from the signed token, never from the prompt. Keep the secret in a vault and rotate it. Issue short tokens from one place. Log the bot name on every call.
 
+![Check who is asking before the model reads anything.](../images/canvas/sign-in.svg)
+
+Step through [Check who is asking before the model reads anything](https://canvas.learnwithparam.com/case.html#hcp/24) one part at a time.
+
+![Hold every key inside a gateway.](../images/canvas/key-gateway.svg)
+
+Step through [Hold every key inside a gateway](https://canvas.learnwithparam.com/case.html#teammates/11) one part at a time.
+
 ## Read the code
 
 Open `labs/24-identity-and-scopes.ts`. Read the code from the top. It holds only the lesson.

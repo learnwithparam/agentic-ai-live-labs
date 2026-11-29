@@ -86,6 +86,10 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 Put the envelope on a queue, with its id, hop count and path. A loop breaker alerts Maya when a message is stopped. Keep the limit small. A lead that hands work down to bots is easy to stop. Bots that react to events, such as draft rejected, need the same hop count.
 
+![Hand work over with the asker's access.](../images/canvas/handoff.svg)
+
+Step through [Hand work over with the asker's access](https://canvas.learnwithparam.com/case.html#teammates/26) one part at a time.
+
 ## Read the code
 
 Open `labs/33-handoffs.ts`. Read the code from the top. It holds only the lesson.
