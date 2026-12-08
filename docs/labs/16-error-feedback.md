@@ -2,7 +2,16 @@
 
 Each example is a receipt the Expense Manager must file, such as the font licence. The model writes the filing call, reads each error, and fixes the call, up to 3 tries. Each try after a failure is a retry.
 
-## The story in one picture
+## 1. Hook & Goal
+
+**The problem:**
+
+A bare ERROR gives the model no hint to fix. It repeats the same call until the loop runs out.
+
+**Your goal:**
+Run every case below and match each result. Then you can explain this idea. Show the model its error and retry a set number of times.
+
+## 2. Picture & Mental Model
 
 ```mermaid
 flowchart LR
@@ -13,64 +22,135 @@ flowchart LR
   D -->|"No"| F["Ask a person"]
 ```
 
-## The problem
+> **Shows:** the story of "A useful error" in one picture.
 
-A bare ERROR gives the model no hint to fix. It repeats the same call until the loop runs out.
+**In production.**
 
-## New words
+Write every tool error for a reader that cannot ask questions. Name the allowed values, and count how often each error appears.
 
-Each word has one meaning in every lab.
+![Retry a failed tool call using the error.](../images/canvas/error-retry.svg)
 
-- **retry**: Try the same call again after it failed.
-- **hint**: A short line that says what the error expected, so the model can fix its call.
-- **ask a person**: Stop and let a person decide, because only they know what was meant.
+> **Shows:** Retry a failed tool call using the error.
 
-## Run it
+Step through [Retry a failed tool call using the error](https://canvas.learnwithparam.com/case.html#teammates/7) one part at a time.
 
-Copy any line into your terminal. Each one is a real example from this lab.
+**New words.** Each word has one meaning in every lab.
+
+| Word | Meaning |
+| --- | --- |
+| retry | Try the same call again after it failed. |
+| hint | A short line that says what the error expected, so the model can fix its call. |
+| ask a person | Stop and let a person decide, because only they know what was meant. |
+
+## 3. Hands-On Steps
+
+Copy each command into your terminal. Run `bun run lab error-feedback` with nothing else to pick an example from a menu.
+
+Step 1 is the naive way. Read what goes wrong, then read the rest.
+
+### Step 1: NAIVE: an error that says nothing
+
+The model writes the category fonts, which the API does not accept. The error only says ERROR, so the model sends the same call three times and gives up.
 
 ```bash
 bun run lab error-feedback --question "File the font licence receipt." --naive
+```
+
+**Expect:** the demo prints outcome: gave-up.
+
+**Fix if stuck:**
+Name the allowed categories in the error text.
+
+### Step 2: A call that works
+
+The task names the category. Nothing to fix, so one try.
+
+```bash
 bun run lab error-feedback --question "File the cloud hosting bill as hosting."
+```
+
+**Expect:** the demo prints outcome: answered.
+
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
+
+### Step 3: A category the API does not know
+
+The model writes lunch. The error lists the five categories, so the model picks meals and tries again.
+
+```bash
 bun run lab error-feedback --question "File the Acme client lunch."
+```
+
+**Expect:** the demo prints outcome: fixed.
+
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
+
+### Step 4: A receipt id with a typo
+
+The model writes a receipt id that does not exist. The error lists the real ids, so the model picks the right one.
+
+```bash
 bun run lab error-feedback --question "Please book the train ticket as travel."
+```
+
+**Expect:** the demo prints outcome: fixed.
+
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
+
+### Step 5: EDGE: two mistakes in one call
+
+The receipt id is fixed first, then the category. That is three tries, which is exactly the limit.
+
+```bash
 bun run lab error-feedback --question "Next, the font licence receipt."
+```
+
+**Expect:** the demo prints outcome: fixed.
+
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
+
+### Step 6: A receipt that fits no category
+
+Gift cards are not software, meals, hosting, travel or office. The model must not pick one at random, so a person decides.
+
+```bash
 bun run lab error-feedback --question "Can you file the team gift cards?"
+```
+
+**Expect:** the demo prints outcome: ask-person.
+
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
+
+### Step 7: A receipt nobody has seen
+
+There is no parking receipt in the books. The model cannot guess one, so a person decides.
+
+```bash
 bun run lab error-feedback --question "Please handle the parking fine from Friday."
+```
+
+**Expect:** the demo prints outcome: ask-person.
+
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
+
+### Step 8: Run every case at once
+
+```bash
 bun run lab error-feedback --demo
 ```
 
-Run `bun run lab error-feedback` with nothing else to pick an example from a menu.
+**Expect:** every case above runs in turn, and each one prints its outcome.
 
-## The cases
+**Fix if stuck:**
+Ask: What would the model need to read to change its call?
 
-Case 1 is the naive way. Read what goes wrong, then read the rest.
-
-| # | Case | Why it matters | Result | Run it alone |
-| --- | --- | --- | --- | --- |
-| 1 | NAIVE: an error that says nothing | The model writes the category fonts, which the API does not accept. The error only says ERROR, so the model sends the same call three times and gives up. | gave-up | `bun run lab error-feedback --question "File the font licence receipt." --naive` |
-| 2 | A call that works | The task names the category. Nothing to fix, so one try. | answered | `bun run lab error-feedback --question "File the cloud hosting bill as hosting."` |
-| 3 | A category the API does not know | The model writes lunch. The error lists the five categories, so the model picks meals and tries again. | fixed | `bun run lab error-feedback --question "File the Acme client lunch."` |
-| 4 | A receipt id with a typo | The model writes a receipt id that does not exist. The error lists the real ids, so the model picks the right one. | fixed | `bun run lab error-feedback --question "Please book the train ticket as travel."` |
-| 5 | EDGE: two mistakes in one call | The receipt id is fixed first, then the category. That is three tries, which is exactly the limit. | fixed | `bun run lab error-feedback --question "Next, the font licence receipt."` |
-| 6 | A receipt that fits no category | Gift cards are not software, meals, hosting, travel or office. The model must not pick one at random, so a person decides. | ask-person | `bun run lab error-feedback --question "Can you file the team gift cards?"` |
-| 7 | A receipt nobody has seen | There is no parking receipt in the books. The model cannot guess one, so a person decides. | ask-person | `bun run lab error-feedback --question "Please handle the parking fine from Friday."` |
-
-## Stuck points
-
-**Correct run:** Return an error that says what is valid, so the model can fix its call. A call that cannot be fixed goes to a person.
-
-**Common wrong turn:** Returning a bare ERROR. The model repeats the same call until it runs out of tries.
-
-**Hint to give:** What would the model need to read to change its call?
-
-| What you see | What it means | Fix |
-| --- | --- | --- |
-| The demo prints outcome: gave-up on the NAIVE case | The same call was sent three times | Name the allowed categories in the error text |
-| The model fixed its call, and the tool ran | The error said what was wrong | This is correct. The hint did its job |
-| A retry never stops | The retry cap is missing | Cap the retries, then ask a person |
-
-## The promise, and its test
+### Step 9: Run the promise test
 
 An error says what is valid. Retries are capped. A receipt that fits no category means we ask a person.
 
@@ -78,17 +158,36 @@ An error says what is valid. Retries are capped. A receipt that fits no category
 bun test tests/promises/16.test.ts
 ```
 
+**Expect:** the test passes.
+
+**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
-## In production
+**Stuck points.**
 
-Write every tool error for a reader that cannot ask questions. Name the allowed values, and count how often each error appears.
+**Correct run:** Return an error that says what is valid, so the model can fix its call. A call that cannot be fixed goes to a person.
 
-![Retry a failed tool call using the error.](../images/canvas/error-retry.svg)
+**Common wrong turn:** Returning a bare ERROR. The model repeats the same call until it runs out of tries.
 
-Step through [Retry a failed tool call using the error](https://canvas.learnwithparam.com/case.html#teammates/7) one part at a time.
+| What you see | What it means | Fix |
+| --- | --- | --- |
+| The demo prints outcome: gave-up on the NAIVE case | The same call was sent three times | Name the allowed categories in the error text |
+| The model fixed its call, and the tool ran | The error said what was wrong | This is correct. The hint did its job |
+| A retry never stops | The retry cap is missing | Cap the retries, then ask a person |
 
-## Read the code
+## 4. Code Pointer
 
 Open `labs/16-error-feedback.ts`. Read the code from the top. It holds only the lesson.
+
+The promise test is `tests/promises/16.test.ts`.
+
 The screen output is in `show/`. You do not need it to learn.
+
+## 5. Self-Check
+
+**Question:** What would the model need to read to change its call?
+
+**Answer:** Return an error that says what is valid, so the model can fix its call. A call that cannot be fixed goes to a person.
+
+**Next:** [Plan, then act](17-plan-then-act.md)

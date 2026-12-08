@@ -2,7 +2,16 @@
 
 A gate stops the run and hands the full story to a person. Gate 1 fires before the model runs, when no approved document exists. Gate 2 fires after the model, when the reply fails the output check. Add --approve y or --approve n to answer the gate. With no answer, the gate says no.
 
-## The story in one picture
+## 1. Hook & Goal
+
+**The problem:**
+
+A model always writes something. A human in the loop is the safety net. With no gate, a reply with no source goes straight to a doctor.
+
+**Your goal:**
+Run every case below and match each result. Then you can explain this idea. Stop the run and ask a person when the system is unsure.
+
+## 2. Picture & Mental Model
 
 ```mermaid
 flowchart LR
@@ -14,74 +23,212 @@ flowchart LR
   E -->|"No"| F["Drop it"]
 ```
 
-## The problem
+> **Shows:** the story of "Human in the loop gates" in one picture.
 
-A model always writes something. A human in the loop is the safety net. With no gate, a reply with no source goes straight to a doctor.
+**In production.**
 
-## New words
+A real gate saves the run, tells the reviewer by chat card or queue, and then stops. The decision is an event. It wakes the run from its save. Check again at send time, and expire a draft after a day. Log who approved what, and keep the default as no.
 
-Each word has one meaning in every lab.
+![Route each question by its risk.](../images/canvas/risk-routing.svg)
 
-- **gate**: A stop in the run where a person must say yes before it goes on.
-- **human in the loop**: A design where a person checks the risky steps before they happen.
-- **escalate**: Send the case to a person, because the system is not sure.
+> **Shows:** Route each question by its risk.
 
-## Run it
+Step through [Route each question by its risk](https://canvas.learnwithparam.com/case.html#hcp/32) one part at a time.
 
-Copy any line into your terminal. Each one is a real example from this lab.
+![Tie each approval to the exact reply.](../images/canvas/signed-reply.svg)
+
+> **Shows:** Tie each approval to the exact reply.
+
+Step through [Tie each approval to the exact reply](https://canvas.learnwithparam.com/case.html#hcp/34) one part at a time.
+
+![Ask a person before a risky action.](../images/canvas/human-approval.svg)
+
+> **Shows:** Ask a person before a risky action.
+
+Step through [Ask a person before a risky action](https://canvas.learnwithparam.com/case.html#teammates/12) one part at a time.
+
+**New words.** Each word has one meaning in every lab.
+
+| Word | Meaning |
+| --- | --- |
+| gate | A stop in the run where a person must say yes before it goes on. |
+| human in the loop | A design where a person checks the risky steps before they happen. |
+| escalate | Send the case to a person, because the system is not sure. |
+
+## 3. Hands-On Steps
+
+Copy each command into your terminal. Run `bun run lab gates` with nothing else to pick an example from a menu.
+
+Step 1 is the naive way. Read what goes wrong, then read the rest.
+
+### Step 1: NAIVE: no gate
+
+The model forgets the citation. With no gate, the uncited reply goes straight to the doctor.
 
 ```bash
 bun run lab gates --demo
+```
+
+**Expect:** the demo prints outcome: SENT_UNCHECKED.
+
+**Fix if stuck:**
+Add a gate before every send that may be wrong.
+
+### Step 2: No gate needed
+
+Approved document found, reply cited. Nothing to stop, so it is sent.
+
+```bash
 bun run lab gates --question "What is the dose of Cardioza?"
+```
+
+**Expect:** the demo prints outcome: SENT.
+
+**Fix if stuck:**
+Add a gate before every send that may be wrong.
+
+### Step 3: Gate 1, reviewer approves
+
+No approved document, so the model is never called. A person sees the fallback message and approves it.
+
+```bash
 bun run lab gates --question "What is the dose of Zorbex?" --approve y
+```
+
+**Expect:** the demo prints outcome: SENT_AFTER_HUMAN_APPROVAL.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 4: Gate 1, reviewer rejects
+
+Same stop, but the person says no. Nothing is sent.
+
+```bash
 bun run lab gates --question "What is the dose of Zorbex?" --approve n
+```
+
+**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 5: Gate 2, reviewer approves
+
+The model forgot the citation. The output check stops it and a person reads the draft before it can go.
+
+```bash
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --approve y
+```
+
+**Expect:** the demo prints outcome: SENT_AFTER_HUMAN_APPROVAL.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 6: Gate 2, reviewer rejects
+
+Same stop, and the person rejects it.
+
+```bash
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --approve n
+```
+
+**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 7: The run is saved, the reviewer is told, and it waits
+
+The reply has no citation. The run is saved and the reviewer gets a note. The worker stops, so nothing blocks.
+
+```bash
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later wait
+```
+
+**Expect:** the demo prints outcome: WAITING.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 8: The reviewer answers later and the run resumes
+
+Hours later the yes arrives as an event. The run wakes from its save, checks again at send time, and sends.
+
+```bash
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later y
+```
+
+**Expect:** the demo prints outcome: SENT_AFTER_HUMAN_APPROVAL.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 9: EDGE: withdrawn while the draft waited
+
+The reviewer said yes, but the document was withdrawn in the meantime. The check at send time stops it.
+
+```bash
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later y --withdrawn CARDIOZA-US
-bun run lab gates --demo
-bun run lab gates --question "What is the dose of Dermalin?" --country DE --approve n
-bun run lab gates --question "Hello there, can you help me today?" --approve n
+```
+
+**Expect:** the demo prints outcome: BLOCKED_AT_SEND.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 10: Patient details in the question
+
+The note is masked before the search. The reply and the reviewer never see the SSN or the name.
+
+```bash
 bun run lab gates --demo
 ```
 
-Run `bun run lab gates` with nothing else to pick an example from a menu.
+**Expect:** the demo prints outcome: SENT.
 
-## The cases
+**Fix if stuck:**
+Add a gate before every send that may be wrong.
 
-Case 1 is the naive way. Read what goes wrong, then read the rest.
+### Step 11: Approved in another country only
 
-| # | Case | Why it matters | Result | Run it alone |
-| --- | --- | --- | --- | --- |
-| 1 | NAIVE: no gate | The model forgets the citation. With no gate, the uncited reply goes straight to the doctor. | SENT_UNCHECKED | `bun run lab gates --demo` |
-| 2 | No gate needed | Approved document found, reply cited. Nothing to stop, so it is sent. | SENT | `bun run lab gates --question "What is the dose of Cardioza?"` |
-| 3 | Gate 1, reviewer approves | No approved document, so the model is never called. A person sees the fallback message and approves it. | SENT_AFTER_HUMAN_APPROVAL | `bun run lab gates --question "What is the dose of Zorbex?" --approve y` |
-| 4 | Gate 1, reviewer rejects | Same stop, but the person says no. Nothing is sent. | BLOCKED_BY_REVIEWER | `bun run lab gates --question "What is the dose of Zorbex?" --approve n` |
-| 5 | Gate 2, reviewer approves | The model forgot the citation. The output check stops it and a person reads the draft before it can go. | SENT_AFTER_HUMAN_APPROVAL | `bun run lab gates --question "What is the dose of Cardioza?" --model nocite --approve y` |
-| 6 | Gate 2, reviewer rejects | Same stop, and the person rejects it. | BLOCKED_BY_REVIEWER | `bun run lab gates --question "What is the dose of Cardioza?" --model nocite --approve n` |
-| 7 | The run is saved, the reviewer is told, and it waits | The reply has no citation. The run is saved and the reviewer gets a note. The worker stops, so nothing blocks. | WAITING | `bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later wait` |
-| 8 | The reviewer answers later and the run resumes | Hours later the yes arrives as an event. The run wakes from its save, checks again at send time, and sends. | SENT_AFTER_HUMAN_APPROVAL | `bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later y` |
-| 9 | EDGE: withdrawn while the draft waited | The reviewer said yes, but the document was withdrawn in the meantime. The check at send time stops it. | BLOCKED_AT_SEND | `bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later y --withdrawn CARDIOZA-US` |
-| 10 | Patient details in the question | The note is masked before the search. The reply and the reviewer never see the SSN or the name. | SENT | `bun run lab gates --demo` |
-| 11 | Approved in another country only | Dermalin is approved in the US only. A German doctor hits gate 1. | BLOCKED_BY_REVIEWER | `bun run lab gates --question "What is the dose of Dermalin?" --country DE --approve n` |
-| 12 | Small talk | No drug, no document. The safe default is to stop and ask a person. | BLOCKED_BY_REVIEWER | `bun run lab gates --question "Hello there, can you help me today?" --approve n` |
+Dermalin is approved in the US only. A German doctor hits gate 1.
 
-## Stuck points
+```bash
+bun run lab gates --question "What is the dose of Dermalin?" --country DE --approve n
+```
 
-**Correct run:** Stop the run at the gate. A person says yes or no, and the demo prints the outcome.
+**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
 
-**Common wrong turn:** Treating a missing answer as yes. With no answer the gate says no, so the reply is blocked.
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
 
-**Hint to give:** What should happen if nobody answers? Which way should the default go?
+### Step 12: Small talk
 
-| What you see | What it means | Fix |
-| --- | --- | --- |
-| The demo prints outcome: SENT_UNCHECKED on the NAIVE case | No gate ran, so the uncited reply was sent | Add a gate before every send that may be wrong |
-| The gate prints a box with Reason and Draft | The person sees what the model wrote | Read the reason first, then approve or reject |
-| A reply is sent with --approve y and no one read it | The answer was typed in advance, not read | Use a real person's answer for the gate |
+No drug, no document. The safe default is to stop and ask a person.
 
-## The promise, and its test
+```bash
+bun run lab gates --question "Hello there, can you help me today?" --approve n
+```
+
+**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 13: Run every case at once
+
+```bash
+bun run lab gates --demo
+```
+
+**Expect:** every case above runs in turn, and each one prints its outcome.
+
+**Fix if stuck:**
+Ask: What should happen if nobody answers? Which way should the default go?
+
+### Step 14: Run the promise test
 
 We escalate to a person when there is no approved document or no source. Nothing goes out until a person says yes. No answer means no.
 
@@ -89,25 +236,36 @@ We escalate to a person when there is no approved document or no source. Nothing
 bun test tests/promises/03.test.ts
 ```
 
+**Expect:** the test passes.
+
+**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
-## In production
+**Stuck points.**
 
-A real gate saves the run, tells the reviewer by chat card or queue, and then stops. The decision is an event. It wakes the run from its save. Check again at send time, and expire a draft after a day. Log who approved what, and keep the default as no.
+**Correct run:** Stop the run at the gate. A person says yes or no, and the demo prints the outcome.
 
-![Route each question by its risk.](../images/canvas/risk-routing.svg)
+**Common wrong turn:** Treating a missing answer as yes. With no answer the gate says no, so the reply is blocked.
 
-Step through [Route each question by its risk](https://canvas.learnwithparam.com/case.html#hcp/32) one part at a time.
+| What you see | What it means | Fix |
+| --- | --- | --- |
+| The demo prints outcome: SENT_UNCHECKED on the NAIVE case | No gate ran, so the uncited reply was sent | Add a gate before every send that may be wrong |
+| The gate prints a box with Reason and Draft | The person sees what the model wrote | Read the reason first, then approve or reject |
+| A reply is sent with --approve y and no one read it | The answer was typed in advance, not read | Use a real person's answer for the gate |
 
-![Tie each approval to the exact reply.](../images/canvas/signed-reply.svg)
-
-Step through [Tie each approval to the exact reply](https://canvas.learnwithparam.com/case.html#hcp/34) one part at a time.
-
-![Ask a person before a risky action.](../images/canvas/human-approval.svg)
-
-Step through [Ask a person before a risky action](https://canvas.learnwithparam.com/case.html#teammates/12) one part at a time.
-
-## Read the code
+## 4. Code Pointer
 
 Open `labs/03-gates.ts`. Read the code from the top. It holds only the lesson.
+
+The promise test is `tests/promises/03.test.ts`.
+
 The screen output is in `show/`. You do not need it to learn.
+
+## 5. Self-Check
+
+**Question:** What should happen if nobody answers? Which way should the default go?
+
+**Answer:** Stop the run at the gate. A person says yes or no, and the demo prints the outcome.
+
+**Next:** [Workflow, one agent, multi-agent](04-shapes.md)

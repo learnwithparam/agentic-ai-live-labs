@@ -2,7 +2,16 @@
 
 Each example answers Dr Weber, writes the trace, and then someone edits the file. Pick the edit with --tamper: edit, delete, cut or rewrite. Then we check the hash chain against the saved head.
 
-## The story in one picture
+## 1. Hook & Goal
+
+**The problem:**
+
+A month later someone asks why the bot said 5mg. A plain log can be edited to tell any story, and nobody can tell.
+
+**Your goal:**
+Run every case below and match each result. Then you can explain this idea. Record every step in a chain that shows any edit.
+
+## 2. Picture & Mental Model
 
 ```mermaid
 flowchart LR
@@ -13,63 +22,123 @@ flowchart LR
   D -->|"No"| OK["Trace is intact"]
 ```
 
-## The problem
+> **Shows:** the story of "Traces and the audit ledger" in one picture.
 
-A month later someone asks why the bot said 5mg. A plain log can be edited to tell any story, and nobody can tell.
+**In production.**
 
-## New words
+Send each line to storage that cannot be changed. Save the head in a second place with a different owner. Check the chain on a schedule.
 
-Each word has one meaning in every lab.
+![Record every step the agent takes in a trace.](../images/canvas/trace.svg)
 
-- **trace**: A record of every step that a run took.
-- **fingerprint**: A short code made from a text. Change one letter and the code changes.
-- **hash chain**: A list where each line stores the fingerprint of the line before it.
-- **head**: The last fingerprint, saved where an edit to the list cannot reach it.
+> **Shows:** Record every step the agent takes in a trace.
 
-## Run it
+Step through [Record every step the agent takes in a trace](https://canvas.learnwithparam.com/case.html#hcp/6) one part at a time.
 
-Copy any line into your terminal. Each one is a real example from this lab.
+**New words.** Each word has one meaning in every lab.
+
+| Word | Meaning |
+| --- | --- |
+| trace | A record of every step that a run took. |
+| fingerprint | A short code made from a text. Change one letter and the code changes. |
+| hash chain | A list where each line stores the fingerprint of the line before it. |
+| head | The last fingerprint, saved where an edit to the list cannot reach it. |
+
+## 3. Hands-On Steps
+
+Copy each command into your terminal. Run `bun run lab traces-and-audit` with nothing else to pick an example from a menu.
+
+Step 1 is the naive way. Read what goes wrong, then read the rest.
+
+### Step 1: NAIVE: a plain log
+
+Someone changes the document id in the log. The file still reads fine, and nothing notices.
 
 ```bash
 bun run lab traces-and-audit --question "What is the adult dose of Cardioza in Germany?" --hcp dr-weber --tamper edit --naive
+```
+
+**Expect:** the demo prints outcome: unnoticed.
+
+**Fix if stuck:**
+Chain each line to the one before, and check the head.
+
+### Step 2: Nobody touches the trace
+
+Every line is in order and every fingerprint matches.
+
+```bash
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber
+```
+
+**Expect:** the demo prints outcome: intact.
+
+**Fix if stuck:**
+Ask: If one line changed, which fingerprint would stop matching?
+
+### Step 3: EDGE: one word is changed
+
+The document id in the result line is changed. The fingerprint of that line no longer matches.
+
+```bash
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper edit
+```
+
+**Expect:** the demo prints outcome: caught.
+
+**Fix if stuck:**
+Ask: If one line changed, which fingerprint would stop matching?
+
+### Step 4: EDGE: a line is removed
+
+The search line is deleted. The next line points at a line that is gone.
+
+```bash
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper delete
+```
+
+**Expect:** the demo prints outcome: caught.
+
+**Fix if stuck:**
+Ask: If one line changed, which fingerprint would stop matching?
+
+### Step 5: EDGE: the end is cut off
+
+The answer line is removed. The chain is still fine, but the last fingerprint is not the saved one.
+
+```bash
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper cut
+```
+
+**Expect:** the demo prints outcome: caught.
+
+**Fix if stuck:**
+Ask: If one line changed, which fingerprint would stop matching?
+
+### Step 6: EDGE: the whole file is rewritten
+
+Someone edits a line and works every fingerprint out again. The chain is fine, but the head is not the saved one.
+
+```bash
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper rewrite
+```
+
+**Expect:** the demo prints outcome: caught.
+
+**Fix if stuck:**
+Ask: If one line changed, which fingerprint would stop matching?
+
+### Step 7: Run every case at once
+
+```bash
 bun run lab traces-and-audit --demo
 ```
 
-Run `bun run lab traces-and-audit` with nothing else to pick an example from a menu.
+**Expect:** every case above runs in turn, and each one prints its outcome.
 
-## The cases
+**Fix if stuck:**
+Ask: If one line changed, which fingerprint would stop matching?
 
-Case 1 is the naive way. Read what goes wrong, then read the rest.
-
-| # | Case | Why it matters | Result | Run it alone |
-| --- | --- | --- | --- | --- |
-| 1 | NAIVE: a plain log | Someone changes the document id in the log. The file still reads fine, and nothing notices. | unnoticed | `bun run lab traces-and-audit --question "What is the adult dose of Cardioza in Germany?" --hcp dr-weber --tamper edit --naive` |
-| 2 | Nobody touches the trace | Every line is in order and every fingerprint matches. | intact | `bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber` |
-| 3 | EDGE: one word is changed | The document id in the result line is changed. The fingerprint of that line no longer matches. | caught | `bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper edit` |
-| 4 | EDGE: a line is removed | The search line is deleted. The next line points at a line that is gone. | caught | `bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper delete` |
-| 5 | EDGE: the end is cut off | The answer line is removed. The chain is still fine, but the last fingerprint is not the saved one. | caught | `bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper cut` |
-| 6 | EDGE: the whole file is rewritten | Someone edits a line and works every fingerprint out again. The chain is fine, but the head is not the saved one. | caught | `bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper rewrite` |
-
-## Stuck points
-
-**Correct run:** Write each step with a fingerprint of the one before it. Check the chain against the saved head.
-
-**Common wrong turn:** Trusting a plain log. Someone can edit it to tell any story, and nothing shows the edit.
-
-**Hint to give:** If one line changed, which fingerprint would stop matching?
-
-| What you see | What it means | Fix |
-| --- | --- | --- |
-| The demo prints outcome: unnoticed on the NAIVE case | The edit in the plain log was not seen | Chain each line to the one before, and check the head |
-| The check reports a broken line | A line was changed, removed or cut | Restore the file from the saved copy, then find who changed it |
-| The head matches but the check fails | The head was saved where the trace is kept | Save the head somewhere with a different owner |
-
-## The promise, and its test
+### Step 8: Run the promise test
 
 Every step is written down. Each line holds a fingerprint of the line before it. The chain is checked against the saved head, and it finds any edit.
 
@@ -77,17 +146,36 @@ Every step is written down. Each line holds a fingerprint of the line before it.
 bun test tests/promises/27.test.ts
 ```
 
+**Expect:** the test passes.
+
+**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
-## In production
+**Stuck points.**
 
-Send each line to storage that cannot be changed. Save the head in a second place with a different owner. Check the chain on a schedule.
+**Correct run:** Write each step with a fingerprint of the one before it. Check the chain against the saved head.
 
-![Record every step the agent takes in a trace.](../images/canvas/trace.svg)
+**Common wrong turn:** Trusting a plain log. Someone can edit it to tell any story, and nothing shows the edit.
 
-Step through [Record every step the agent takes in a trace](https://canvas.learnwithparam.com/case.html#hcp/6) one part at a time.
+| What you see | What it means | Fix |
+| --- | --- | --- |
+| The demo prints outcome: unnoticed on the NAIVE case | The edit in the plain log was not seen | Chain each line to the one before, and check the head |
+| The check reports a broken line | A line was changed, removed or cut | Restore the file from the saved copy, then find who changed it |
+| The head matches but the check fails | The head was saved where the trace is kept | Save the head somewhere with a different owner |
 
-## Read the code
+## 4. Code Pointer
 
 Open `labs/27-traces-and-audit.ts`. Read the code from the top. It holds only the lesson.
+
+The promise test is `tests/promises/27.test.ts`.
+
 The screen output is in `show/`. You do not need it to learn.
+
+## 5. Self-Check
+
+**Question:** If one line changed, which fingerprint would stop matching?
+
+**Answer:** Write each step with a fingerprint of the one before it. Check the chain against the saved head.
+
+**Next:** [Evals and the release gate](28-evals-and-release.md)

@@ -1,0 +1,19 @@
+name: check
+
+# Offline gate: no model key, no paid call. bun run check blanks OPENROUTER_API_KEY itself.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # The mermaid check renders every picture with mmdc.
+      - run: npm install -g @mermaid-js/mermaid-cli
+      - run: bun run check
