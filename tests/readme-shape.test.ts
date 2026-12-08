@@ -32,4 +32,10 @@ describe("lab page shape", () => {
     expect(shapeProblems(page.replace("| --- | --- |", "")).join(" ")).toContain("no table");
     expect(shapeProblems(page.replace("**Question:**", "Q:")).join(" ")).toContain("Question");
   });
+
+  test("a step's Expect line does not say a single run prints the outcome word", () => {
+    const { file, lab } = labs[0];
+    expect(pageFor(file, lab)).not.toContain("the demo prints outcome:");
+    expect(pageFor(file, lab)).toContain("The demo prints outcome:");
+  });
 });

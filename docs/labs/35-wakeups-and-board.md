@@ -53,7 +53,7 @@ Step through [Wake the teammate on a timer](https://canvas.learnwithparam.com/ca
 
 Copy each command into your terminal. Run `bun run lab wakeups-and-board` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: every wakeup runs
 
@@ -63,7 +63,7 @@ The bot wakes at 9am and again at 10am on Monday. It sweeps the same inbox twice
 bun run lab wakeups-and-board --question "Sweep the inbox every weekday at 9am." --times '0,1' --naive
 ```
 
-**Expect:** the demo prints outcome: duplicates.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: duplicates for this case.
 
 **Fix if stuck:**
 Make each slot one key, and run a key only once.
@@ -76,7 +76,7 @@ Hours 0 and 1 are Monday, and hour 24 is Tuesday. The board has two cards.
 bun run lab wakeups-and-board --question "Sweep the inbox every weekday at 9am." --times '0,1,24'
 ```
 
-**Expect:** the demo prints outcome: once.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: once for this case.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -89,7 +89,7 @@ GitHub delivers the same issue event two times. The second delivery is ignored.
 bun run lab wakeups-and-board --question "Triage issue-103 when GitHub posts it." --events 'delivery-9001,delivery-9001'
 ```
 
-**Expect:** the demo prints outcome: once.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: once for this case.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -102,7 +102,7 @@ The worker waits inside the run for her yes. Its card says running all day.
 bun run lab wakeups-and-board --question "Draft the reply to the Acme contract mail." --times 0 --approval --hold
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -115,7 +115,7 @@ The draft waits as a card. Her yes on Tuesday wakes the run, and it sends the dr
 bun run lab wakeups-and-board --question "Draft the reply to the Acme contract mail." --times 0 --approval --approve 24
 ```
 
-**Expect:** the demo prints outcome: resumed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: resumed for this case.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -128,7 +128,7 @@ The second click has its own key and is ignored, so the draft goes out once.
 bun run lab wakeups-and-board --question "Draft the reply to the Acme contract mail." --times 0 --approval --approve '24,25'
 ```
 
-**Expect:** the demo prints outcome: resumed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: resumed for this case.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -141,7 +141,7 @@ The model is down. The board shows a failed card, so Maya can see it.
 bun run lab wakeups-and-board --question "Sweep the inbox every weekday at 9am." --times 0 --fail
 ```
 
-**Expect:** the demo prints outcome: failed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: failed for this case.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -152,7 +152,7 @@ Ask: Which key would show that this slot already ran?
 bun run lab wakeups-and-board --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which key would show that this slot already ran?
@@ -167,7 +167,7 @@ bun test tests/promises/35.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -186,11 +186,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/35-wakeups-and-board.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/35-wakeups-and-board.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/35.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

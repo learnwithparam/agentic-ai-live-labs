@@ -46,7 +46,7 @@ Step through [Let the agent check its own search](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab plan-then-act` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: act with no plan
 
@@ -56,7 +56,7 @@ The bot sees only the last result. It books the room, then books it again after 
 bun run lab plan-then-act --question "Prep me for Thursday's board meeting." --naive
 ```
 
-**Expect:** the demo prints outcome: ran-unchecked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ran-unchecked for this case.
 
 **Fix if stuck:**
 Write the plan first, and check it before step one.
@@ -69,7 +69,7 @@ Papers, numbers, agenda. Nothing risky, so it runs.
 bun run lab plan-then-act --question "Draft the agenda for the board meeting."
 ```
 
-**Expect:** the demo prints outcome: done.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: done for this case.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -82,7 +82,7 @@ A booking cannot be undone. Nothing runs until Maya approves, not even the safe 
 bun run lab plan-then-act --question "Prep me for Thursday's board meeting."
 ```
 
-**Expect:** the demo prints outcome: needs-approval.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: needs-approval for this case.
 
 **Fix if stuck:**
 Approve the plan, or stop it.
@@ -95,7 +95,7 @@ Maya said yes, so every step runs, and the room is booked once.
 bun run lab plan-then-act --question "Prep me for Thursday's board meeting." --approve
 ```
 
-**Expect:** the demo prints outcome: done.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: done for this case.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -108,7 +108,7 @@ A typed plan. There is no pay_invoice tool. The plan is rejected, and the calend
 bun run lab plan-then-act --demo
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -121,7 +121,7 @@ The same booking appears two times. The check rejects it, so the double booking 
 bun run lab plan-then-act --demo
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -134,7 +134,7 @@ A typed plan of six steps is over our limit of five. A long plan is a sign the m
 bun run lab plan-then-act --demo
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -147,7 +147,7 @@ Monday has no free slot. Booking a room anyway would be a guess, so the run stop
 bun run lab plan-then-act --question "Prep me for Monday's board meeting." --approve
 ```
 
-**Expect:** the demo prints outcome: stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -158,7 +158,7 @@ Ask: Which step can never be undone? Should it run before Maya checks?
 bun run lab plan-then-act --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which step can never be undone? Should it run before Maya checks?
@@ -173,7 +173,7 @@ bun test tests/promises/17.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -191,11 +191,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/17-plan-then-act.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/17-plan-then-act.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/17.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

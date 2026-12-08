@@ -46,7 +46,7 @@ Step through [Open an MCP server with the same rules](https://canvas.learnwithpa
 
 Copy each command into your terminal. Run `bun run lab mcp-basics` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: every tool on every call
 
@@ -56,7 +56,7 @@ Six tools go to the model, and two are called get_user. The call goes to the fir
 bun run lab mcp-basics --question "Who is Dana on Slack?" --naive
 ```
 
-**Expect:** the demo prints outcome: wrong-server.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: wrong-server for this case.
 
 **Fix if stuck:**
 Put the server name in front of each tool name.
@@ -69,7 +69,7 @@ The tool search keeps two tools, and the Slack one is first. The call goes to Sl
 bun run lab mcp-basics --question "Who is Dana on Slack?"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -82,7 +82,7 @@ The words signed and email point at the Gmail tools. The model sees only two too
 bun run lab mcp-basics --question "Find the signed contract email"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -95,7 +95,7 @@ Drive holds the brand guide. The Drive search tool is one of the two the model s
 bun run lab mcp-basics --question "Which file has the brand guide?"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -108,7 +108,7 @@ A who question picks the get_user tool. It is the Drive one, so the answer is th
 bun run lab mcp-basics --question "Who owns the brand guide file?"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -121,7 +121,7 @@ A cheap check sees a greeting. No tool text is sent to the model, so the call co
 bun run lab mcp-basics --question "Hello there, how are you?"
 ```
 
-**Expect:** the demo prints outcome: no-tools.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-tools for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -134,7 +134,7 @@ The tool runs but finds nothing. The bot says so, and does not make something up
 bun run lab mcp-basics --question "Find the holiday thread in my mail"
 ```
 
-**Expect:** the demo prints outcome: no-match.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-match for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -147,7 +147,7 @@ No mail has that word. The server marks the result as an error, and the client p
 bun run lab mcp-basics --question "Who sent the refund mail?"
 ```
 
-**Expect:** the demo prints outcome: tool-error.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: tool-error for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -160,7 +160,7 @@ This is all MCP is: lines of JSON in, lines of JSON out. Read the method names a
 bun run lab mcp-basics --question "Who is Dana on Slack?" --show wire
 ```
 
-**Expect:** the demo prints outcome: listed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: listed for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -173,7 +173,7 @@ The agent asks Slack for delete_everything. The server answers with a protocol e
 bun run lab mcp-basics --question "Delete all the Slack messages." --tool delete_everything
 ```
 
-**Expect:** the demo prints outcome: tool-error.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: tool-error for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -186,7 +186,7 @@ The path is wrong, so nothing answers. The client finds no tools and says so, in
 bun run lab mcp-basics --question "Who is Dana on Slack?" --script src/missing-server.ts
 ```
 
-**Expect:** the demo prints outcome: no-server.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-server for this case.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -197,7 +197,7 @@ Ask: Which server owns the tool the model named?
 bun run lab mcp-basics --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which server owns the tool the model named?
@@ -212,7 +212,7 @@ bun test tests/promises/07.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -230,11 +230,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/07-mcp-basics.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/07-mcp-basics.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/07.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

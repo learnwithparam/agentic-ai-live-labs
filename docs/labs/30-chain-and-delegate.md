@@ -48,7 +48,7 @@ Step through [Hand work over using the asker's access](https://canvas.learnwithp
 
 Copy each command into your terminal. Run `bun run lab chain-and-delegate` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: one long prompt
 
@@ -58,7 +58,7 @@ One prompt must match, label and file all the April receipts. It grabs the first
 bun run lab chain-and-delegate --question "File all the April receipts" --naive
 ```
 
-**Expect:** the demo prints outcome: wrong-filing.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: wrong-filing for this case.
 
 **Fix if stuck:**
 Give each receipt a worker with a fixed chain.
@@ -71,7 +71,7 @@ The font licence and the cloud bill match and are filed. The Acme lunch is in eu
 bun run lab chain-and-delegate --question "Match the April receipts to the bank and file them"
 ```
 
-**Expect:** the demo prints outcome: partial.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: partial for this case.
 
 **Fix if stuck:**
 Ask: Which bank line holds this receipt's money, and does the label exist in the books?
@@ -84,7 +84,7 @@ One worker matches the font licence to bank-1 and files it as software.
 bun run lab chain-and-delegate --question "File the font licence from the email" --receipts receipt-fontshop
 ```
 
-**Expect:** the demo prints outcome: all-filed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: all-filed for this case.
 
 **Fix if stuck:**
 Ask: Which bank line holds this receipt's money, and does the label exist in the books?
@@ -97,7 +97,7 @@ The Acme lunch has no bank line in euros. The worker will not guess. It hands th
 bun run lab chain-and-delegate --question "Where did the Acme client lunch go in the bank?" --receipts receipt-lunch
 ```
 
-**Expect:** the demo prints outcome: to-a-person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: to-a-person for this case.
 
 **Fix if stuck:**
 Maya decides. Never let the worker guess.
@@ -110,7 +110,7 @@ The model calls the font licence gadgets. The books have no such label, so the w
 bun run lab chain-and-delegate --question "Label the font licence for the books" --receipts receipt-fontshop --model invent
 ```
 
-**Expect:** the demo prints outcome: to-a-person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: to-a-person for this case.
 
 **Fix if stuck:**
 Maya decides. Never let the worker guess.
@@ -123,7 +123,7 @@ This lead plans its own workers. It asks for match, categorize and file, which i
 bun run lab chain-and-delegate --question "Plan the filing for the cloud bill" --receipts receipt-cloud --open
 ```
 
-**Expect:** the demo prints outcome: all-filed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: all-filed for this case.
 
 **Fix if stuck:**
 Ask: Which bank line holds this receipt's money, and does the label exist in the books?
@@ -136,7 +136,7 @@ The lead plans six workers and repeats the same ones. The cap is three, so the c
 bun run lab chain-and-delegate --question "Plan the filing for the cloud bill, with checks" --receipts receipt-cloud --open --model wanders
 ```
 
-**Expect:** the demo prints outcome: capped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: capped for this case.
 
 **Fix if stuck:**
 Cap the workers in code, and fix the plan.
@@ -147,7 +147,7 @@ Cap the workers in code, and fix the plan.
 bun run lab chain-and-delegate --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which bank line holds this receipt's money, and does the label exist in the books?
@@ -162,7 +162,7 @@ bun test tests/promises/30.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -180,11 +180,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/30-chain-and-delegate.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/30-chain-and-delegate.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/30.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

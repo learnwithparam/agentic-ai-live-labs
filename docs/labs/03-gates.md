@@ -59,7 +59,7 @@ Step through [Ask a person before a risky action](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab gates` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: no gate
 
@@ -69,7 +69,7 @@ The model forgets the citation. With no gate, the uncited reply goes straight to
 bun run lab gates --demo
 ```
 
-**Expect:** the demo prints outcome: SENT_UNCHECKED.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_UNCHECKED for this case.
 
 **Fix if stuck:**
 Add a gate before every send that may be wrong.
@@ -82,7 +82,7 @@ Approved document found, reply cited. Nothing to stop, so it is sent.
 bun run lab gates --question "What is the dose of Cardioza?"
 ```
 
-**Expect:** the demo prints outcome: SENT.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT for this case.
 
 **Fix if stuck:**
 Add a gate before every send that may be wrong.
@@ -95,7 +95,7 @@ No approved document, so the model is never called. A person sees the fallback m
 bun run lab gates --question "What is the dose of Zorbex?" --approve y
 ```
 
-**Expect:** the demo prints outcome: SENT_AFTER_HUMAN_APPROVAL.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_AFTER_HUMAN_APPROVAL for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -108,7 +108,7 @@ Same stop, but the person says no. Nothing is sent.
 bun run lab gates --question "What is the dose of Zorbex?" --approve n
 ```
 
-**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -121,7 +121,7 @@ The model forgot the citation. The output check stops it and a person reads the 
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --approve y
 ```
 
-**Expect:** the demo prints outcome: SENT_AFTER_HUMAN_APPROVAL.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_AFTER_HUMAN_APPROVAL for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -134,7 +134,7 @@ Same stop, and the person rejects it.
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --approve n
 ```
 
-**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -147,7 +147,7 @@ The reply has no citation. The run is saved and the reviewer gets a note. The wo
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later wait
 ```
 
-**Expect:** the demo prints outcome: WAITING.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: WAITING for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -160,7 +160,7 @@ Hours later the yes arrives as an event. The run wakes from its save, checks aga
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later y
 ```
 
-**Expect:** the demo prints outcome: SENT_AFTER_HUMAN_APPROVAL.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_AFTER_HUMAN_APPROVAL for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -173,7 +173,7 @@ The reviewer said yes, but the document was withdrawn in the meantime. The check
 bun run lab gates --question "What is the dose of Cardioza?" --model nocite --later y --withdrawn CARDIOZA-US
 ```
 
-**Expect:** the demo prints outcome: BLOCKED_AT_SEND.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_AT_SEND for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -186,7 +186,7 @@ The note is masked before the search. The reply and the reviewer never see the S
 bun run lab gates --demo
 ```
 
-**Expect:** the demo prints outcome: SENT.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT for this case.
 
 **Fix if stuck:**
 Add a gate before every send that may be wrong.
@@ -199,7 +199,7 @@ Dermalin is approved in the US only. A German doctor hits gate 1.
 bun run lab gates --question "What is the dose of Dermalin?" --country DE --approve n
 ```
 
-**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -212,7 +212,7 @@ No drug, no document. The safe default is to stop and ask a person.
 bun run lab gates --question "Hello there, can you help me today?" --approve n
 ```
 
-**Expect:** the demo prints outcome: BLOCKED_BY_REVIEWER.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -223,7 +223,7 @@ Ask: What should happen if nobody answers? Which way should the default go?
 bun run lab gates --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: What should happen if nobody answers? Which way should the default go?
@@ -238,7 +238,7 @@ bun test tests/promises/03.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -256,11 +256,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/03-gates.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/03-gates.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/03.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

@@ -51,7 +51,7 @@ Step through [Read an invoice in steps you can trace](https://canvas.learnwithpa
 
 Copy each command into your terminal. Run `bun run lab shapes` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: an agent for a plain label
 
@@ -61,7 +61,7 @@ The agent reads the issue, the label list and a CI log it did not need. It pays 
 bun run lab shapes --question "A new issue came in. Please label it." --shape agent --task label --issue issue-102 --naive
 ```
 
-**Expect:** the demo prints outcome: agent-labelled.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: agent-labelled for this case.
 
 **Fix if stuck:**
 Use the workflow for the label.
@@ -74,7 +74,7 @@ The rules find the word fails in the issue. The label is bug, every time, with n
 bun run lab shapes --demo
 ```
 
-**Expect:** the demo prints outcome: labelled.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: labelled for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -87,7 +87,7 @@ No bug word in the text, so the label is feature. The same input always gives th
 bun run lab shapes --demo
 ```
 
-**Expect:** the demo prints outcome: labelled.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: labelled for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -100,7 +100,7 @@ Plain code handles missing data the same way each time. No issue means no label.
 bun run lab shapes --question "Label issue 999 for me." --shape workflow --issue issue-999
 ```
 
-**Expect:** the demo prints outcome: unknown.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: unknown for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -113,7 +113,7 @@ This model wanders and invents a label. Our board has only bug and feature, so t
 bun run lab shapes --question "Triage the blurry logo report." --shape agent --task label --issue issue-101 --model wanders
 ```
 
-**Expect:** the demo prints outcome: off-list.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: off-list for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -126,7 +126,7 @@ The path changes. The agent reads the issue, then the CI log, then reports the f
 bun run lab shapes --question "Can you reproduce the checkout error?" --shape agent --task reproduce --issue issue-103
 ```
 
-**Expect:** the demo prints outcome: reproduced.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: reproduced for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -139,7 +139,7 @@ The CI log for the logo issue is green. The agent says so, and does not make up 
 bun run lab shapes --question "Can you reproduce the blurry logo?" --shape agent --task reproduce --issue issue-101
 ```
 
-**Expect:** the demo prints outcome: not-reproduced.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: not-reproduced for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -152,7 +152,7 @@ The fix names tests/coupon.test.ts. The auditor finds that test failing in the C
 bun run lab shapes --question "Please fix the checkout error." --shape multi --issue issue-103
 ```
 
-**Expect:** the demo prints outcome: passed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: passed for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -165,7 +165,7 @@ The fixer names a test that never failed. A single agent would ship it. The audi
 bun run lab shapes --question "Fix the checkout error for me." --shape multi --issue issue-103 --model invent --approve n
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -178,7 +178,7 @@ Same wrong fix, but the person says yes. The gate is only as good as the person 
 bun run lab shapes --question "Please fix the coupon problem." --shape multi --issue issue-103 --model invent --approve y
 ```
 
-**Expect:** the demo prints outcome: approved by person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: approved by person for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -191,7 +191,7 @@ The CI log is green, so there is no failing test to aim at. The auditor fails th
 bun run lab shapes --question "Please fix the blurry logo." --shape multi --issue issue-101 --approve n
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -202,7 +202,7 @@ Ask: Do the label rules ever change? If not, what does an agent add?
 bun run lab shapes --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Do the label rules ever change? If not, what does an agent add?
@@ -217,7 +217,7 @@ bun test tests/promises/04.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -235,11 +235,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/04-shapes.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/04-shapes.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/04.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

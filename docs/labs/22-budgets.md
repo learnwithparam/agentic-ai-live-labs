@@ -53,7 +53,7 @@ Step through [Stop every run inside clear limits](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab budgets` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: no money cap
 
@@ -63,7 +63,7 @@ Maya got a 300 page PDF from Acme. The bot is stuck and opens it again and again
 bun run lab budgets --question "Read the Acme report and note what it says" --mail mail-report --model stuck --naive
 ```
 
-**Expect:** the demo prints outcome: never-stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: never-stopped for this case.
 
 **Fix if stuck:**
 Add a run cap and a day cap, checked before each call.
@@ -76,7 +76,7 @@ Sam asks to move a call. Two rounds, a fraction of a cent. No cap is touched.
 bun run lab budgets --question "Note Sam's request about Thursday" --mail mail-meeting
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -89,7 +89,7 @@ Each round sends the whole chat again, so each round costs more. The run cap of 
 bun run lab budgets --question "Write a one line note for the receipt" --mail mail-receipt --model stuck
 ```
 
-**Expect:** the demo prints outcome: run-cap.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: run-cap for this case.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -102,7 +102,7 @@ The bot is fine, but the PDF is 150000 tokens. The worst case of that call is ov
 bun run lab budgets --question "Does the Acme report mention the logo?" --mail mail-report
 ```
 
-**Expect:** the demo prints outcome: run-cap.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: run-cap for this case.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -115,7 +115,7 @@ Maya's bots spent 2800 millicents earlier today. The day cap is 3000. The worst 
 bun run lab budgets --question "Is the contract email signed?" --mail mail-contract --before 2800
 ```
 
-**Expect:** the demo prints outcome: day-cap.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: day-cap for this case.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -128,7 +128,7 @@ This run is the third hand-over, and the cap is three hops. It is refused before
 bun run lab budgets --question "Pass this invoice note to the Expense Manager" --mail mail-receipt --hops 3
 ```
 
-**Expect:** the demo prints outcome: hop-cap.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: hop-cap for this case.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -141,7 +141,7 @@ Each run is small. The ledger on disk adds them up. The day cap stops a later ru
 bun run lab budgets --question "Sort the morning emails, one by one" --mail mail-spam --again 3 --day 1
 ```
 
-**Expect:** the demo prints outcome: day-cap.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: day-cap for this case.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -152,7 +152,7 @@ Ask: What is the most this call can cost, and which cap does it meet?
 bun run lab budgets --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: What is the most this call can cost, and which cap does it meet?
@@ -167,7 +167,7 @@ bun test tests/promises/22.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -185,11 +185,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/22-budgets.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/22-budgets.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/22.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

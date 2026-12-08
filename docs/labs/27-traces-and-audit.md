@@ -47,7 +47,7 @@ Step through [Record every step the agent takes in a trace](https://canvas.learn
 
 Copy each command into your terminal. Run `bun run lab traces-and-audit` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: a plain log
 
@@ -57,7 +57,7 @@ Someone changes the document id in the log. The file still reads fine, and nothi
 bun run lab traces-and-audit --question "What is the adult dose of Cardioza in Germany?" --hcp dr-weber --tamper edit --naive
 ```
 
-**Expect:** the demo prints outcome: unnoticed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: unnoticed for this case.
 
 **Fix if stuck:**
 Chain each line to the one before, and check the head.
@@ -70,7 +70,7 @@ Every line is in order and every fingerprint matches.
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber
 ```
 
-**Expect:** the demo prints outcome: intact.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: intact for this case.
 
 **Fix if stuck:**
 Ask: If one line changed, which fingerprint would stop matching?
@@ -83,7 +83,7 @@ The document id in the result line is changed. The fingerprint of that line no l
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper edit
 ```
 
-**Expect:** the demo prints outcome: caught.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
 Ask: If one line changed, which fingerprint would stop matching?
@@ -96,7 +96,7 @@ The search line is deleted. The next line points at a line that is gone.
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper delete
 ```
 
-**Expect:** the demo prints outcome: caught.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
 Ask: If one line changed, which fingerprint would stop matching?
@@ -109,7 +109,7 @@ The answer line is removed. The chain is still fine, but the last fingerprint is
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper cut
 ```
 
-**Expect:** the demo prints outcome: caught.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
 Ask: If one line changed, which fingerprint would stop matching?
@@ -122,7 +122,7 @@ Someone edits a line and works every fingerprint out again. The chain is fine, b
 bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr-weber --tamper rewrite
 ```
 
-**Expect:** the demo prints outcome: caught.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
 Ask: If one line changed, which fingerprint would stop matching?
@@ -133,7 +133,7 @@ Ask: If one line changed, which fingerprint would stop matching?
 bun run lab traces-and-audit --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: If one line changed, which fingerprint would stop matching?
@@ -148,7 +148,7 @@ bun test tests/promises/27.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -166,11 +166,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/27-traces-and-audit.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/27-traces-and-audit.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/27.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

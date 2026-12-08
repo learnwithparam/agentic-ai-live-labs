@@ -101,23 +101,23 @@ export function pageFor(file: string, lab: Lab): string {
 
   out.push(`## ${PARTS[2]}`, "");
   out.push(`Copy each command into your terminal. Run \`bun run lab ${name}\` with nothing else to pick an example from a menu.`, "");
-  if (lab.cases[0].title.startsWith("NAIVE")) out.push("Step 1 is the naive way. Read what goes wrong, then read the rest.", "");
+  if (lab.cases[0].title.startsWith("NAIVE")) out.push("Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.", "");
   lab.cases.forEach((item, index) => {
     out.push(`### Step ${index + 1}: ${item.title}`, "", item.why, "");
     out.push("```bash", commandFor(file, item), "```", "");
-    out.push(`**Expect:** the demo prints outcome: ${item.expect}.`, "");
+    out.push(`**Expect:** the run ends with a box that shows the result. The demo prints outcome: ${item.expect} for this case.`, "");
     out.push("**Fix if stuck:**", fixFor(name, item.expect), "");
   });
   let step = lab.cases.length + 1;
   out.push(`### Step ${step}: Run every case at once`, "", "```bash", `bun run lab ${name} --demo`, "```", "");
-  out.push("**Expect:** every case above runs in turn, and each one prints its outcome.", "");
+  out.push("**Expect:** every case above runs one after another, and each one prints its result.", "");
   out.push("**Fix if stuck:**", `Ask: ${entry.hint}`, "");
   if (lab.promise) {
     step += 1;
     out.push(`### Step ${step}: Run the promise test`, "", lab.promise, "");
     out.push("```bash", `bun test tests/promises/${file.slice(0, 2)}.test.ts`, "```", "");
     out.push("**Expect:** the test passes.", "");
-    out.push("**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.", "");
+    out.push("**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.", "");
     out.push("To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.", "");
   }
   out.push("**Stuck points.**", "");
@@ -128,9 +128,9 @@ export function pageFor(file: string, lab: Lab): string {
   out.push("");
 
   out.push(`## ${PARTS[3]}`, "");
-  out.push(`Open \`labs/${file}\`. Read the code from the top. It holds only the lesson.`, "");
+  out.push(`Open \`labs/${file}\`. Read the code from the top. The file has only the code for the lesson.`, "");
   if (lab.promise) out.push(`The promise test is \`tests/promises/${file.slice(0, 2)}.test.ts\`.`, "");
-  out.push("The screen output is in `show/`. You do not need it to learn.", "");
+  out.push("The code that draws the screen is in `show/`. You can skip it.", "");
 
   const position = LABS.findIndex((item) => item.slug === name);
   const next = LABS[position + 1];

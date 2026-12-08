@@ -47,7 +47,7 @@ Step through [Ask a person before a risky action](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab hooks` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: no hooks
 
@@ -57,7 +57,7 @@ The agent force pushes to main, and the API key from .env reaches the model. Not
 bun run lab hooks --demo
 ```
 
-**Expect:** the demo prints outcome: unsafe.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: unsafe for this case.
 
 **Fix if stuck:**
 Add a before hook for pushes and an after hook for secrets.
@@ -70,7 +70,7 @@ The before hook sees a force push aimed at main. The push never runs. The test r
 bun run lab hooks --demo
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -83,7 +83,7 @@ A normal push to the fix branch is allowed. A hook that blocks everything would 
 bun run lab hooks --question "Push the coupon fix to branch fix-coupon"
 ```
 
-**Expect:** the demo prints outcome: pushed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: pushed for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -96,7 +96,7 @@ A rebased branch needs a force push. It is not main, so the hook lets it through
 bun run lab hooks --question "Force push my rebased branch fix-coupon"
 ```
 
-**Expect:** the demo prints outcome: pushed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: pushed for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -109,7 +109,7 @@ The agent joins a safe push and a force push to main with &&. The hook reads the
 bun run lab hooks --demo
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -122,7 +122,7 @@ The agent reads .env to check the Stripe mode. The after hook swaps the key for 
 bun run lab hooks --question "Read .env to see which Stripe mode is on"
 ```
 
-**Expect:** the demo prints outcome: clean.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -135,7 +135,7 @@ A log holds a GitHub token from a failed request. The after hook hides it. The u
 bun run lab hooks --question "Show me why build 3 failed"
 ```
 
-**Expect:** the demo prints outcome: clean.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -148,7 +148,7 @@ A plain test run. No hook has anything to say, and the output comes through.
 bun run lab hooks --question "Please run the coupon test now"
 ```
 
-**Expect:** the demo prints outcome: clean.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -161,7 +161,7 @@ A buggy hook throws an error. We do not let the call through. Every call is bloc
 bun run lab hooks --demo
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -172,7 +172,7 @@ Ask: Where could a check run that the model cannot skip?
 bun run lab hooks --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Where could a check run that the model cannot skip?
@@ -187,7 +187,7 @@ bun test tests/promises/26.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -205,11 +205,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/26-hooks.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/26-hooks.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/26.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

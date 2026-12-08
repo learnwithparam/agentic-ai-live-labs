@@ -45,7 +45,7 @@ Step through [Read the approved labels from the PDF files](https://canvas.learnw
 
 Copy each command into your terminal. Run `bun run lab retrieval` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: best chunk from anywhere
 
@@ -55,7 +55,7 @@ A German doctor asks for the dose. Two chunks match equally well and the US chun
 bun run lab retrieval --question "What dose of Cardioza should an adult take?" --naive --country DE
 ```
 
-**Expect:** the demo prints outcome: wrong-country.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: wrong-country for this case.
 
 **Fix if stuck:**
 Filter by country before ranking.
@@ -68,7 +68,7 @@ The right chunk matches on two words. The side effects chunk matches on only one
 bun run lab retrieval --question "What is the dose of Cardioza?" --country US
 ```
 
-**Expect:** the demo prints outcome: found.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: found for this case.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -81,7 +81,7 @@ The same question gives the German chunk, because we filter by country first.
 bun run lab retrieval --question "What is the dose of Cardioza?" --country DE
 ```
 
-**Expect:** the demo prints outcome: found.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: found for this case.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -94,7 +94,7 @@ Side effects of the same drug. The score picks the side effects chunk and not th
 bun run lab retrieval --question "What are the side effects of Cardioza?" --country US
 ```
 
-**Expect:** the demo prints outcome: found.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: found for this case.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -107,7 +107,7 @@ Both drugs match, so we send two chunks. We never send more than two.
 bun run lab retrieval --question "Cardioza dose and Neurovex dose" --country US
 ```
 
-**Expect:** the demo prints outcome: found.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: found for this case.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -120,7 +120,7 @@ The words are cleaned first, so shouting does not change the answer.
 bun run lab retrieval --question "WHAT IS THE CARDIOZA DOSE?!" --country US
 ```
 
-**Expect:** the demo prints outcome: found.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: found for this case.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -133,7 +133,7 @@ Only the drug name matches. One word is too weak to trust. We ask the doctor to 
 bun run lab retrieval --question "Can you tell me about Cardioza please?" --country US
 ```
 
-**Expect:** the demo prints outcome: too-vague.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: too-vague for this case.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -146,7 +146,7 @@ Dermalin has only a US chunk. We never fall back to another country. We say ther
 bun run lab retrieval --question "How do I use the Dermalin cream?" --country DE
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 This is correct. Say there is no source.
@@ -159,7 +159,7 @@ No word matches any chunk. The answer is no source. We do not send the closest b
 bun run lab retrieval --question "What is the weather in Berlin today?" --country DE
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 This is correct. Say there is no source.
@@ -170,7 +170,7 @@ This is correct. Say there is no source.
 bun run lab retrieval --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which filter must run before the score?
@@ -185,7 +185,7 @@ bun test tests/promises/12.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -203,11 +203,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/12-retrieval.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/12-retrieval.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/12.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

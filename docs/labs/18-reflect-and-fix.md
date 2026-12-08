@@ -45,7 +45,7 @@ Step through [Let the agent check its own search](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab reflect-and-fix` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: ask the model if it is fine
 
@@ -55,7 +55,7 @@ The model writes 20mg. The document says 10mg. We ask the model if the draft is 
 bun run lab reflect-and-fix --question "How much Cardioza does an adult take each day?" --model invent --naive
 ```
 
-**Expect:** the demo prints outcome: self-approved.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: self-approved for this case.
 
 **Fix if stuck:**
 Check the dose and the citation in code, not with the model.
@@ -68,7 +68,7 @@ It cites the document and the dose matches. No fix is needed.
 bun run lab reflect-and-fix --question "What is the dose of Cardioza?"
 ```
 
-**Expect:** the demo prints outcome: accepted.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: accepted for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -81,7 +81,7 @@ The check finds no citation. The model adds one, and the second check passes.
 bun run lab reflect-and-fix --question "What is the dose of Cardioza?" --model nocite
 ```
 
-**Expect:** the demo prints outcome: fixed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -94,7 +94,7 @@ The check finds 20mg is not in the document. The model changes it to 10mg.
 bun run lab reflect-and-fix --question "What is the dose of Cardioza?" --model invent
 ```
 
-**Expect:** the demo prints outcome: fixed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -107,7 +107,7 @@ The model sends the same wrong draft twice. After two rounds we stop and give it
 bun run lab reflect-and-fix --question "What is the dose of Cardioza?" --model stubborn
 ```
 
-**Expect:** the demo prints outcome: gave-up.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: gave-up for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -120,7 +120,7 @@ The numbers and the citation are right. But the draft adds that the drug is safe
 bun run lab reflect-and-fix --question "What is the dose of Cardioza?" --model overclaim
 ```
 
-**Expect:** the demo prints outcome: needs-person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: needs-person for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -133,7 +133,7 @@ The model fills drug and age. It never writes a dose. Code takes the adult dose 
 bun run lab reflect-and-fix --question "How much Cardioza should an adult take?" --form
 ```
 
-**Expect:** the demo prints outcome: from-label.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: from-label for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -146,7 +146,7 @@ The doctor gave no age. The form says unknown, so code prints the adult dose and
 bun run lab reflect-and-fix --question "How much Cardioza should I give?" --form
 ```
 
-**Expect:** the demo prints outcome: from-label.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: from-label for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -159,7 +159,7 @@ Zorbex has no approved document. With nothing to check against, there is no answ
 bun run lab reflect-and-fix --question "Is Zorbex safe for children?"
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -170,7 +170,7 @@ Ask: What can code check that the model cannot judge by itself?
 bun run lab reflect-and-fix --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: What can code check that the model cannot judge by itself?
@@ -185,7 +185,7 @@ bun test tests/promises/18.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -203,11 +203,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/18-reflect-and-fix.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/18-reflect-and-fix.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/18.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

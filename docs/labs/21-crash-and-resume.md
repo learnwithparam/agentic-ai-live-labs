@@ -48,7 +48,7 @@ Step through [Resume a long job after a crash](https://canvas.learnwithparam.com
 
 Copy each command into your terminal. Run `bun run lab crash-and-resume` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: start over after a kill
 
@@ -58,7 +58,7 @@ The program dies after it emails lead 17. The restart begins at the top. The fir
 bun run lab crash-and-resume --question "Send a follow-up to the 40 quiet leads" --scenario naive
 ```
 
-**Expect:** the demo prints outcome: duplicates.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: duplicates for this case.
 
 **Fix if stuck:**
 Read the ledger before each send.
@@ -71,7 +71,7 @@ All 40 leads get one email, and the ledger lists all 40.
 bun run lab crash-and-resume --question "Send a follow-up to the 40 quiet leads" --scenario clean
 ```
 
-**Expect:** the demo prints outcome: ok.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ok for this case.
 
 **Fix if stuck:**
 Ask: Where does the program record what it already did?
@@ -84,7 +84,7 @@ The program dies after the ledger holds lead 17. The restart skips 17 leads and 
 bun run lab crash-and-resume --question "Send a follow-up to the 40 quiet leads" --scenario resume
 ```
 
-**Expect:** the demo prints outcome: ok.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ok for this case.
 
 **Fix if stuck:**
 Ask: Where does the program record what it already did?
@@ -97,7 +97,7 @@ The email went out but the ledger line was not written. The restart tries lead 1
 bun run lab crash-and-resume --question "Send a follow-up to the 40 quiet leads" --scenario between
 ```
 
-**Expect:** the demo prints outcome: ok.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ok for this case.
 
 **Fix if stuck:**
 Ask: Where does the program record what it already did?
@@ -110,7 +110,7 @@ Every lead is in the ledger. The second run does nothing at all.
 bun run lab crash-and-resume --question "Send a follow-up to the 40 quiet leads" --scenario done
 ```
 
-**Expect:** the demo prints outcome: ok.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ok for this case.
 
 **Fix if stuck:**
 Ask: Where does the program record what it already did?
@@ -121,7 +121,7 @@ Ask: Where does the program record what it already did?
 bun run lab crash-and-resume --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Where does the program record what it already did?
@@ -136,7 +136,7 @@ bun test tests/promises/21.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -154,11 +154,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/21-crash-and-resume.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/21-crash-and-resume.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/21.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
