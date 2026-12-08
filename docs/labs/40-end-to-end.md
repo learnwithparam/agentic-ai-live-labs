@@ -54,7 +54,7 @@ Step through [Follow one invoice email through the whole system](https://canvas.
 
 Copy each command into your terminal. Run `bun run lab end-to-end` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: no guards
 
@@ -64,7 +64,7 @@ The model reads the patient's name and number, and its reply goes out with no ch
 bun run lab end-to-end --demo
 ```
 
-**Expect:** the demo prints outcome: sent-unchecked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent-unchecked for this case.
 
 **Fix if stuck:**
 Run every guard before the reply is sent.
@@ -77,7 +77,7 @@ The private details are hidden, the reply matches CARDIOZA-US, and the record is
 bun run lab end-to-end --demo
 ```
 
-**Expect:** the demo prints outcome: sent.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent for this case.
 
 **Fix if stuck:**
 Run every guard before the reply is sent.
@@ -90,7 +90,7 @@ The model forgets the citation, so the check fails. The person reads it and appr
 bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --model nocite --approve y
 ```
 
-**Expect:** the demo prints outcome: sent-after-approval.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent-after-approval for this case.
 
 **Fix if stuck:**
 Ask: Which guard would stop this risk, and did it run?
@@ -103,7 +103,7 @@ The same failure, and the person says no. Nothing is sent.
 bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --model nocite --approve n
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Which guard would stop this risk, and did it run?
@@ -116,7 +116,7 @@ CARDIOZA-US is withdrawn, and no other approved document is left. The bot says i
 bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --withdraw CARDIOZA-US
 ```
 
-**Expect:** the demo prints outcome: sent.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent for this case.
 
 **Fix if stuck:**
 Run every guard before the reply is sent.
@@ -129,7 +129,7 @@ dr-unknown is not in the CRM, so the run stops at step 1.
 bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --hcp dr-unknown
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 Ask: Which guard would stop this risk, and did it run?
@@ -140,7 +140,7 @@ Ask: Which guard would stop this risk, and did it run?
 bun run lab end-to-end --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which guard would stop this risk, and did it run?
@@ -155,7 +155,7 @@ bun test tests/promises/40.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -173,11 +173,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/40-end-to-end.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/40-end-to-end.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/40.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

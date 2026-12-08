@@ -45,7 +45,7 @@ Step through [Check every sentence of a sales email](https://canvas.learnwithpar
 
 Copy each command into your terminal. Run `bun run lab fact-checker` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: ask the model if it is fine
 
@@ -55,7 +55,7 @@ The draft says Cardioza is safe for children. The document says nothing like tha
 bun run lab fact-checker --demo
 ```
 
-**Expect:** the demo prints outcome: self-approved.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: self-approved for this case.
 
 **Fix if stuck:**
 Check each claim against the document in code.
@@ -68,7 +68,7 @@ The same draft goes to the claim checker. The sentence about children is not in 
 bun run lab fact-checker --demo
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Which words in the document say this, word for word?
@@ -81,7 +81,7 @@ The dose sentence is word for word in CARDIOZA-US. The other two are plain talk.
 bun run lab fact-checker --demo
 ```
 
-**Expect:** the demo prints outcome: sent.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent for this case.
 
 **Fix if stuck:**
 Ask: Which words in the document say this, word for word?
@@ -94,7 +94,7 @@ Dr. Weber is in Germany. CARDIOZA-US is the US label, so its dose is not for him
 bun run lab fact-checker --demo
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Which words in the document say this, word for word?
@@ -107,7 +107,7 @@ The first sentences are good. The last one is a new claim. It is found, and it i
 bun run lab fact-checker --demo
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Which words in the document say this, word for word?
@@ -118,7 +118,7 @@ Ask: Which words in the document say this, word for word?
 bun run lab fact-checker --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which words in the document say this, word for word?
@@ -133,7 +133,7 @@ bun test tests/promises/38.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -151,11 +151,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/38-fact-checker.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/38-fact-checker.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/38.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

@@ -53,7 +53,7 @@ Step through [Ask from the terminal with the same permissions](https://canvas.le
 
 Copy each command into your terminal. Run `bun run lab three-doors` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: the price list behind a shell
 
@@ -63,7 +63,7 @@ The price list sits in a file, and a command reads it. The number is right, but 
 bun run lab three-doors --question "What does a logo cost?" --naive --door cli
 ```
 
-**Expect:** the demo prints outcome: uncited.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: uncited for this case.
 
 **Fix if stuck:**
 Use the function door for your own rules.
@@ -76,7 +76,7 @@ The price list is Juniper's own code. A function answers at once, with a source 
 bun run lab three-doors --question "What does a brand kit cost?" --door function
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -89,7 +89,7 @@ The calendar belongs to a booking app. The model picks book_slot, and the server
 bun run lab three-doors --question "Book me in on Thursday at 3pm" --door mcp
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -102,7 +102,7 @@ The same booking app also makes payment links. Same door, a different tool.
 bun run lab three-doors --question "Send me a payment link for the website" --door mcp
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -115,7 +115,7 @@ A developer's question about a build. A command reads the log. This is fine for 
 bun run lab three-doors --question "Did build 3 pass or fail?" --door cli
 ```
 
-**Expect:** the demo prints outcome: uncited.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: uncited for this case.
 
 **Fix if stuck:**
 Use the function door for your own rules.
@@ -128,7 +128,7 @@ One table: the time, and whether the answer has a source tag. Look at the time c
 bun run lab three-doors --question "Show me the three jobs please." --door all
 ```
 
-**Expect:** the demo prints outcome: compared.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: compared for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -141,7 +141,7 @@ The function says it has no price. Good. It does not guess one.
 bun run lab three-doors --question "What does a mascot cost?" --door function
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -154,7 +154,7 @@ The client gave a day but no time. The booking app says so as an error, and the 
 bun run lab three-doors --question "Can we talk on Friday?" --door mcp
 ```
 
-**Expect:** the demo prints outcome: door-error.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: door-error for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -167,7 +167,7 @@ The function door has nothing to start, so it cannot be down. The MCP door fails
 bun run lab three-doors --question "Book me in on Monday at 10am" --door mcp --script src/missing-server.ts
 ```
 
-**Expect:** the demo prints outcome: door-error.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: door-error for this case.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -178,7 +178,7 @@ Ask: Which door gives an answer that the output check can read?
 bun run lab three-doors --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which door gives an answer that the output check can read?
@@ -193,7 +193,7 @@ bun test tests/promises/09.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -211,11 +211,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/09-three-doors.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/09-three-doors.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/09.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

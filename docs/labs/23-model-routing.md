@@ -47,7 +47,7 @@ Step through [Route each call to the right model](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab model-routing` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: always the strong model
 
@@ -57,7 +57,7 @@ All 500 emails and the Acme reply go to the strong model, and nobody checks the 
 bun run lab model-routing --question "Sort the week's 500 emails and reply to Acme" --mail mail-contract --naive
 ```
 
-**Expect:** the demo prints outcome: always-big.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: always-big for this case.
 
 **Fix if stuck:**
 Try the small model first, then check its answer.
@@ -70,7 +70,7 @@ Sam asks to move a call. The small reply is polite, signed and has no amounts to
 bun run lab model-routing --question "Reply to Sam about moving the call to Thursday" --mail mail-meeting
 ```
 
-**Expect:** the demo prints outcome: small.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: small for this case.
 
 **Fix if stuck:**
 This is correct. The check named the problem, and the retry passed.
@@ -83,7 +83,7 @@ The Acme reply leaves out the 18000 total. The check names the problem, the smal
 bun run lab model-routing --question "Reply to the signed Acme contract" --mail mail-contract --small nocite
 ```
 
-**Expect:** the demo prints outcome: small-retry.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: small-retry for this case.
 
 **Fix if stuck:**
 This is correct. The check named the problem, and the retry passed.
@@ -96,7 +96,7 @@ It writes 19000 each time. The check catches it in code, twice. Like a junior wh
 bun run lab model-routing --question "Confirm the Acme total in the reply" --mail mail-contract --small invent
 ```
 
-**Expect:** the demo prints outcome: big.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: big for this case.
 
 **Fix if stuck:**
 Ask: Which answers need the strong model, and how would we know?
@@ -109,7 +109,7 @@ Neither the small nor the strong model passes the check. We send nothing, and Ma
 bun run lab model-routing --question "Draft the contract thank-you for Maya" --mail mail-contract --small invent --big invent
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 Ask: Which answers need the strong model, and how would we know?
@@ -120,7 +120,7 @@ Ask: Which answers need the strong model, and how would we know?
 bun run lab model-routing --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which answers need the strong model, and how would we know?
@@ -135,7 +135,7 @@ bun test tests/promises/23.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -153,11 +153,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/23-model-routing.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/23-model-routing.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/23.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

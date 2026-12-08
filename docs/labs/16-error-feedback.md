@@ -46,7 +46,7 @@ Step through [Retry a failed tool call using the error](https://canvas.learnwith
 
 Copy each command into your terminal. Run `bun run lab error-feedback` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: an error that says nothing
 
@@ -56,7 +56,7 @@ The model writes the category fonts, which the API does not accept. The error on
 bun run lab error-feedback --question "File the font licence receipt." --naive
 ```
 
-**Expect:** the demo prints outcome: gave-up.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: gave-up for this case.
 
 **Fix if stuck:**
 Name the allowed categories in the error text.
@@ -69,7 +69,7 @@ The task names the category. Nothing to fix, so one try.
 bun run lab error-feedback --question "File the cloud hosting bill as hosting."
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -82,7 +82,7 @@ The model writes lunch. The error lists the five categories, so the model picks 
 bun run lab error-feedback --question "File the Acme client lunch."
 ```
 
-**Expect:** the demo prints outcome: fixed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -95,7 +95,7 @@ The model writes a receipt id that does not exist. The error lists the real ids,
 bun run lab error-feedback --question "Please book the train ticket as travel."
 ```
 
-**Expect:** the demo prints outcome: fixed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -108,7 +108,7 @@ The receipt id is fixed first, then the category. That is three tries, which is 
 bun run lab error-feedback --question "Next, the font licence receipt."
 ```
 
-**Expect:** the demo prints outcome: fixed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -121,7 +121,7 @@ Gift cards are not software, meals, hosting, travel or office. The model must no
 bun run lab error-feedback --question "Can you file the team gift cards?"
 ```
 
-**Expect:** the demo prints outcome: ask-person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ask-person for this case.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -134,7 +134,7 @@ There is no parking receipt in the books. The model cannot guess one, so a perso
 bun run lab error-feedback --question "Please handle the parking fine from Friday."
 ```
 
-**Expect:** the demo prints outcome: ask-person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ask-person for this case.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -145,7 +145,7 @@ Ask: What would the model need to read to change its call?
 bun run lab error-feedback --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: What would the model need to read to change its call?
@@ -160,7 +160,7 @@ bun test tests/promises/16.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -178,11 +178,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/16-error-feedback.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/16-error-feedback.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/16.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

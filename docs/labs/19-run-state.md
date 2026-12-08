@@ -52,7 +52,7 @@ Step through [Resume a long job after a crash](https://canvas.learnwithparam.com
 
 Copy each command into your terminal. Run `bun run lab run-state` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: progress in memory
 
@@ -62,7 +62,7 @@ The program dies after twelve applicants. The restart knows nothing, so it scree
 bun run lab run-state --demo
 ```
 
-**Expect:** the demo prints outcome: starts-over.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: starts-over for this case.
 
 **Fix if stuck:**
 Save the record to disk after each try.
@@ -75,7 +75,7 @@ Thirty applicants, no trouble. The record on disk says done.
 bun run lab run-state --question "Score the first 30 applicants today." --from 1 --count 30
 ```
 
-**Expect:** the demo prints outcome: done.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: done for this case.
 
 **Fix if stuck:**
 Ask: What could a restarted program read to know where it stopped?
@@ -88,7 +88,7 @@ The program dies after twelve applicants. The restart reads the record, skips th
 bun run lab run-state --question "Screen thirty applicants, and the laptop sleeps." --from 1 --count 30 --crash 12
 ```
 
-**Expect:** the demo prints outcome: resumed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: resumed for this case.
 
 **Fix if stuck:**
 Ask: What could a restarted program read to know where it stopped?
@@ -101,7 +101,7 @@ The CV service is busy for applicant 77. The bot tries again, the second try wor
 bun run lab run-state --question "Screen applicants 71 to 80." --from 71 --count 10
 ```
 
-**Expect:** the demo prints outcome: recovered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: recovered for this case.
 
 **Fix if stuck:**
 Ask: What could a restarted program read to know where it stopped?
@@ -114,7 +114,7 @@ The CV file of applicant 40 is empty. Two tries fail, so a third would too. The 
 bun run lab run-state --question "Screen all 120 applicants tonight." --from 1 --count 120
 ```
 
-**Expect:** the demo prints outcome: needs-person.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: needs-person for this case.
 
 **Fix if stuck:**
 This is correct. Fix that CV, then run again.
@@ -127,7 +127,7 @@ A run saved one applicant, then its program died. The record still says running.
 bun run lab run-state --question "Is the overnight screening still going?" --stalled
 ```
 
-**Expect:** the demo prints outcome: stalled.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stalled for this case.
 
 **Fix if stuck:**
 Ask: What could a restarted program read to know where it stopped?
@@ -140,7 +140,7 @@ Asking about an id we never saved gives a clear answer, not a crash.
 bun run lab run-state --question "What is run R-nothing doing?" --ask --run R-nothing
 ```
 
-**Expect:** the demo prints outcome: unknown.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: unknown for this case.
 
 **Fix if stuck:**
 Ask: What could a restarted program read to know where it stopped?
@@ -151,7 +151,7 @@ Ask: What could a restarted program read to know where it stopped?
 bun run lab run-state --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: What could a restarted program read to know where it stopped?
@@ -166,7 +166,7 @@ bun test tests/promises/19.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -184,11 +184,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/19-run-state.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/19-run-state.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/19.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

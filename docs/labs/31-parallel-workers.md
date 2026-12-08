@@ -50,7 +50,7 @@ Step through [Run several workers at once](https://canvas.learnwithparam.com/cas
 
 Copy each command into your terminal. Run `bun run lab parallel-workers` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: one source after another
 
@@ -60,7 +60,7 @@ The sources run in a line. Four seconds go by before the note is ready.
 bun run lab parallel-workers --question "Research the rival of the bakery before Friday." --prospect prospect-bakery --naive
 ```
 
-**Expect:** the demo prints outcome: slow.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: slow for this case.
 
 **Fix if stuck:**
 Start all workers at the same time.
@@ -73,7 +73,7 @@ All four start together. The note is ready in about one second.
 bun run lab parallel-workers --question "Research the rival of the bakery before Friday." --prospect prospect-bakery
 ```
 
-**Expect:** the demo prints outcome: complete.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: complete for this case.
 
 **Fix if stuck:**
 Ask: What happens to the note if one source never answers?
@@ -86,7 +86,7 @@ The gym has a rival with a busy social feed. The same four workers still run at 
 bun run lab parallel-workers --question "Research the rival of the gym before Friday." --prospect prospect-gym
 ```
 
-**Expect:** the demo prints outcome: complete.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: complete for this case.
 
 **Fix if stuck:**
 Ask: What happens to the note if one source never answers?
@@ -99,7 +99,7 @@ The social feed never answers. The lead stops that worker at the deadline and se
 bun run lab parallel-workers --question "Research the rival of the bakery before Friday." --prospect prospect-bakery --stuck social
 ```
 
-**Expect:** the demo prints outcome: partial.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: partial for this case.
 
 **Fix if stuck:**
 Ask: What happens to the note if one source never answers?
@@ -112,7 +112,7 @@ The pricing worker dies. The note names the missing part, and the other three co
 bun run lab parallel-workers --question "Research the rival of the bakery before Friday." --prospect prospect-bakery --crash pricing
 ```
 
-**Expect:** the demo prints outcome: partial.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: partial for this case.
 
 **Fix if stuck:**
 Ask: What happens to the note if one source never answers?
@@ -123,7 +123,7 @@ Ask: What happens to the note if one source never answers?
 bun run lab parallel-workers --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: What happens to the note if one source never answers?
@@ -138,7 +138,7 @@ bun test tests/promises/31.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -156,11 +156,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/31-parallel-workers.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/31-parallel-workers.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/31.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

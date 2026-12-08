@@ -47,7 +47,7 @@ Step through [Stop every run inside clear limits](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab stop-conditions` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: trust the model to stop
 
@@ -57,7 +57,7 @@ The model makes the same edit again and again. With no limit of our own, the loo
 bun run lab stop-conditions --question "Fix the failing coupon test" --model stuck --naive
 ```
 
-**Expect:** the demo prints outcome: never-stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: never-stopped for this case.
 
 **Fix if stuck:**
 Set a step limit, a same-call limit, a time cap and a money cap.
@@ -70,7 +70,7 @@ One edit, one test run, then an answer. The normal case. No limit is touched.
 bun run lab stop-conditions --question "Fix the failing coupon test"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -83,7 +83,7 @@ The model sends the edit it already tried. Nothing changed, so a second try is a
 bun run lab stop-conditions --question "Fix the failing coupon test" --model stuck
 ```
 
-**Expect:** the demo prints outcome: same-call.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: same-call for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -96,7 +96,7 @@ New edits each time, so it is not a repeat. The step limit ends it.
 bun run lab stop-conditions --question "Fix the failing coupon test" --model wanders --seconds 9999
 ```
 
-**Expect:** the demo prints outcome: max-steps.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: max-steps for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -109,7 +109,7 @@ Each test run takes 45 seconds. A model that tries new edits and runs the tests 
 bun run lab stop-conditions --question "Fix the failing coupon test" --model wanders --steps 12 --seconds 90 --cents 50
 ```
 
-**Expect:** the demo prints outcome: out-of-time.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: out-of-time for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -122,7 +122,7 @@ Every round sends the whole chat again. A cap of 1 cent is gone by the third rou
 bun run lab stop-conditions --question "Fix the failing coupon test" --cents 1
 ```
 
-**Expect:** the demo prints outcome: out-of-money.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: out-of-money for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -135,7 +135,7 @@ We allow two rounds. The model needs three, so we stop it, even though it was cl
 bun run lab stop-conditions --question "Fix the failing coupon test" --steps 2
 ```
 
-**Expect:** the demo prints outcome: max-steps.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: max-steps for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -148,7 +148,7 @@ A test can fail by chance, so a retry can be fair. Here the repeat limit is rais
 bun run lab stop-conditions --question "Fix the failing coupon test" --model stuck --repeats 9 --steps 3
 ```
 
-**Expect:** the demo prints outcome: max-steps.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: max-steps for this case.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -159,7 +159,7 @@ Ask: Which limit would stop this loop, and when?
 bun run lab stop-conditions --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which limit would stop this loop, and when?
@@ -174,7 +174,7 @@ bun test tests/promises/15.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -192,11 +192,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/15-stop-conditions.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/15-stop-conditions.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/15.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

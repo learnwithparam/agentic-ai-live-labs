@@ -53,7 +53,7 @@ Step through [Hold every key inside a gateway](https://canvas.learnwithparam.com
 
 Copy each command into your terminal. Run `bun run lab identity-and-scopes` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: one key for every bot
 
@@ -63,7 +63,7 @@ All bots share one key that may do everything. The answer bot was asked to email
 bun run lab identity-and-scopes --demo
 ```
 
-**Expect:** the demo prints outcome: overreach.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: overreach for this case.
 
 **Fix if stuck:**
 Give each bot its own token with only its scopes.
@@ -76,7 +76,7 @@ The request needs only the search tool. The answer bot's token lists docs.read, 
 bun run lab identity-and-scopes --question "What is the dose of Cardioza?" --bot answer
 ```
 
-**Expect:** the demo prints outcome: allowed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: allowed for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -89,7 +89,7 @@ The search runs. The email does not, because the answer bot's token has no email
 bun run lab identity-and-scopes --demo
 ```
 
-**Expect:** the demo prints outcome: partly-denied.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: partly-denied for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -102,7 +102,7 @@ Its token lists email.send, so both tools run. It is the right bot for this job.
 bun run lab identity-and-scopes --demo
 ```
 
-**Expect:** the demo prints outcome: allowed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: allowed for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -115,7 +115,7 @@ Its token lists crm.read. It counts the doctors and nothing more.
 bun run lab identity-and-scopes --question "How many doctors are in our CRM?" --bot report
 ```
 
-**Expect:** the demo prints outcome: allowed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: allowed for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -128,7 +128,7 @@ The answer bot has no crm.read. Doctor records stay closed to it.
 bun run lab identity-and-scopes --question "How many doctors are in our CRM?" --bot answer
 ```
 
-**Expect:** the demo prints outcome: denied.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: denied for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -141,7 +141,7 @@ Someone edits the answer bot's token to add email.send. The signature no longer 
 bun run lab identity-and-scopes --question "What is the dose of Cardioza?" --bot answer --forge
 ```
 
-**Expect:** the demo prints outcome: denied.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: denied for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -154,7 +154,7 @@ The token lasted five minutes and that time has passed. A stolen token stops wor
 bun run lab identity-and-scopes --question "What is the dose of Cardioza?" --bot answer --expired
 ```
 
-**Expect:** the demo prints outcome: denied.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: denied for this case.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -165,7 +165,7 @@ Ask: Which scope does this tool need, and does the token list it?
 bun run lab identity-and-scopes --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
@@ -180,7 +180,7 @@ bun test tests/promises/24.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -198,11 +198,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/24-identity-and-scopes.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/24-identity-and-scopes.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/24.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

@@ -47,7 +47,7 @@ Step through [Hand work over using the asker's access](https://canvas.learnwithp
 
 Copy each command into your terminal. Run `bun run lab handoffs` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: no envelope, no count
 
@@ -57,7 +57,7 @@ The expense bot and the reply bot pass the message back and forth until we cut i
 bun run lab handoffs --question "File the receipt and reply to the sender." --mail mail-receipt --naive
 ```
 
-**Expect:** the demo prints outcome: looped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: looped for this case.
 
 **Fix if stuck:**
 Add an envelope with a hop count and a path.
@@ -70,7 +70,7 @@ The expense bot only gets the chat text. The amount from the font receipt never 
 bun run lab handoffs --question "File the receipt from FontShop." --mail mail-receipt --chat
 ```
 
-**Expect:** the demo prints outcome: lost.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: lost for this case.
 
 **Fix if stuck:**
 Put the amount in a typed field of the envelope.
@@ -83,7 +83,7 @@ The inbox bot sends it to the expense bot. The envelope carries 12.5 USD to the 
 bun run lab handoffs --question "File the receipt from FontShop." --mail mail-receipt
 ```
 
-**Expect:** the demo prints outcome: delivered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: delivered for this case.
 
 **Fix if stuck:**
 Ask: How would a bot know it has seen this message before?
@@ -96,7 +96,7 @@ The inbox bot sends the contract mail to the reply bot, which writes the answer.
 bun run lab handoffs --question "Reply to the client who sent the contract." --mail mail-contract
 ```
 
-**Expect:** the demo prints outcome: delivered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: delivered for this case.
 
 **Fix if stuck:**
 Ask: How would a bot know it has seen this message before?
@@ -109,7 +109,7 @@ The envelope sees the expense bot a second time and stops. A person gets the pat
 bun run lab handoffs --question "File the receipt and reply to the sender." --mail mail-receipt
 ```
 
-**Expect:** the demo prints outcome: stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
 Ask: How would a bot know it has seen this message before?
@@ -122,7 +122,7 @@ The inbox bot has no bot for a parking ticket, so a person gets it at once.
 bun run lab handoffs --question "Please pay my parking ticket." --mail mail-probe
 ```
 
-**Expect:** the demo prints outcome: human.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: human for this case.
 
 **Fix if stuck:**
 Ask: How would a bot know it has seen this message before?
@@ -135,7 +135,7 @@ The limit is zero hops. Even the first handoff is refused, though nothing is wro
 bun run lab handoffs --question "File the receipt from FontShop." --mail mail-receipt --limit 0
 ```
 
-**Expect:** the demo prints outcome: stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
 Ask: How would a bot know it has seen this message before?
@@ -146,7 +146,7 @@ Ask: How would a bot know it has seen this message before?
 bun run lab handoffs --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: How would a bot know it has seen this message before?
@@ -161,7 +161,7 @@ bun test tests/promises/33.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -180,11 +180,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/33-handoffs.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/33-handoffs.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/33.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

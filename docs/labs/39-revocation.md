@@ -46,7 +46,7 @@ Step through [Answer only from the label in force today](https://canvas.learnwit
 
 Copy each command into your terminal. Run `bun run lab revocation` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: serve the saved answer
 
@@ -56,7 +56,7 @@ CARDIOZA-US is withdrawn after the first answer. The saved answer still holds it
 bun run lab revocation --question "What is the dose of Cardioza for Dr. Lee?" --withdraw CARDIOZA-US --naive
 ```
 
-**Expect:** the demo prints outcome: stale.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stale for this case.
 
 **Fix if stuck:**
 Check the withdrawal list on every cached reply.
@@ -69,7 +69,7 @@ The saved answer cites CARDIOZA-US. It is deleted. Nothing else is approved for 
 bun run lab revocation --question "What is the dose of Cardioza for Dr. Lee?" --withdraw CARDIOZA-US
 ```
 
-**Expect:** the demo prints outcome: no-answer.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-answer for this case.
 
 **Fix if stuck:**
 Ask: Does the cache check the withdrawal list before it replies?
@@ -82,7 +82,7 @@ CARDIOZA-DE is for Germany. It is withdrawn, but Dr. Lee is in the US, so the sa
 bun run lab revocation --question "What is the dose of Cardioza for Dr. Lee?" --withdraw CARDIOZA-DE
 ```
 
-**Expect:** the demo prints outcome: cache.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: cache for this case.
 
 **Fix if stuck:**
 Ask: Does the cache check the withdrawal list before it replies?
@@ -95,7 +95,7 @@ The second ask is served from the saved answer. It is fast, and it is still appr
 bun run lab revocation --question "What is the dose of Cardioza for Dr. Lee?"
 ```
 
-**Expect:** the demo prints outcome: cache.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: cache for this case.
 
 **Fix if stuck:**
 Ask: Does the cache check the withdrawal list before it replies?
@@ -108,7 +108,7 @@ There is no saved answer. The document is withdrawn after the search and before 
 bun run lab revocation --question "What is the dose of Cardioza for Dr. Lee?" --late CARDIOZA-US
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 Ask: Does the cache check the withdrawal list before it replies?
@@ -119,7 +119,7 @@ Ask: Does the cache check the withdrawal list before it replies?
 bun run lab revocation --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Does the cache check the withdrawal list before it replies?
@@ -134,7 +134,7 @@ bun test tests/promises/39.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -152,11 +152,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/39-revocation.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/39-revocation.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/39.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

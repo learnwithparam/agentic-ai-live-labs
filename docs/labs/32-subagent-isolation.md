@@ -43,7 +43,7 @@ Step through [Give each helper its own fresh context](https://canvas.learnwithpa
 
 Copy each command into your terminal. Run `bun run lab subagent-isolation` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: the main agent reads everything
 
@@ -53,7 +53,7 @@ The main agent reads all forty logs by itself. Its space fills with quiet lines.
 bun run lab subagent-isolation --question "Triage this week's CI logs." --naive
 ```
 
-**Expect:** the demo prints outcome: flooded.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: flooded for this case.
 
 **Fix if stuck:**
 Hand the logs to a helper.
@@ -66,7 +66,7 @@ The helper reads the forty logs. The main agent keeps three short lines.
 bun run lab subagent-isolation --question "Which builds failed this week, and why?"
 ```
 
-**Expect:** the demo prints outcome: clean.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
 Ask: Which lines does the main agent really need to answer?
@@ -79,7 +79,7 @@ The report names the coupon test in build-2 and build-3. It stays three short li
 bun run lab subagent-isolation --question "Why did the coupon test break?"
 ```
 
-**Expect:** the demo prints outcome: clean.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
 Ask: Which lines does the main agent really need to answer?
@@ -92,7 +92,7 @@ The helper finds one build that timed out. The main agent keeps the same short r
 bun run lab subagent-isolation --question "Did anything time out overnight?"
 ```
 
-**Expect:** the demo prints outcome: clean.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
 Ask: Which lines does the main agent really need to answer?
@@ -105,7 +105,7 @@ The helper lists a build that is not in the logs. The main agent checks the repo
 bun run lab subagent-isolation --question "Which builds failed for Acme?" --model invent
 ```
 
-**Expect:** the demo prints outcome: no-answer.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-answer for this case.
 
 **Fix if stuck:**
 Ask: Which lines does the main agent really need to answer?
@@ -118,7 +118,7 @@ The helper never finishes. The main agent gets a short failure note, not the hel
 bun run lab subagent-isolation --question "Which builds failed before the launch?" --model stuck
 ```
 
-**Expect:** the demo prints outcome: no-answer.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-answer for this case.
 
 **Fix if stuck:**
 Ask: Which lines does the main agent really need to answer?
@@ -129,7 +129,7 @@ Ask: Which lines does the main agent really need to answer?
 bun run lab subagent-isolation --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which lines does the main agent really need to answer?
@@ -144,7 +144,7 @@ bun test tests/promises/32.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -162,11 +162,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/32-subagent-isolation.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/32-subagent-isolation.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/32.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

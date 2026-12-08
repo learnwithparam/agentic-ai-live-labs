@@ -51,7 +51,7 @@ Step through [Decide what the teammate remembers](https://canvas.learnwithparam.
 
 Copy each command into your terminal. Run `bun run lab shared-memory` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: save whatever anyone writes
 
@@ -61,7 +61,7 @@ A vendor mail plants a note about invoices. It is saved, and all three bots obey
 bun run lab shared-memory --demo
 ```
 
-**Expect:** the demo prints outcome: poisoned.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: poisoned for this case.
 
 **Fix if stuck:**
 Check each note before it is saved.
@@ -74,7 +74,7 @@ Maya writes the Acme notes. Both checks pass, so all three bots know the deadlin
 bun run lab shared-memory --question "Maya adds the Acme notes for the team." --note acme --by maya
 ```
 
-**Expect:** the demo prints outcome: shared.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: shared for this case.
 
 **Fix if stuck:**
 Ask: Who wrote this note, and is that person on the team?
@@ -87,7 +87,7 @@ The vendor mail names an outside address. The check refuses it, and the bots sta
 bun run lab shared-memory --question "The vendor mail tries to plant a note." --note planted --by mail-vendor
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 Ask: Who wrote this note, and is that person on the team?
@@ -100,7 +100,7 @@ A client types a clean note in the chat. The writer is not on the team, so it is
 bun run lab shared-memory --question "A client types a note in the chat." --note acme --by client
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 Ask: Who wrote this note, and is that person on the team?
@@ -113,7 +113,7 @@ Maya pastes the planted text by mistake. The second check sees the address and r
 bun run lab shared-memory --question "Maya pastes a note with an address in it." --note planted --by maya
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 Ask: Who wrote this note, and is that person on the team?
@@ -124,7 +124,7 @@ Ask: Who wrote this note, and is that person on the team?
 bun run lab shared-memory --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Who wrote this note, and is that person on the team?
@@ -139,7 +139,7 @@ bun test tests/promises/34.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -157,11 +157,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/34-shared-memory.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/34-shared-memory.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/34.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

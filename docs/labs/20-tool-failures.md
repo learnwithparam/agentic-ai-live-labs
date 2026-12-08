@@ -48,7 +48,7 @@ Step through [Retry a failed tool call using the error](https://canvas.learnwith
 
 Copy each command into your terminal. Run `bun run lab tool-failures` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: retry everything at once
 
@@ -58,7 +58,7 @@ Quill Stationery bounced last week. The naive bot hears no, and asks again and a
 bun run lab tool-failures --question "Follow up with Quill Stationery about the quote." --service ok --lead quill-stationery --naive
 ```
 
-**Expect:** the demo prints outcome: retried-a-no.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: retried-a-no for this case.
 
 **Fix if stuck:**
 Stop at once on a bounce, and retry only the rest.
@@ -71,7 +71,7 @@ The first try works. No waiting, no retry.
 bun run lab tool-failures --question "Nudge Harbor Dental about the new price list." --lead harbor-dental
 ```
 
-**Expect:** the demo prints outcome: sent.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent for this case.
 
 **Fix if stuck:**
 Ask: Which failure passes if we wait, and which one is a clear no?
@@ -84,7 +84,7 @@ The first two tries get a 429. We wait 200 ms, then 400 ms. The third try works.
 bun run lab tool-failures --question "Remind Maple Legal about the contract draft." --service busy --lead maple-legal
 ```
 
-**Expect:** the demo prints outcome: sent.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: sent for this case.
 
 **Fix if stuck:**
 Ask: Which failure passes if we wait, and which one is a clear no?
@@ -97,7 +97,7 @@ The service takes three seconds. We stop each try after one second. After three 
 bun run lab tool-failures --question "Check in with Cedar Books after the demo." --service slow --lead cedar-books
 ```
 
-**Expect:** the demo prints outcome: gave-up.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: gave-up for this case.
 
 **Fix if stuck:**
 This is correct. The lead stays in the queue.
@@ -110,7 +110,7 @@ Every try fails with a 503. After three tries we stop and keep the lead for late
 bun run lab tool-failures --question "Thank Atlas Movers for the call last week." --service down --lead atlas-movers
 ```
 
-**Expect:** the demo prints outcome: gave-up.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: gave-up for this case.
 
 **Fix if stuck:**
 This is correct. The lead stays in the queue.
@@ -123,7 +123,7 @@ Xylo Music has a dead mailbox. The service says no with a 422. Trying again cann
 bun run lab tool-failures --question "Ask Xylo Music if they still want the trial." --lead xylo-music
 ```
 
-**Expect:** the demo prints outcome: bounced.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: bounced for this case.
 
 **Fix if stuck:**
 This is correct. Remove it from the list.
@@ -136,7 +136,7 @@ The lead id is not in our list. The check stops it before any call is made.
 bun run lab tool-failures --question "Send a note to the lead from the trade show." --lead trade-show-lead
 ```
 
-**Expect:** the demo prints outcome: bad-input.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: bad-input for this case.
 
 **Fix if stuck:**
 Ask: Which failure passes if we wait, and which one is a clear no?
@@ -147,7 +147,7 @@ Ask: Which failure passes if we wait, and which one is a clear no?
 bun run lab tool-failures --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which failure passes if we wait, and which one is a clear no?
@@ -162,7 +162,7 @@ bun test tests/promises/20.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -180,11 +180,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/20-tool-failures.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/20-tool-failures.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/20.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

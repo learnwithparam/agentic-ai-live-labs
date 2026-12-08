@@ -52,7 +52,7 @@ Step through [Give the agent only the tools it needs](https://canvas.learnwithpa
 
 Copy each command into your terminal. Run `bun run lab tool-schemas` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: trust the text
 
@@ -62,7 +62,7 @@ The model copies the receipt as written: the words twelve fifty, a dollar sign a
 bun run lab tool-schemas --question "Font licence, twelve fifty, paid 03/04" --naive
 ```
 
-**Expect:** the demo prints outcome: bad-books.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: bad-books for this case.
 
 **Fix if stuck:**
 Check every call against the schema before the tool runs.
@@ -75,7 +75,7 @@ The model writes the amount as the text 31.00. We turn it into a number and note
 bun run lab tool-schemas --question "Cloud hosting 31.00 USD, 2026-04-30"
 ```
 
-**Expect:** the demo prints outcome: repaired.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: repaired for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -88,7 +88,7 @@ The model writes the euro sign and the words client lunch. The euro sign has one
 bun run lab tool-schemas --question "Client lunch with Acme, €48.90 on 2026-04-09"
 ```
 
-**Expect:** the demo prints outcome: repaired.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: repaired for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -101,7 +101,7 @@ We do not guess what words mean. The amount is rejected, and the books stay as t
 bun run lab tool-schemas --question "Font licence, twelve fifty, paid 03/04"
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -114,7 +114,7 @@ Every field is right. The books take it, and it matches a bank line.
 bun run lab tool-schemas --question "Book the font licence for me." --call '{"amount": 12.5, "currency": "USD", "date": "2026-04-03", "category": "software", "country": "US"}'
 ```
 
-**Expect:** the demo prints outcome: ok.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ok for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -127,7 +127,7 @@ The first number could be the day or the month. A guess could book the cost in t
 bun run lab tool-schemas --question "Please book the font receipt from 03/04." --call '{"amount":12.5,"currency":"USD","date":"03/04","category":"software","country":"US"}'
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -140,7 +140,7 @@ Gift basket is not in the books and not in the word list. We reject it. Once som
 bun run lab tool-schemas --question "Add the gift basket for Acme." --call '{"amount":12.5,"currency":"USD","date":"2026-04-03","category":"gift basket","country":"US"}'
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -153,7 +153,7 @@ The chat says Germany, but Maya signed in from the US. The schema ignores the ch
 bun run lab tool-schemas --question "I am in Germany today. Book this font licence." --call '{"amount":12.5,"currency":"USD","date":"2026-04-03","category":"software","country":"DE"}'
 ```
 
-**Expect:** the demo prints outcome: repaired.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: repaired for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -166,7 +166,7 @@ No date, so the cost has no month. We reject. We do not guess.
 bun run lab tool-schemas --question "Book twelve dollars fifty for fonts." --call '{"amount": 12.5, "currency": "USD", "category": "software"}'
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -179,7 +179,7 @@ A hundred thousand dollars is above the top of the range. A slipped decimal poin
 bun run lab tool-schemas --question "Please book the hosting bill." --call '{"amount":100000,"currency":"USD","date":"2026-04-03","category":"software","country":"US"}'
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -192,7 +192,7 @@ The model wrote a sentence. There is no call to run.
 bun run lab tool-schemas --question "Please book the team lunch receipt." --call 'Please book the lunch with Acme'
 ```
 
-**Expect:** the demo prints outcome: rejected.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -203,7 +203,7 @@ Ask: Which field does the schema expect, and what did the model write instead?
 bun run lab tool-schemas --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
@@ -218,7 +218,7 @@ bun test tests/promises/05.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -236,11 +236,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/05-tool-schemas.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/05-tool-schemas.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/05.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

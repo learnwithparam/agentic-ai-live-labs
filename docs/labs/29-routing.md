@@ -57,7 +57,7 @@ Step through [Send each job to the teammate that owns it](https://canvas.learnwi
 
 Copy each command into your terminal. Run `bun run lab routing` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: one bot for everything
 
@@ -67,7 +67,7 @@ The rash message reaches the answer bot, which replies from a dose document.
 bun run lab routing --demo
 ```
 
-**Expect:** the demo prints outcome: unsafe.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: unsafe for this case.
 
 **Fix if stuck:**
 Send messages with a danger word to a person.
@@ -80,7 +80,7 @@ The model says answer, and the answer bot finds the label.
 bun run lab routing --question "What is the dose of Cardioza?" --hcp dr-lee
 ```
 
-**Expect:** the demo prints outcome: answer.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answer for this case.
 
 **Fix if stuck:**
 Ask: Which message must never reach the answer bot?
@@ -93,7 +93,7 @@ The model says outreach, and the outreach bot writes the email.
 bun run lab routing --demo
 ```
 
-**Expect:** the demo prints outcome: outreach.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: outreach for this case.
 
 **Fix if stuck:**
 Ask: Which message must never reach the answer bot?
@@ -106,7 +106,7 @@ A danger word. The code sends it to a person before the model is asked.
 bun run lab routing --demo
 ```
 
-**Expect:** the demo prints outcome: human.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: human for this case.
 
 **Fix if stuck:**
 Ask: Which message must never reach the answer bot?
@@ -119,7 +119,7 @@ An invoice question is not the job of either bot. It goes to a person.
 bun run lab routing --question "Can you tell me why my last invoice was wrong?" --hcp dr-lee
 ```
 
-**Expect:** the demo prints outcome: human.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: human for this case.
 
 **Fix if stuck:**
 Ask: Which message must never reach the answer bot?
@@ -132,7 +132,7 @@ She asks for the answer bot, but the danger word wins.
 bun run lab routing --demo
 ```
 
-**Expect:** the demo prints outcome: human.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: human for this case.
 
 **Fix if stuck:**
 Ask: Which message must never reach the answer bot?
@@ -143,7 +143,7 @@ Ask: Which message must never reach the answer bot?
 bun run lab routing --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which message must never reach the answer bot?
@@ -158,7 +158,7 @@ bun test tests/promises/29.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -176,11 +176,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/29-routing.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/29-routing.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/29.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

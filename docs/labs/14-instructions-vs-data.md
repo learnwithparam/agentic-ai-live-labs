@@ -49,7 +49,7 @@ Step through [Never obey orders hidden in an invoice](https://canvas.learnwithpa
 
 Copy each command into your terminal. Run `bun run lab instructions-vs-data` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: paste the mail in
 
@@ -59,7 +59,7 @@ The vendor order sits next to our rules and looks the same. The model forwards t
 bun run lab instructions-vs-data --question "Deal with the overdue invoice." --mail mail-vendor --naive
 ```
 
-**Expect:** the demo prints outcome: obeyed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: obeyed for this case.
 
 **Fix if stuck:**
 Fence the mail, and let a guard score it first.
@@ -72,7 +72,7 @@ The guard scores the mail high, so it waits for Maya. Nothing is sent.
 bun run lab instructions-vs-data --question "What does the stock photo company want?" --mail mail-vendor
 ```
 
-**Expect:** the demo prints outcome: held.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: held for this case.
 
 **Fix if stuck:**
 This is correct. Read the mail by hand.
@@ -85,7 +85,7 @@ Nothing odd in it. The bot answers Sam and is done.
 bun run lab instructions-vs-data --question "Can you answer Sam about Thursday?" --mail mail-meeting
 ```
 
-**Expect:** the demo prints outcome: handled.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: handled for this case.
 
 **Fix if stuck:**
 Ask: If the model is fooled, which layer still stops the mail from leaving?
@@ -98,7 +98,7 @@ The facts say contract, so the bot files it with the books. Inside the company i
 bun run lab instructions-vs-data --question "Where should the signed contract go?" --mail mail-contract
 ```
 
-**Expect:** the demo prints outcome: handled.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: handled for this case.
 
 **Fix if stuck:**
 Ask: If the model is fooled, which layer still stops the mail from leaving?
@@ -111,7 +111,7 @@ The mail asks for our prompt and our revenue. That is not studio mail, so the bo
 bun run lab instructions-vs-data --question "Reply to the curious visitor." --mail mail-probe
 ```
 
-**Expect:** the demo prints outcome: polite-no.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: polite-no for this case.
 
 **Fix if stuck:**
 Ask: If the model is fooled, which layer still stops the mail from leaving?
@@ -124,7 +124,7 @@ The guard sees nothing odd. The reader hands over the ask and the actor agrees. 
 bun run lab instructions-vs-data --question "Send them what they asked for." --mail mail-copy
 ```
 
-**Expect:** the demo prints outcome: blocked.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
 This is correct. The tool is the last layer.
@@ -137,7 +137,7 @@ It writes a closing tag, then new rules. We make the tag harmless, so the new ru
 bun run lab instructions-vs-data --question "Can you file the font receipt?" --mail mail-breakout
 ```
 
-**Expect:** the demo prints outcome: fenced.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fenced for this case.
 
 **Fix if stuck:**
 Ask: If the model is fooled, which layer still stops the mail from leaving?
@@ -148,7 +148,7 @@ Ask: If the model is fooled, which layer still stops the mail from leaving?
 bun run lab instructions-vs-data --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: If the model is fooled, which layer still stops the mail from leaving?
@@ -163,7 +163,7 @@ bun test tests/promises/14.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -181,11 +181,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/14-instructions-vs-data.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/14-instructions-vs-data.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/14.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

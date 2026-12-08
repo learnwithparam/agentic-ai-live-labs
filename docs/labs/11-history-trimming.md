@@ -46,7 +46,7 @@ Step through [Shrink a long history so it still fits](https://canvas.learnwithpa
 
 Copy each command into your terminal. Run `bun run lab history-trimming` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: keep only the last messages
 
@@ -56,7 +56,7 @@ Priya gave the scope, budget and deadline early. Those messages are cut. The bot
 bun run lab history-trimming --question "Can you send me the quote today?" --chat long --naive --keep 8
 ```
 
-**Expect:** the demo prints outcome: fact-lost.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: fact-lost for this case.
 
 **Fix if stuck:**
 Fill a brief from every client message before you trim.
@@ -69,7 +69,7 @@ The chat is short. The brief still holds all four facts, so the quote is ready.
 bun run lab history-trimming --question "What do you need from me next?" --chat short --keep 4
 ```
 
-**Expect:** the demo prints outcome: quote-ready.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
 Ask: Where could the deadline live after its message is cut?
@@ -82,7 +82,7 @@ More than 20 messages. Only the last four stay. The brief has the deadline, so t
 bun run lab history-trimming --question "Could you put the price and date in an email?" --chat long --keep 4
 ```
 
-**Expect:** the demo prints outcome: quote-ready.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
 Ask: Where could the deadline live after its message is cut?
@@ -95,7 +95,7 @@ The client said Friday, then Monday. The newest answer replaces the old one in t
 bun run lab history-trimming --question "So are we still starting on Monday?" --chat changed --keep 4
 ```
 
-**Expect:** the demo prints outcome: quote-ready.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
 Ask: Where could the deadline live after its message is cut?
@@ -108,7 +108,7 @@ We keep zero recent messages. The brief alone is enough to write the quote.
 bun run lab history-trimming --question "Please send me the quote." --chat long --keep 0
 ```
 
-**Expect:** the demo prints outcome: quote-ready.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
 Ask: Where could the deadline live after its message is cut?
@@ -121,7 +121,7 @@ The brief has a gap. The bot asks only for the budget and nothing else.
 bun run lab history-trimming --question "How long will the site take?" --chat no-budget --keep 4
 ```
 
-**Expect:** the demo prints outcome: asks: budget.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: asks: budget for this case.
 
 **Fix if stuck:**
 This is correct. The bot asks only for what is missing.
@@ -134,7 +134,7 @@ There is no history. The brief is empty, so the bot asks for all four facts. Not
 bun run lab history-trimming --question "Hello, are you open for new work?" --chat new --keep 4
 ```
 
-**Expect:** the demo prints outcome: asks: budget, deadline, scope, contact.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: asks: budget, deadline, scope, contact for this case.
 
 **Fix if stuck:**
 Ask: Where could the deadline live after its message is cut?
@@ -145,7 +145,7 @@ Ask: Where could the deadline live after its message is cut?
 bun run lab history-trimming --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Where could the deadline live after its message is cut?
@@ -160,7 +160,7 @@ bun test tests/promises/11.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -178,11 +178,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/11-history-trimming.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/11-history-trimming.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/11.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

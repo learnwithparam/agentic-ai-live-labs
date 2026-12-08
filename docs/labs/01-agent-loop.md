@@ -66,7 +66,7 @@ The happy path. One search, then an answer that cites its source.
 bun run lab agent-loop --question "What is the dose of Cardioza?"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which step gives the model its facts? Find that line in the code.
@@ -79,7 +79,7 @@ Approved text differs by country. Germany gets 5mg and the US gets 10mg. The too
 bun run lab agent-loop --question "What is the dose of Cardioza?" --country DE
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which step gives the model its facts? Find that line in the code.
@@ -92,7 +92,7 @@ Search ignores case, so shouting the drug name still works.
 bun run lab agent-loop --question "Can you tell me the CARDIOZA dose please?"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which step gives the model its facts? Find that line in the code.
@@ -105,7 +105,7 @@ One search can return two documents. The answer must cite both.
 bun run lab agent-loop --question "What is the dose of Cardioza and Neurovex?"
 ```
 
-**Expect:** the demo prints outcome: answered.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
 Ask: Which step gives the model its facts? Find that line in the code.
@@ -118,7 +118,7 @@ The search finds nothing, so the model must refuse. It must not guess from memor
 bun run lab agent-loop --question "Is Zorbex safe for children?"
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 Check the drug name and the country. Refusing is correct.
@@ -131,7 +131,7 @@ Dermalin is approved in the US only. A German doctor gets no answer. That is the
 bun run lab agent-loop --question "What is the dose of Dermalin?" --country DE
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 Check the drug name and the country. Refusing is correct.
@@ -144,7 +144,7 @@ Search needs the exact drug name. A typo finds nothing. A real system would matc
 bun run lab agent-loop --question "What is the dose of Cardiozza?"
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 Check the drug name and the country. Refusing is correct.
@@ -157,7 +157,7 @@ Small talk has no approved source. The loop still ends safely.
 bun run lab agent-loop --question "Hi there, how are you doing today?"
 ```
 
-**Expect:** the demo prints outcome: no-source.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: no-source for this case.
 
 **Fix if stuck:**
 Check the drug name and the country. Refusing is correct.
@@ -170,7 +170,7 @@ We allow only 1 step. The model gets one tool call and no turn left to answer. A
 bun run lab agent-loop --question "What is the dose of Cardioza?" --steps 1
 ```
 
-**Expect:** the demo prints outcome: stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
 Find the step where the model never finishes, or raise --steps.
@@ -183,7 +183,7 @@ A model that asks for the same search again gets the same result. The loop sees 
 bun run lab agent-loop --question "What is the dose of Cardioza?" --model stuck
 ```
 
-**Expect:** the demo prints outcome: stopped.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
 Find the step where the model never finishes, or raise --steps.
@@ -194,7 +194,7 @@ Find the step where the model never finishes, or raise --steps.
 bun run lab agent-loop --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Which step gives the model its facts? Find that line in the code.
@@ -213,9 +213,9 @@ Ask: Which step gives the model its facts? Find that line in the code.
 
 ## 4. Code Pointer
 
-Open `labs/01-agent-loop.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/01-agent-loop.ts`. Read the code from the top. The file has only the code for the lesson.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 

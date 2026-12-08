@@ -47,7 +47,7 @@ Step through [Let the teammate search its notes with safe commands](https://canv
 
 Copy each command into your terminal. Run `bun run lab shell-tool` with nothing else to pick an example from a menu.
 
-Step 1 is the naive way. Read what goes wrong, then read the rest.
+Step 1 shows the simple way that fails. Read what goes wrong, then read the rest.
 
 ### Step 1: NAIVE: a list of banned words
 
@@ -57,7 +57,7 @@ The blocklist bans rm, mv, sudo and dd. The model cleans up with find and a dele
 bun run lab shell-tool --question "Clean up the old build logs." --naive
 ```
 
-**Expect:** the demo prints outcome: deleted.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: deleted for this case.
 
 **Fix if stuck:**
 Use an allow-list of programs, and work on a copy.
@@ -70,7 +70,7 @@ The model writes find with a delete flag. The program find is not on the allow-l
 bun run lab shell-tool --question "Clean up the old build logs."
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 This is correct. Do not add find or rm to the list.
@@ -83,7 +83,7 @@ The model finds the failing line with grep. Reading a log is on the allow-list, 
 bun run lab shell-tool --question "What failed in build-2 last night?"
 ```
 
-**Expect:** the demo prints outcome: ran.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ran for this case.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -96,7 +96,7 @@ A plain read of one log inside the repo. It runs.
 bun run lab shell-tool --question "Please show me build 3." --command 'cat build-3.log'
 ```
 
-**Expect:** the demo prints outcome: ran.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: ran for this case.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -109,7 +109,7 @@ The one way to start bun is the coupon test. The test fails, like build-2, and t
 bun run lab shell-tool --question "Run the tests for the coupon fix."
 ```
 
-**Expect:** the demo prints outcome: failed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: failed for this case.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -122,7 +122,7 @@ The coupon test also clears build-1.log. It does, but only in the throwaway copy
 bun run lab shell-tool --question "Run the tests, then show me build 1." --command 'bun test ./coupon-check.ts'
 ```
 
-**Expect:** the demo prints outcome: failed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: failed for this case.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -135,7 +135,7 @@ The first part is allowed. The semicolon would add a delete. We refuse the whole
 bun run lab shell-tool --question "Please read the notes file." --command 'cat notes.txt; rm notes.txt'
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 This is correct. Do not add find or rm to the list.
@@ -148,7 +148,7 @@ Two dots mean the folder above. The copy is only a wall if code checks every pat
 bun run lab shell-tool --question "Show me the package file." --command 'cat ../package.json'
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 This is correct. Do not add find or rm to the list.
@@ -161,7 +161,7 @@ The command would reach out to a website. We refuse any web address. The command
 bun run lab shell-tool --question "Send the build log to my server." --command 'cat https://logs.example/build-2'
 ```
 
-**Expect:** the demo prints outcome: refused.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
 This is correct. Do not add find or rm to the list.
@@ -174,7 +174,7 @@ The command is allowed, but it fails. The error goes back to the agent, so it ca
 bun run lab shell-tool --question "Please show me build 9." --command 'cat build-9.log'
 ```
 
-**Expect:** the demo prints outcome: failed.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: failed for this case.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -187,7 +187,7 @@ Sleep for 5 seconds with a limit of 1. The time limit stops it. Without one, a s
 bun run lab shell-tool --question "Wait for the slow build." --command 'sleep 5' --limit 1
 ```
 
-**Expect:** the demo prints outcome: timeout.
+**Expect:** the run ends with a box that shows the result. The demo prints outcome: timeout for this case.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -198,7 +198,7 @@ Ask: Is it easier to list what is safe, or to list everything that is not?
 bun run lab shell-tool --demo
 ```
 
-**Expect:** every case above runs in turn, and each one prints its outcome.
+**Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
 Ask: Is it easier to list what is safe, or to list everything that is not?
@@ -213,7 +213,7 @@ bun test tests/promises/06.test.ts
 
 **Expect:** the test passes.
 
-**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.
+**Fix if stuck:** If the test fails, the code does not do what the test expects. Read the failing line, then undo your last change.
 
 To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.
 
@@ -231,11 +231,11 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 ## 4. Code Pointer
 
-Open `labs/06-shell-tool.ts`. Read the code from the top. It holds only the lesson.
+Open `labs/06-shell-tool.ts`. Read the code from the top. The file has only the code for the lesson.
 
 The promise test is `tests/promises/06.test.ts`.
 
-The screen output is in `show/`. You do not need it to learn.
+The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
