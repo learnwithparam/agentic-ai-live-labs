@@ -43,20 +43,6 @@ export function wordOf(id: string): Word {
   return entry;
 }
 
-// The stuck points, in the teach format. A missing entry is an error, never a blank section.
-export function stuckSection(name: string): string[] {
-  const entry = STUCK[name];
-  if (!entry) throw new Error(`No stuck points for "${name}". Add them to src/stuck.ts.`);
-  const out = ["## Stuck points", ""];
-  out.push(`**Correct run:** ${entry.correct}`, "");
-  out.push(`**Common wrong turn:** ${entry.wrong}`, "");
-  out.push(`**Hint to give:** ${entry.hint}`, "");
-  out.push("| What you see | What it means | Fix |", "| --- | --- | --- |");
-  for (const [see, means, fix] of entry.rows) out.push(`| ${cell(see)} | ${cell(means)} | ${cell(fix)} |`);
-  out.push("");
-  return out;
-}
-
 // The picture of the lab's story. Every lab needs one, so a page is never missing it.
 export function pictureOf(file: string): string {
   const slug = slugFromFile(file);
@@ -74,46 +60,123 @@ export function drawingsOf(file: string): string[] {
     const path = `docs/images/canvas/${drawing.file}`;
     if (!existsSync(path)) throw new Error(`${path} is missing. Run bun run drawings in lwp-canvas.`);
     const link = `Step through [${drawing.title}](${drawing.href}) one part at a time.`;
-    return [`![${drawing.title}.](../images/canvas/${drawing.file})`, "", link, ""];
+    return [`![${drawing.title}.](../images/canvas/${drawing.file})`, "", `> **Shows:** ${drawing.title}.`, "", link, ""];
   });
+}
+
+// Every lab page has these five parts, in this order. The same words are used by the teach repo.
+export const PARTS = ["1. Hook & Goal", "2. Picture & Mental Model", "3. Hands-On Steps", "4. Code Pointer", "5. Self-Check"];
+
+// The fix for one step. A stuck row that names the step's outcome wins. Otherwise the lab's own hint is asked.
+function fixFor(name: string, outcome: string): string {
+  const entry = STUCK[name];
+  const row = entry.rows.find(([see]) => see.toLowerCase().includes(`outcome: ${outcome.toLowerCase()}`));
+  if (row) return `${row[2]}.`;
+  return `Ask: ${entry.hint}`;
 }
 
 export function pageFor(file: string, lab: Lab): string {
   const name = slugFromFile(file);
+  const road = LABS.find((item) => item.slug === name);
+  if (!road) throw new Error(`No roadmap entry for "${name}". Add it to src/roadmap.ts.`);
+  const entry = STUCK[name];
+  if (!entry) throw new Error(`No stuck points for "${name}". Add them to src/stuck.ts.`);
+  if (!lab.challenge) throw new Error(`No challenge for "${name}". Add it to the lab.`);
   const out: string[] = [`# ${lab.title}`, "", lab.about, ""];
-  out.push("## The story in one picture", "", "```mermaid", pictureOf(file), "```", "");
-  if (lab.challenge) out.push("## The problem", "", lab.challenge, "");
+
+  out.push(`## ${PARTS[0]}`, "");
+  out.push("**The problem:**", "", lab.challenge, "");
+  out.push("**Your goal:**", `Run every case below and match each result. Then you can explain this idea. ${road.idea}`, "");
+
+  out.push(`## ${PARTS[1]}`, "");
+  out.push("```mermaid", pictureOf(file), "```", "", `> **Shows:** the story of "${lab.title}" in one picture.`, "");
+  if (lab.production) out.push("**In production.**", "", lab.production, "");
+  out.push(...drawingsOf(file));
   if (lab.terms) {
-    out.push("## New words", "", "Each word has one meaning in every lab.", "");
-    for (const id of lab.terms) out.push(`- **${wordOf(id).word}**: ${wordOf(id).meaning}`);
+    out.push("**New words.** Each word has one meaning in every lab.", "");
+    out.push("| Word | Meaning |", "| --- | --- |");
+    for (const id of lab.terms) out.push(`| ${cell(wordOf(id).word)} | ${cell(wordOf(id).meaning)} |`);
     out.push("");
   }
-  out.push("## Run it", "", "Copy any line into your terminal. Each one is a real example from this lab.", "");
-  out.push("```bash");
-  lab.cases.forEach((item) => out.push(commandFor(file, item)));
-  out.push(`bun run lab ${name} --demo`, "```", "");
-  out.push(`Run \`bun run lab ${name}\` with nothing else to pick an example from a menu.`, "");
-  const naive = lab.cases[0].title.startsWith("NAIVE");
-  out.push("## The cases", "");
-  if (naive) out.push("Case 1 is the naive way. Read what goes wrong, then read the rest.", "");
-  out.push("| # | Case | Why it matters | Result | Run it alone |", "| --- | --- | --- | --- | --- |");
+
+  out.push(`## ${PARTS[2]}`, "");
+  out.push(`Copy each command into your terminal. Run \`bun run lab ${name}\` with nothing else to pick an example from a menu.`, "");
+  if (lab.cases[0].title.startsWith("NAIVE")) out.push("Step 1 is the naive way. Read what goes wrong, then read the rest.", "");
   lab.cases.forEach((item, index) => {
-    const row = [String(index + 1), item.title, item.why, item.expect, `\`${commandFor(file, item)}\``];
-    out.push(`| ${row.map(cell).join(" | ")} |`);
+    out.push(`### Step ${index + 1}: ${item.title}`, "", item.why, "");
+    out.push("```bash", commandFor(file, item), "```", "");
+    out.push(`**Expect:** the demo prints outcome: ${item.expect}.`, "");
+    out.push("**Fix if stuck:**", fixFor(name, item.expect), "");
   });
-  out.push("");
-  out.push(...stuckSection(name));
+  let step = lab.cases.length + 1;
+  out.push(`### Step ${step}: Run every case at once`, "", "```bash", `bun run lab ${name} --demo`, "```", "");
+  out.push("**Expect:** every case above runs in turn, and each one prints its outcome.", "");
+  out.push("**Fix if stuck:**", `Ask: ${entry.hint}`, "");
   if (lab.promise) {
-    out.push("## The promise, and its test", "", lab.promise, "");
+    step += 1;
+    out.push(`### Step ${step}: Run the promise test`, "", lab.promise, "");
     out.push("```bash", `bun test tests/promises/${file.slice(0, 2)}.test.ts`, "```", "");
+    out.push("**Expect:** the test passes.", "");
+    out.push("**Fix if stuck:** If it fails, the promise no longer holds. Read the failing line, then undo your last change.", "");
     out.push("To see the test do its job, break the rule in PART 1 on purpose. The test must fail. Then undo it.", "");
   }
-  out.push("## In production", "");
-  if (lab.production) out.push(lab.production, "");
-  out.push(...drawingsOf(file));
-  out.push("## Read the code", "", `Open \`labs/${file}\`. Read the code from the top. It holds only the lesson.`);
+  out.push("**Stuck points.**", "");
+  out.push(`**Correct run:** ${entry.correct}`, "");
+  out.push(`**Common wrong turn:** ${entry.wrong}`, "");
+  out.push("| What you see | What it means | Fix |", "| --- | --- | --- |");
+  for (const [see, means, fix] of entry.rows) out.push(`| ${cell(see)} | ${cell(means)} | ${cell(fix)} |`);
+  out.push("");
+
+  out.push(`## ${PARTS[3]}`, "");
+  out.push(`Open \`labs/${file}\`. Read the code from the top. It holds only the lesson.`, "");
+  if (lab.promise) out.push(`The promise test is \`tests/promises/${file.slice(0, 2)}.test.ts\`.`, "");
   out.push("The screen output is in `show/`. You do not need it to learn.", "");
+
+  const position = LABS.findIndex((item) => item.slug === name);
+  const next = LABS[position + 1];
+  out.push(`## ${PARTS[4]}`, "");
+  out.push(`**Question:** ${entry.hint}`, "");
+  out.push(`**Answer:** ${entry.correct}`, "");
+  out.push(next ? `**Next:** [${next.title}](${labFile(next).replace(".ts", ".md")})` : "**Next:** Go back to the [lab index](../../README.md).", "");
   return out.join("\n");
+}
+
+// The problems in one page's shape, as plain messages. An empty list means the page has all five parts.
+export function shapeProblems(text: string): string[] {
+  const sections: Record<string, string[]> = {};
+  let current = "";
+  let fenced = false;
+  for (const line of text.split("\n")) {
+    if (line.startsWith("```")) fenced = !fenced;
+    const heading = !fenced && /^## (.+)$/.exec(line);
+    if (heading) {
+      current = heading[1].trim();
+      sections[current] = [];
+    } else if (current) sections[current].push(line);
+  }
+  const found = Object.keys(sections);
+  if (found.join("|") !== PARTS.join("|")) return [`the ## headings are "${found.join('", "')}"; a lab page has exactly "${PARTS.join('", "')}", in that order`];
+  const body = (part: string) => sections[part].join("\n");
+  const problems: string[] = [];
+  if (!/\*\*The problem:\*\*/.test(body(PARTS[0]))) problems.push('part 1 has no "**The problem:**" line');
+  if (!/\*\*Your goal:\*\*/.test(body(PARTS[0]))) problems.push('part 1 has no "**Your goal:**" line');
+  const picture = body(PARTS[1]);
+  if (!/```mermaid/.test(picture) && !/^!\[[^\]]*\]\([^)]+\)/m.test(picture)) problems.push("part 2 has no picture");
+  if (!/^> \*\*Shows:\*\* .+/m.test(picture)) problems.push('part 2 has no "> **Shows:**" caption');
+  if (!/^\|[\s:|-]+\|\s*$/m.test(picture)) problems.push("part 2 has no table");
+  const steps = body(PARTS[2]).split(/^### /m).slice(1);
+  if (steps.length === 0) problems.push('part 3 has no "### Step N:" heading');
+  for (const each of steps) {
+    const title = each.split("\n")[0].trim();
+    if (!/^Step \d+: \S/.test(title)) problems.push(`step heading "${title.slice(0, 40)}" must read "Step N: what you do"`);
+    if (!/\*\*Expect:\*\*/.test(each)) problems.push(`step "${title.slice(0, 40)}" has no Expect line`);
+    if (!/\*\*Fix if stuck:\*\*/.test(each)) problems.push(`step "${title.slice(0, 40)}" has no "**Fix if stuck:**" line`);
+  }
+  if (!/`[^`]+`/.test(body(PARTS[3]))) problems.push("part 4 names no file in backticks");
+  if (!/\*\*Question:\*\*/.test(body(PARTS[4]))) problems.push('part 5 has no "**Question:**" line');
+  if (!/\*\*Answer:\*\*/.test(body(PARTS[4]))) problems.push('part 5 has no "**Answer:**" line');
+  if (!/\*\*Next:\*\*/.test(body(PARTS[4]))) problems.push('part 5 has no "**Next:**" line');
+  return problems;
 }
 
 // The lab index in README.md. It sits between two markers and is rewritten on every check.
@@ -163,6 +226,11 @@ if (import.meta.main) {
       console.error(`Out of date: ${stale.join(", ")}. Run: bun scripts/readme.ts --write`);
       process.exit(1);
     }
-    console.log("The lab pages and the README index are up to date.");
+    const shape = Object.keys(all).filter((name) => name !== README).flatMap((name) => shapeProblems(all[name]).map((problem) => `${name}: ${problem}`));
+    if (shape.length > 0) {
+      console.error(shape.join("\n"));
+      process.exit(1);
+    }
+    console.log("The lab pages and the README index are up to date, and every page has the five parts.");
   }
 }

@@ -35,7 +35,7 @@ export function meaningProblems(id: string, meaning: string): string[] {
 
 // The page without its "New words" list, so a word must be used in the lesson itself.
 export function lessonOf(page: string): string {
-  const start = page.indexOf("## New words");
+  const start = page.indexOf("**New words.**");
   if (start < 0) return page;
   const next = page.indexOf("\n## ", start + 1);
   return page.slice(0, start) + (next < 0 ? "" : page.slice(next));
@@ -43,10 +43,7 @@ export function lessonOf(page: string): string {
 
 // The picture is drawn from the same words, so its labels do not count as lesson text.
 export function withoutPicture(page: string): string {
-  const start = page.indexOf("## The story in one picture");
-  if (start < 0) return page;
-  const next = page.indexOf("\n## ", start + 1);
-  return page.slice(0, start) + (next < 0 ? "" : page.slice(next));
+  return page.replace(/```mermaid\n[\s\S]*?```\n\n> \*\*Shows:\*\*[^\n]*\n/, "");
 }
 
 export function glossaryProblems(labs: { file: string; lab: Lab }[]): string[] {
