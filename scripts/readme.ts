@@ -85,6 +85,7 @@ export function pageFor(file: string, lab: Lab): string {
   const out: string[] = [`# ${lab.title}`, "", lab.about, ""];
 
   out.push(`## ${PARTS[0]}`, "");
+  if (lab.app) out.push("**The app:**", "", lab.app, "");
   out.push("**The problem:**", "", lab.challenge, "");
   out.push("**Your goal:**", `Run every case below and match each result. Then you can explain this idea. ${road.idea}`, "");
 

@@ -11,6 +11,7 @@ export const lab: Lab = {
   about:
     "Each example is one question about a drug. The model asks for a tool, our code runs it, and the model reads the result. Each trip round the loop is one step. The only source of facts is the approved document search.",
   terms: ["loop", "tool", "step"],
+  app: "A medicine assistant for a doctor. It answers questions about a medicine, using approved facts only.",
   challenge: "A model's memory can be wrong or old. It needs a tool that looks up the approved facts.",
   production:
     "A step is one trip round the loop. A turn is one reply, and it can hold many steps. A real loop stops on four things: steps, time, money, or a repeat call. Start the caps high, then shrink them after a week of traces.",

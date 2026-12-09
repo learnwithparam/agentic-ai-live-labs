@@ -55,6 +55,7 @@ export type Lab = {
   about: string;
   // Optional notes for newer labs. The readable gate requires them from the tool schema lab on.
   terms?: string[];    // ids from src/glossary.ts: 2 to 5 new words, each with one plain meaning
+  app?: string;        // what the app is, shown before the problem on the first lab page
   challenge?: string;  // the problem this lab solves
   promise?: string;    // what a test proves
   production?: string; // what this becomes in a real system

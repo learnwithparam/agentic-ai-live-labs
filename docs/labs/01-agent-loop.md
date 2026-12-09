@@ -4,6 +4,10 @@ Each example is one question about a drug. The model asks for a tool, our code r
 
 ## 1. Hook & Goal
 
+**The app:**
+
+A medicine assistant for a doctor. It answers questions about a medicine, using approved facts only.
+
 **The problem:**
 
 A model's memory can be wrong or old. It needs a tool that looks up the approved facts.
