@@ -21,29 +21,33 @@ export function fetchOnce(url: string, timeoutSeconds: number): Reply {
 }
 
 // Start the service in its own program on a free port, and wait until it answers.
+// The port is random, so the health check also checks a token that only this program knows.
+// If something else answers, or the service never starts, the call fails with a clear error.
 export function startService(mood: string, slowMs = 3000): Service {
   const port = 40000 + Math.floor(Math.random() * 20000);
-  const child = Bun.spawn(["bun", "src/mail-service.ts", String(port), mood, String(slowMs)], {
+  const token = crypto.randomUUID();
+  const child = Bun.spawn(["bun", "src/mail-service.ts", String(port), mood, String(slowMs), token], {
     stdout: "ignore",
     stderr: "ignore",
   });
   const url = `http://127.0.0.1:${port}`;
-  for (let wait = 0; wait < 50; wait++) {
-    if (fetchOnce(`${url}/health`, 1).status === 200) break;
+  for (let wait = 0; wait < 150; wait++) {
+    if (fetchOnce(`${url}/health`, 1).body === token) return { url, stop: () => child.kill() };
     Bun.sleepSync(100);
   }
-  return { url, stop: () => child.kill() };
+  child.kill();
+  throw new Error(`the mail service did not start on port ${port}`);
 }
 
 // The service itself. It only runs when this file is started as a program.
-function serve(port: number, mood: string, slowMs: number) {
+function serve(port: number, mood: string, slowMs: number, token: string) {
   let calls = 0;
   const bouncedAddresses = LEADS.filter((lead) => BOUNCED.includes(lead.id)).map((lead) => lead.email);
   Bun.serve({
     port,
     async fetch(request) {
       const url = new URL(request.url);
-      if (url.pathname === "/health") return new Response("ok");
+      if (url.pathname === "/health") return new Response(token);
       calls += 1;
       if (mood === "slow") await Bun.sleep(slowMs);
       if (mood === "down") return new Response("service unavailable", { status: 503 });
@@ -57,4 +61,4 @@ function serve(port: number, mood: string, slowMs: number) {
   });
 }
 
-if (import.meta.main) serve(Number(process.argv[2]), process.argv[3], Number(process.argv[4]));
+if (import.meta.main) serve(Number(process.argv[2]), process.argv[3], Number(process.argv[4]), process.argv[5]);
