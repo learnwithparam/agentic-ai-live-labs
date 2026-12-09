@@ -6,7 +6,7 @@ Juniper's client chat has three jobs. The price list is Juniper's own code, so i
 
 **The problem:**
 
-Teams pick a door by habit. Each door has its own cost, risk and speed. Most teams should ship functions first.
+Teams pick a door by habit. Each door has its own cost, risk and speed. Most teams must ship functions first.
 
 **Your goal:**
 Run every case below and match each result. Then you can explain this idea. Do the same job through three doors and compare them.
@@ -109,7 +109,7 @@ Ask: Which door gives an answer that the output check can read?
 
 ### Step 5: The repo through a command
 
-A developer's question about a build. A command reads the log. This is fine for a developer. A client answer would need a source tag.
+A developer's question about a build. A command reads the log. This is fine for a developer. A client answer will need a source tag.
 
 ```bash
 bun run lab three-doors --question "Did build 3 pass or fail?" --door cli
@@ -148,7 +148,7 @@ Ask: Which door gives an answer that the output check can read?
 
 ### Step 8: A booking with no time
 
-The client gave a day but no time. The booking app says so as an error, and the bot tells the client it could not book.
+The client gave a day but no time. The booking app says so as an error, and the bot tells the client it cannot book.
 
 ```bash
 bun run lab three-doors --question "Can we talk on Friday?" --door mcp

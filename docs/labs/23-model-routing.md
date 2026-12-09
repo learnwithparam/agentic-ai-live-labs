@@ -99,7 +99,7 @@ bun run lab model-routing --question "Confirm the Acme total in the reply" --mai
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: big for this case.
 
 **Fix if stuck:**
-Ask: Which answers need the strong model, and how would we know?
+Ask: Which answers need the strong model, and how will we know?
 
 ### Step 5: EDGE: every model fails
 
@@ -112,7 +112,7 @@ bun run lab model-routing --question "Draft the contract thank-you for Maya" --m
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
-Ask: Which answers need the strong model, and how would we know?
+Ask: Which answers need the strong model, and how will we know?
 
 ### Step 6: Run every case at once
 
@@ -123,7 +123,7 @@ bun run lab model-routing --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Which answers need the strong model, and how would we know?
+Ask: Which answers need the strong model, and how will we know?
 
 ### Step 7: Run the promise test
 
@@ -149,7 +149,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 | --- | --- | --- |
 | The demo prints outcome: always-big on the NAIVE case | The strong model answered every question | Try the small model first, then check its answer |
 | The demo prints outcome: small-retry | The first small draft failed the check | This is correct. The check named the problem, and the retry passed |
-| Nothing is sent after both fail | Neither answer passed the check | This is correct. A person should decide |
+| Nothing is sent after both fail | Neither answer passed the check | This is correct. A person must decide |
 
 ## 4. Code Pointer
 
@@ -161,7 +161,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Which answers need the strong model, and how would we know?
+**Question:** Which answers need the strong model, and how will we know?
 
 **Answer:** The small model drafts first and gets a second try. Only two failed checks send the job to the strong model.
 

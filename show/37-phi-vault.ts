@@ -47,7 +47,7 @@ export const lab: Lab = {
   },
 };
 
-// Count the real values that show in the record. A reviewer should see all. Anyone else, none.
+// Count the real values that show in the record. A reviewer will see all. Anyone else, none.
 function judge(question: string, shown: string, role: string): string {
   let seen = 0;
   const pieces = findPrivate(question);
@@ -61,7 +61,7 @@ function judge(question: string, shown: string, role: string): string {
     return "lost";
   }
   if (seen > 0) {
-    box(badgeRed("LEAK"), [red("A real value shows to a role that may not see it.")], red);
+    box(badgeRed("LEAK"), [red("A real value shows to a role that can not see it.")], red);
     return "leak";
   }
   box(badgeGreen("HIDDEN"), [green("The record shows tokens only.")], green);

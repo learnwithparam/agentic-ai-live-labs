@@ -11,7 +11,7 @@ export const lab: Lab = {
   file: "28-evals-and-release.ts",
   title: "Evals and the release gate",
   about:
-    "Each example is a new version of the document search. We run every eval in the eval set through it. The release gate then decides if the version may ship. Pick the version with --version: current, wide or invents.",
+    "Each example is a new version of the document search. We run every eval in the eval set through it. The release gate then decides if the version can ship. Pick the version with --version: current, wide or invents.",
   terms: ["eval", "eval-set", "release-gate", "regression"],
   challenge: "A change that looks fine ships, because it still answers. It can give a German doctor the US dose, and nobody finds out until she does. That is a regression.",
   promise: "A version ships only when every eval passes. A failed eval blocks it and names the question. An empty eval set blocks everything.",

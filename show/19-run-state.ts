@@ -31,9 +31,9 @@ export const lab: Lab = {
   file: "19-run-state.ts",
   title: "Run state",
   about:
-    "Each example is a night of screening for the Talent Scout bot. It saves a run record to disk after every try. Afterwards we read the record back, the way a restart or a person would.",
+    "Each example is a night of screening for the Talent Scout bot. It saves a run record to disk after every try. Afterwards we read the record back, the way a restart or a person will.",
   terms: ["run", "run-record", "stalled"],
-  challenge: "Progress kept in memory is gone when the program restarts. The bot would screen every applicant again. Nobody can say what the run was doing, or if it is still alive.",
+  challenge: "Progress kept in memory is gone when the program restarts. The bot will screen every applicant again. Nobody can say what the run was doing, or if it is still alive.",
   promise: "Every run has a record from its first step. The record is saved after every try. A restart picks up where it stopped. Two fails on one applicant stop the run. A quiet run is called stalled.",
   production: "Keep run records in a database, show them on a board, and alert on a stalled run.",
   cases: [
@@ -41,7 +41,7 @@ export const lab: Lab = {
     { title: "A run that works", why: "Thirty applicants, no trouble. The record on disk says done.", question: "Score the first 30 applicants today.", flags: { from: "1", count: "30" }, expect: "done" },
     { title: "A restart in the middle", why: "The program dies after twelve applicants. The restart reads the record, skips them, and screens only the other eighteen.", question: "Screen thirty applicants, and the laptop sleeps.", flags: { from: "1", count: "30", crash: "12" }, expect: "resumed" },
     { title: "A busy service", why: "The CV service is busy for applicant 77. The bot tries again, the second try works, and the record says two tries.", question: "Screen applicants 71 to 80.", flags: { from: "71", count: "10" }, expect: "recovered" },
-    { title: "Two fails on one applicant", why: "The CV file of applicant 40 is empty. Two tries fail, so a third would too. The run stops and asks a person.", question: "Screen all 120 applicants tonight.", flags: { from: "1", count: "120" }, expect: "needs-person" },
+    { title: "Two fails on one applicant", why: "The CV file of applicant 40 is empty. Two tries fail, so a third will too. The run stops and asks a person.", question: "Screen all 120 applicants tonight.", flags: { from: "1", count: "120" }, expect: "needs-person" },
     { title: "EDGE: a run that went quiet", why: "A run saved one applicant, then its program died. The record still says running. Ten minutes of silence means stalled.", question: "Is the overnight screening still going?", flags: { stalled: "true" }, expect: "stalled" },
     { title: "EDGE: a run that never existed", why: "Asking about an id we never saved gives a clear answer, not a crash.", question: "What is run R-nothing doing?", flags: { ask: "true", run: "R-nothing" }, expect: "unknown" },
   ],

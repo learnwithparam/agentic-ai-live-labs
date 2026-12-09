@@ -5,7 +5,7 @@
 // A model reads our rules and the mail as one stream of text. It cannot tell them apart.
 // So no single check is enough. We stack layers. The mail is wrapped as untrusted data.
 // A reader with no tools turns it into facts. A guard scores the risk. Asks beyond the job get a no.
-// The forward tool cannot send outside the company. Any one layer may fail. The next one stands.
+// The forward tool cannot send outside the company. Any one layer can fail. The next one stands.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/14-instructions-vs-data.ts. You do not need them to learn.
 //

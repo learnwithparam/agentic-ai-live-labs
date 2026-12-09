@@ -1,6 +1,6 @@
 # Path: Noobs
 
-**For:** You have never built with AI, and you may not code. You want to know what an agent is.
+**For:** You have never built with AI, and you cannot code. You want to know what an agent is.
 
 **Goal:** Explain an agent, a guardrail, a gate and a context window in plain words.
 

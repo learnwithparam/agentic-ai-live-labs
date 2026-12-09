@@ -48,7 +48,7 @@ export const lab: Lab = {
     print(field("Time", `${run.seconds} seconds`));
     print(field("Spent", `${run.spent} tokens, ${cents} cents`, Number(cents) > limits.maxCents ? red : green));
     if (run.stopped === "answered") box(badgeGreen("ANSWERED"), [green(run.answer)], green);
-    else if (run.stopped === "never-stopped") box(badgeRed("NEVER STOPPED"), [red("Cut by the demo. A real run would go on and on.")], red);
+    else if (run.stopped === "never-stopped") box(badgeRed("NEVER STOPPED"), [red("Cut by the demo. A real run will go on and on.")], red);
     else box(badgeYellow(run.stopped.toUpperCase()), [yellow(`Stopped because: ${run.stopped}`)], yellow);
     return run.stopped;
   },

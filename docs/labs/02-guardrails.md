@@ -26,7 +26,7 @@ flowchart LR
 
 **In production.**
 
-Rules catch only the formats we wrote. A name finder can miss a rare name, so a person should review what slips through. Never log the raw note.
+Rules catch only the formats we wrote. A name finder can miss a rare name, so a person must review what slips through. Never log the raw note.
 
 ![Refuse off-topic questions with a guardrail.](../images/canvas/guardrail.svg)
 

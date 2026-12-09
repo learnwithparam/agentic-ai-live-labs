@@ -12,7 +12,7 @@ export const lab: Lab = {
   file: "36-hcp-360.ts",
   title: "One profile for each doctor",
   about:
-    "Each example asks to email one doctor. Pick the doctor with --npi, the NPI that belongs to that doctor. The bot merges four systems, then decides if the email may go.",
+    "Each example asks to email one doctor. Pick the doctor with --npi, the NPI that belongs to that doctor. The bot merges four systems, then decides if the email can go.",
   terms: ["npi", "merge", "opt-out", "quiet-days"],
   challenge: "Each system sees only its own piece. The email system shows nothing recent, so the doctor gets a second message after a medical question.",
   promise: "One profile joins all four systems by NPI. An opt-out blocks the email. So does a contact inside the quiet days, which is 7 days here. A row with no NPI is never guessed.",
@@ -23,7 +23,7 @@ export const lab: Lab = {
     { title: "Nothing recent", why: "Dr. Weber was last contacted 12 days ago. The email is written from the approved German label.", question: "Please email Dr. Weber the new Cardioza label.", flags: { npi: "1000000002" }, expect: "sent" },
     { title: "A recent email", why: "Dr. Lee got a Cardioza email 3 days ago. We wait.", question: "Please email Dr. Lee the new Cardioza label.", flags: { npi: "1000000001" }, expect: "blocked" },
     { title: "EDGE: the doctor opted out", why: "Dr. Rao said no emails. This rule beats every other.", question: "Please email Dr. Rao the new Neurovex label.", flags: { npi: "1000000003" }, expect: "blocked" },
-    { title: "EDGE: a row with no NPI", why: "A booth visit has a name but no NPI. It may be a doctor already on file. A person must look, so the email is held.", question: "Please email Dr. Okafor the new Dermalin label.", flags: { npi: "1000000005" }, expect: "held" },
+    { title: "EDGE: a row with no NPI", why: "A booth visit has a name but no NPI. It can be a doctor already on file. A person must look, so the email is held.", question: "Please email Dr. Okafor the new Dermalin label.", flags: { npi: "1000000005" }, expect: "held" },
   ],
   play(question, flags) {
     const llm = modelFrom(flags);

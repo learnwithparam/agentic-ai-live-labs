@@ -71,7 +71,7 @@ export function fileTool(call: Pair): string {
   return `Filed ${call.receipt} as ${call.category}.`;
 }
 
-// Keep only the braces and what is inside. A model may add words around the call.
+// Keep only the braces and what is inside. A model can add words around the call.
 function readPair(text: string): Pair | undefined {
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");

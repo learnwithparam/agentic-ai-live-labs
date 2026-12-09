@@ -16,7 +16,7 @@
 
 | Lab | Command | What to do |
 | --- | --- | --- |
-| Human in the loop gates | `bun run lab gates --demo` | Where should a person stop the run? |
+| Human in the loop gates | `bun run lab gates --demo` | Where does a person stop the run? |
 | Workflow, one agent, multi-agent | `bun run lab shapes --demo` | Pick a shape for your own product. |
 | Tool schemas and structured output | `bun run lab tool-schemas --demo` | Validate every tool call the model makes. |
 | A shell tool, safely | `bun run lab shell-tool --demo` | Give an agent a shell without giving away the machine. |

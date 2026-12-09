@@ -53,7 +53,7 @@ export const LABS: RoadmapLab[] = [
   { number: 22, slug: "budgets", track: "runtime", title: "Budgets", idea: "Cap cost, time and handoffs, so a run cannot run away." },
   { number: 23, slug: "model-routing", track: "runtime", title: "Model routing and caching", idea: "Use a cheap model for easy jobs, a strong one for hard jobs, and cache repeats." },
   { number: 24, slug: "identity-and-scopes", track: "harness", title: "Identity and scopes", idea: "Give each bot its own identity and only the tools it needs." },
-  { number: 25, slug: "act-for-user", track: "harness", title: "Acting for a user", idea: "Pass the user's rights along, so the bot never does more than they could." },
+  { number: 25, slug: "act-for-user", track: "harness", title: "Acting for a user", idea: "Pass the user's rights along, so the bot never does more than they can do." },
   { number: 26, slug: "hooks", track: "harness", title: "Hooks", idea: "Run checks in code before and after each tool call." },
   { number: 27, slug: "traces-and-audit", track: "harness", title: "Traces and the audit ledger", idea: "Record every step in a chain that shows any edit." },
   { number: 28, slug: "evals-and-release", track: "harness", title: "Evals and the release gate", idea: "Block a release when a safety check fails." },
@@ -75,7 +75,7 @@ export const PATHS: Path[] = [
   {
     id: "noob",
     name: "Noobs",
-    forWho: "You have never built with AI, and you may not code. You want to know what an agent is.",
+    forWho: "You have never built with AI, and you cannot code. You want to know what an agent is.",
     goal: "Explain an agent, a guardrail, a gate and a context window in plain words.",
     howToWork: [
       "Run each lab with --demo and watch the output.",
@@ -141,7 +141,7 @@ export const PATHS: Path[] = [
     steps: [
       { lab: 1, note: "Skim. You know this loop.", optional: true },
       { lab: 2, note: "Skim the guardrails and note their limits.", optional: true },
-      { lab: 3, note: "Where should a person stop the run?" },
+      { lab: 3, note: "Where does a person stop the run?" },
       { lab: 4, note: "Pick a shape for your own product." },
       { lab: 5, note: "Validate every tool call the model makes." },
       { lab: 6, note: "Give an agent a shell without giving away the machine." },

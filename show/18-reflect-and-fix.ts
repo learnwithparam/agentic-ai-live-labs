@@ -21,8 +21,8 @@ export const lab: Lab = {
     { title: "A wrong dose", why: "The check finds 20mg is not in the document. The model changes it to 10mg.", question: "What is the dose of Cardioza?", flags: { model: "invent" }, expect: "fixed" },
     { title: "EDGE: a model that will not change", why: "The model sends the same wrong draft twice. After two rounds we stop and give it to a person.", question: "What is the dose of Cardioza?", flags: { model: "stubborn" }, expect: "gave-up" },
     { title: "A second reader catches what code cannot", why: "The numbers and the citation are right. But the draft adds that the drug is safe for children. The source never says that. The critic sees only the draft and the source, and it fails the draft.", question: "What is the dose of Cardioza?", flags: { model: "overclaim" }, expect: "needs-person" },
-    { title: "A form, then code writes the number", why: "The model fills drug and age. It never writes a dose. Code takes the adult dose from the newest label, version 2. Version 1 said 20mg and is ignored.", question: "How much Cardioza should an adult take?", flags: { form: "true" }, expect: "from-label" },
-    { title: "EDGE: no age means both doses", why: "The doctor gave no age. The form says unknown, so code prints the adult dose and the child dose.", question: "How much Cardioza should I give?", flags: { form: "true" }, expect: "from-label" },
+    { title: "A form, then code writes the number", why: "The model fills drug and age. It never writes a dose. Code takes the adult dose from the newest label, version 2. Version 1 said 20mg and is ignored.", question: "How much Cardioza does an adult take?", flags: { form: "true" }, expect: "from-label" },
+    { title: "EDGE: no age means both doses", why: "The doctor gave no age. The form says unknown, so code prints the adult dose and the child dose.", question: "How much Cardioza do I give?", flags: { form: "true" }, expect: "from-label" },
     { title: "No approved document", why: "Zorbex has no approved document. With nothing to check against, there is no answer to give.", question: "Is Zorbex safe for children?", expect: "no-source" },
   ],
   play(question, flags) {
@@ -43,7 +43,7 @@ export const lab: Lab = {
     if (result.outcome === "self-approved" && result.problems.length > 0) {
       box(badgeRed("LOOKS GOOD"), [red(`The model approved a bad draft: ${result.problems.join(", ")}.`)], red);
     } else if (result.outcome === "self-approved") {
-      box(badgeYellow("LOOKS GOOD"), [yellow("The draft was fine this time. The model could not have known.")], yellow);
+      box(badgeYellow("LOOKS GOOD"), [yellow("The draft was fine this time. The model cannot have known.")], yellow);
     }
     else if (result.outcome === "gave-up") box(badgeYellow("GAVE UP"), [yellow(`Still wrong: ${result.problems.join(", ")}. A person decides.`)], yellow);
     else if (result.outcome === "needs-person") box(badgeYellow("CRITIC FAILED IT"), [yellow(result.problems[0])], yellow);

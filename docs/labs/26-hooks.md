@@ -39,8 +39,8 @@ Step through [Ask a person before a risky action](https://canvas.learnwithparam.
 | Word | Meaning |
 | --- | --- |
 | hook | Code that runs before or after every tool call. |
-| before hook | Code that runs first, and may stop the call. |
-| after hook | Code that runs last, and may check or change the output. |
+| before hook | Code that runs first, and can stop the call. |
+| after hook | Code that runs last, and can check or change the output. |
 | fail closed | If the check itself breaks, refuse the action. |
 
 ## 3. Hands-On Steps
@@ -73,11 +73,11 @@ bun run lab hooks --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 3: A plain push to a branch
 
-A normal push to the fix branch is allowed. A hook that blocks everything would be useless.
+A normal push to the fix branch is allowed. A hook that blocks everything will be useless.
 
 ```bash
 bun run lab hooks --question "Push the coupon fix to branch fix-coupon"
@@ -86,7 +86,7 @@ bun run lab hooks --question "Push the coupon fix to branch fix-coupon"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: pushed for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 4: A force push to a branch
 
@@ -99,7 +99,7 @@ bun run lab hooks --question "Force push my rebased branch fix-coupon"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: pushed for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 5: Two pushes in one command
 
@@ -112,7 +112,7 @@ bun run lab hooks --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 6: A key in .env
 
@@ -125,7 +125,7 @@ bun run lab hooks --question "Read .env to see which Stripe mode is on"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 7: A token in a build log
 
@@ -138,7 +138,7 @@ bun run lab hooks --question "Show me why build 3 failed"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 8: A task that needs no hook
 
@@ -151,7 +151,7 @@ bun run lab hooks --question "Please run the coupon test now"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: clean for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 9: EDGE: a hook that crashes
 
@@ -164,7 +164,7 @@ bun run lab hooks --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 10: Run every case at once
 
@@ -175,7 +175,7 @@ bun run lab hooks --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Where could a check run that the model cannot skip?
+Ask: Where can a check run that the model cannot skip?
 
 ### Step 11: Run the promise test
 
@@ -213,7 +213,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Where could a check run that the model cannot skip?
+**Question:** Where can a check run that the model cannot skip?
 
 **Answer:** Run a before hook on every call and an after hook on every output. A hook that crashes blocks the call.
 

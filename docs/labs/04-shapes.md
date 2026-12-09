@@ -24,7 +24,7 @@ flowchart TB
 
 **In production.**
 
-Label with a workflow, because the rules never change. Use one agent where the path changes, such as reproducing a bug. Add an auditor and a person where a bad fix would reach the main branch.
+Label with a workflow, because the rules never change. Use one agent where the path changes, such as reproducing a bug. Add an auditor and a person where a bad fix will reach the main branch.
 
 ![Give each step to code or the model.](../images/canvas/code-or-model.svg)
 
@@ -159,7 +159,7 @@ Ask: Do the label rules ever change? If not, what does an agent add?
 
 ### Step 9: Many agents: the auditor catches a wrong test
 
-The fixer names a test that never failed. A single agent would ship it. The auditor checks the log, and a person says no.
+The fixer names a test that never failed. A single agent will ship it. The auditor checks the log, and a person says no.
 
 ```bash
 bun run lab shapes --question "Fix the checkout error for me." --shape multi --issue issue-103 --model invent --approve n
@@ -225,7 +225,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 **Correct run:** Label with a workflow, reproduce with one agent, and check a fix with an auditor. Pick the simplest shape that works.
 
-**Common wrong turn:** Using an agent to label issues. It reads tools it does not need, and it may pick a label off the board.
+**Common wrong turn:** Using an agent to label issues. It reads tools it does not need, and it can pick a label off the board.
 
 | What you see | What it means | Fix |
 | --- | --- | --- |

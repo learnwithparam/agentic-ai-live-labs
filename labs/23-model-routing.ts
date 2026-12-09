@@ -81,7 +81,7 @@ function newMeter(): Meter {
   return { calls: 0, tokensIn: 0, tokensOut: 0 };
 }
 
-// The money for each tier, and what the same tokens would have cost on the strong model alone.
+// The money for each tier, and what the same tokens will have cost on the strong model alone.
 function done(
   answer: string,
   tier: string,

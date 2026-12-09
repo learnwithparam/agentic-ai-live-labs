@@ -11,7 +11,7 @@
 // Run it (copy any line):
 //   bun run lab history-trimming --question "Can you send me the quote today?" --chat long --naive --keep 8
 //   bun run lab history-trimming --question "What do you need from me next?" --chat short --keep 4
-//   bun run lab history-trimming --question "Could you put the price and date in mail?" --chat long --keep 4
+//   bun run lab history-trimming --question "Can you put the price and date in mail?" --chat long --keep 4
 //   bun run lab history-trimming --question "So are we still starting on Monday?" --chat changed
 //   bun run lab history-trimming --demo
 

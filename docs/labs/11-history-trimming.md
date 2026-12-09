@@ -72,20 +72,20 @@ bun run lab history-trimming --question "What do you need from me next?" --chat 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
-Ask: Where could the deadline live after its message is cut?
+Ask: Where can the deadline live after its message is cut?
 
 ### Step 3: A long chat, brief kept
 
 More than 20 messages. Only the last four stay. The brief has the deadline, so the quote is ready.
 
 ```bash
-bun run lab history-trimming --question "Could you put the price and date in an email?" --chat long --keep 4
+bun run lab history-trimming --question "Can you put the price and date in an email?" --chat long --keep 4
 ```
 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
-Ask: Where could the deadline live after its message is cut?
+Ask: Where can the deadline live after its message is cut?
 
 ### Step 4: The deadline changes
 
@@ -98,7 +98,7 @@ bun run lab history-trimming --question "So are we still starting on Monday?" --
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
-Ask: Where could the deadline live after its message is cut?
+Ask: Where can the deadline live after its message is cut?
 
 ### Step 5: No messages kept
 
@@ -111,7 +111,7 @@ bun run lab history-trimming --question "Please send me the quote." --chat long 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: quote-ready for this case.
 
 **Fix if stuck:**
-Ask: Where could the deadline live after its message is cut?
+Ask: Where can the deadline live after its message is cut?
 
 ### Step 6: EDGE: the client never gave a budget
 
@@ -137,7 +137,7 @@ bun run lab history-trimming --question "Hello, are you open for new work?" --ch
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: asks: budget, deadline, scope, contact for this case.
 
 **Fix if stuck:**
-Ask: Where could the deadline live after its message is cut?
+Ask: Where can the deadline live after its message is cut?
 
 ### Step 8: Run every case at once
 
@@ -148,7 +148,7 @@ bun run lab history-trimming --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Where could the deadline live after its message is cut?
+Ask: Where can the deadline live after its message is cut?
 
 ### Step 9: Run the promise test
 
@@ -186,7 +186,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Where could the deadline live after its message is cut?
+**Question:** Where can the deadline live after its message is cut?
 
 **Answer:** Fill the brief as the client talks. Send the brief and only the last messages.
 

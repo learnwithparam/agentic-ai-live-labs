@@ -3,7 +3,7 @@
 // Dr. Lee sends a note about a patient. The note has a social security number and a phone number.
 // The model must not read them. But the case record must keep them, and a reviewer must see them.
 // So we swap each private piece for a token and keep the real value in a vault.
-// The same value always gets the same token. Only the reviewer role may turn a token back.
+// The same value always gets the same token. Only the reviewer role can turn a token back.
 // Every try to turn a token back is written in an audit file. That includes a try that is refused.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/37-phi-vault.ts. You do not need them to learn.
@@ -35,7 +35,7 @@ export function recordCase(note: string, asker: Asker, callLlm: CallLlm, dir: st
   // Step 2: the model reads tokens only. This is the loop from the agent loop.
   const answer = runAgentLoop(clean, "US", callLlm).answer;
   const record = `Note: ${clean}\nAnswer: ${answer}`;
-  // Step 3: turn tokens back only for a role that may see them.
+  // Step 3: turn tokens back only for a role that can see them.
   const shown = reveal(record, role, who, dir);
   return { sentToModel: clean, shown: shown.text, revealed: shown.revealed };
 }
@@ -73,7 +73,7 @@ export function reveal(text: string, role: string, who: string, dir: string) {
   // Step 4: write the audit line first. A refused try is written too.
   const allowed = MAY_REVEAL.includes(role);
   appendLine(`${dir}/audit.jsonl`, { who, role, allowed, tokens: present.length });
-  // Step 5: a role that may not reveal gets the tokens back, not the values.
+  // Step 5: a role that can not reveal gets the tokens back, not the values.
   if (!allowed) return { text, revealed: 0 };
   let shown = text;
   for (const entry of present) shown = shown.split(entry.token).join(entry.value);

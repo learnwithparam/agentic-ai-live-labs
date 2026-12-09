@@ -26,7 +26,7 @@ export const lab: Lab = {
   about:
     "Juniper's client chat has three jobs. The price list is Juniper's own code, so it is a function. The calendar and payment links belong to an outside app, so they use MCP. A build log lives in the repo, so a command reads it. Pick a door with --door function, cli or mcp, or use --door all to compare.",
   terms: ["door", "shell", "mcp"],
-  challenge: "Teams pick a door by habit. Each door has its own cost, risk and speed. Most teams should ship functions first.",
+  challenge: "Teams pick a door by habit. Each door has its own cost, risk and speed. Most teams must ship functions first.",
   promise: "Own rules answer from a function and outside apps answer over MCP, both with a source tag. A shell answer has no tag, so it is caught as uncited.",
   production: "Start with a function. Prefer an answer with fields a program can read. Move to MCP when an outside app or a second team needs the tool.",
   cases: [
@@ -34,10 +34,10 @@ export const lab: Lab = {
     { title: "Own rules are a function", why: "The price list is Juniper's own code. A function answers at once, with a source tag.", question: "What does a brand kit cost?", flags: { door: "function" }, expect: "answered" },
     { title: "An outside app over MCP", why: "The calendar belongs to a booking app. The model picks book_slot, and the server answers with a source tag. It is slower, because a server has to start.", question: "Book me in on Thursday at 3pm", flags: { door: "mcp" }, expect: "answered" },
     { title: "A payment link over MCP", why: "The same booking app also makes payment links. Same door, a different tool.", question: "Send me a payment link for the website", flags: { door: "mcp" }, expect: "answered" },
-    { title: "The repo through a command", why: "A developer's question about a build. A command reads the log. This is fine for a developer. A client answer would need a source tag.", question: "Did build 3 pass or fail?", flags: { door: "cli" }, expect: "uncited" },
+    { title: "The repo through a command", why: "A developer's question about a build. A command reads the log. This is fine for a developer. A client answer will need a source tag.", question: "Did build 3 pass or fail?", flags: { door: "cli" }, expect: "uncited" },
     { title: "Compare all three", why: "One table: the time, and whether the answer has a source tag. Look at the time column and at the tag column.", question: "Show me the three jobs please.", flags: { door: "all" }, expect: "compared" },
     { title: "A service with no price", why: "The function says it has no price. Good. It does not guess one.", question: "What does a mascot cost?", flags: { door: "function" }, expect: "no-source" },
-    { title: "A booking with no time", why: "The client gave a day but no time. The booking app says so as an error, and the bot tells the client it could not book.", question: "Can we talk on Friday?", flags: { door: "mcp" }, expect: "door-error" },
+    { title: "A booking with no time", why: "The client gave a day but no time. The booking app says so as an error, and the bot tells the client it cannot book.", question: "Can we talk on Friday?", flags: { door: "mcp" }, expect: "door-error" },
     { title: "The booking app is down", why: "The function door has nothing to start, so it cannot be down. The MCP door fails with a clear error.", question: "Book me in on Monday at 10am", flags: { door: "mcp", script: "src/missing-server.ts" }, expect: "door-error" },
   ],
   play(question, flags) {
@@ -58,7 +58,7 @@ export const lab: Lab = {
     print(field("answer", trip.answer, trip.outcome === "answered" ? green : yellow));
     print(field("time", `${trip.milliseconds} ms`, dim));
     print(field("use when", WHEN[door.name], dim));
-    if (trip.outcome === "uncited") box("UNCITED", [yellow("No source tag. The guardrails lab's guardrail would block this.")], yellow);
+    if (trip.outcome === "uncited") box("UNCITED", [yellow("No source tag. The guardrails lab's guardrail will block this.")], yellow);
     return trip.outcome;
   },
 };

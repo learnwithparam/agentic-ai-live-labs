@@ -6,7 +6,7 @@ Each example sends a doctor's request to one of three bots. Pick the bot with --
 
 **The problem:**
 
-If every bot shares one key, any bot can do anything. A bot that only answers questions could still send email, which is more than it needs.
+If every bot shares one key, any bot can do anything. A bot that only answers questions can still send email, which is more than it needs.
 
 **Your goal:**
 Run every case below and match each result. Then you can explain this idea. Give each bot its own identity and only the tools it needs.
@@ -47,7 +47,7 @@ Step through [Hold every key inside a gateway](https://canvas.learnwithparam.com
 | identity | Who is calling: a named bot or a named person. |
 | scope | A right, such as reading documents, that a token gives. |
 | least privilege | Give each bot only the scopes it needs, and no more. |
-| signed token | A note, signed by us, that lists what a bot may do and until when. |
+| signed token | A note, signed by us, that lists what a bot can do and until when. |
 
 ## 3. Hands-On Steps
 
@@ -57,7 +57,7 @@ Step 1 shows the simple way that fails. Read what goes wrong, then read the rest
 
 ### Step 1: NAIVE: one key for every bot
 
-All bots share one key that may do everything. The answer bot was asked to email Dr. Lee, and it did.
+All bots share one key that can do everything. The answer bot was asked to email Dr. Lee, and it did.
 
 ```bash
 bun run lab identity-and-scopes --demo
@@ -94,7 +94,7 @@ bun run lab identity-and-scopes --demo
 **Fix if stuck:**
 Ask: Which scope does this tool need, and does the token list it?
 
-### Step 4: The outreach bot may email
+### Step 4: The outreach bot can email
 
 Its token lists email.send, so both tools run. It is the right bot for this job.
 
@@ -188,7 +188,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 **Correct run:** Check each bot's signed token, and run only the tools its scopes name.
 
-**Common wrong turn:** Sharing one key for every bot. Any bot can then do anything, including email it should not send.
+**Common wrong turn:** Sharing one key for every bot. Any bot can then do anything, including email it must not send.
 
 | What you see | What it means | Fix |
 | --- | --- | --- |

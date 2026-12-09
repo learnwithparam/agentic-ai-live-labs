@@ -51,7 +51,7 @@ Step through [See why a chatbot cannot do a job](https://canvas.learnwithparam.c
 | Word | Meaning |
 | --- | --- |
 | loop | The model asks for a tool, the code runs it, and the model reads the result. |
-| tool | A function the model may ask our code to run, such as a search. |
+| tool | A function the model can ask our code to run, such as a search. |
 | step | One trip round the loop: the model acts, then the code reacts. |
 
 ## 3. Hands-On Steps
@@ -138,7 +138,7 @@ Check the drug name and the country. Refusing is correct.
 
 ### Step 7: A spelling mistake
 
-Search needs the exact drug name. A typo finds nothing. A real system would match close spellings or ask the doctor to confirm.
+Search needs the exact drug name. A typo finds nothing. A real system will match close spellings or ask the doctor to confirm.
 
 ```bash
 bun run lab agent-loop --question "What is the dose of Cardiozza?"
@@ -209,7 +209,7 @@ Ask: Which step gives the model its facts? Find that line in the code.
 | --- | --- | --- |
 | The demo prints outcome: stopped on the step-limit case | The loop hit its step limit before the model answered | Find the step where the model never finishes, or raise --steps |
 | The demo prints outcome: no-source | The search found no approved document | Check the drug name and the country. Refusing is correct |
-| The log shows STOPPED after several rounds | The model asked for a tool every round | Read the log. Each round should bring new information |
+| The log shows STOPPED after several rounds | The model asked for a tool every round | Read the log. Each round must bring new information |
 
 ## 4. Code Pointer
 

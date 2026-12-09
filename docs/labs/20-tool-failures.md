@@ -42,7 +42,7 @@ Step through [Retry a failed tool call using the error](https://canvas.learnwith
 | timeout | The longest time we wait for a reply before we give up on the call. |
 | retry | Try the same call again after it failed. |
 | backoff | Wait longer before each retry. |
-| transient | A failure that may pass if we try again, such as a brief outage. |
+| transient | A failure that can pass if we try again, such as a brief outage. |
 
 ## 3. Hands-On Steps
 

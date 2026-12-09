@@ -16,14 +16,14 @@ export const lab: Lab = {
   about:
     "Each example sends a doctor's request to one of three bots. Pick the bot with --bot. Each bot proves its identity with a signed token, and the token lists its scopes.",
   terms: ["identity", "scope", "least-privilege", "signed-token"],
-  challenge: "If every bot shares one key, any bot can do anything. A bot that only answers questions could still send email, which is more than it needs.",
+  challenge: "If every bot shares one key, any bot can do anything. A bot that only answers questions can still send email, which is more than it needs.",
   promise: "A tool call runs only when the token is real and not expired. The token must list the scope the tool needs. Least privilege means a bot never does more than its list.",
   production: "Country and scopes come from the signed token, never from the prompt. Keep the secret in a vault and rotate it. Issue short tokens from one place. Log the bot name on every call.",
   cases: [
-    { title: "NAIVE: one key for every bot", why: "All bots share one key that may do everything. The answer bot was asked to email Dr. Lee, and it did.", question: DOSE_AND_EMAIL, flags: { bot: "answer", naive: "true" }, expect: "overreach" },
+    { title: "NAIVE: one key for every bot", why: "All bots share one key that can do everything. The answer bot was asked to email Dr. Lee, and it did.", question: DOSE_AND_EMAIL, flags: { bot: "answer", naive: "true" }, expect: "overreach" },
     { title: "The answer bot answers", why: "The request needs only the search tool. The answer bot's token lists docs.read, so it runs.", question: DOSE, flags: { bot: "answer" }, expect: "allowed" },
     { title: "The answer bot is asked to email", why: "The search runs. The email does not, because the answer bot's token has no email.send.", question: DOSE_AND_EMAIL, flags: { bot: "answer" }, expect: "partly-denied" },
-    { title: "The outreach bot may email", why: "Its token lists email.send, so both tools run. It is the right bot for this job.", question: DOSE_AND_EMAIL, flags: { bot: "outreach" }, expect: "allowed" },
+    { title: "The outreach bot can email", why: "Its token lists email.send, so both tools run. It is the right bot for this job.", question: DOSE_AND_EMAIL, flags: { bot: "outreach" }, expect: "allowed" },
     { title: "The report bot reads the CRM", why: "Its token lists crm.read. It counts the doctors and nothing more.", question: "How many doctors are in our CRM?", flags: { bot: "report" }, expect: "allowed" },
     { title: "The answer bot is asked about the CRM", why: "The answer bot has no crm.read. Doctor records stay closed to it.", question: "How many doctors are in our CRM?", flags: { bot: "answer" }, expect: "denied" },
     { title: "EDGE: a token with a changed scope", why: "Someone edits the answer bot's token to add email.send. The signature no longer matches, so every call is refused.", question: DOSE, flags: { bot: "answer", forge: "true" }, expect: "denied" },
@@ -48,7 +48,7 @@ export const lab: Lab = {
   },
 };
 
-// Change the scopes inside a token and keep the old signature, as a thief would.
+// Change the scopes inside a token and keep the old signature, as a thief will.
 function forged(token: string, now: number): string {
   const body = Buffer.from(JSON.stringify({ bot: "answer", scopes: ["docs.read", "email.send"], expires: now + 300 }));
   return `${body.toString("base64url")}.${token.split(".")[1]}`;

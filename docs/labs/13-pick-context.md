@@ -133,7 +133,7 @@ Ask: Which source does a dose question need, and which one does it not?
 
 ### Step 7: EDGE: a word used in another way
 
-A doctor jokes about email. A word list would load the emails. The model reads the meaning, so it can load nothing.
+A doctor jokes about email. A word list will load the emails. The model reads the meaning, so it can load nothing.
 
 ```bash
 bun run lab pick-context --question "I never read my email anyway"

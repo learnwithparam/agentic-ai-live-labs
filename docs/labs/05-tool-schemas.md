@@ -56,7 +56,7 @@ Step 1 shows the simple way that fails. Read what goes wrong, then read the rest
 
 ### Step 1: NAIVE: trust the text
 
-The model copies the receipt as written: the words twelve fifty, a dollar sign and 03/04. With no check, the books take all three. A date like 03/04 could be two different days.
+The model copies the receipt as written: the words twelve fifty, a dollar sign and 03/04. With no check, the books take all three. A date like 03/04 can be two different days.
 
 ```bash
 bun run lab tool-schemas --question "Font licence, twelve fifty, paid 03/04" --naive
@@ -119,9 +119,9 @@ bun run lab tool-schemas --question "Book the font licence for me." --call '{"am
 **Fix if stuck:**
 Ask: Which field does the schema expect, and what did the model write instead?
 
-### Step 6: A date that could mean two days
+### Step 6: A date that can mean two days
 
-The first number could be the day or the month. A guess could book the cost in the wrong month. We reject it and ask for a full date.
+The first number can be the day or the month. A guess can book the cost in the wrong month. We reject it and ask for a full date.
 
 ```bash
 bun run lab tool-schemas --question "Please book the font receipt from 03/04." --call '{"amount":12.5,"currency":"USD","date":"03/04","category":"software","country":"US"}'
@@ -173,7 +173,7 @@ Ask: Which field does the schema expect, and what did the model write instead?
 
 ### Step 10: An amount that is too big
 
-A hundred thousand dollars is above the top of the range. A slipped decimal point should not reach the books.
+A hundred thousand dollars is above the top of the range. A slipped decimal point must not reach the books.
 
 ```bash
 bun run lab tool-schemas --question "Please book the hosting bill." --call '{"amount":100000,"currency":"USD","date":"2026-04-03","category":"software","country":"US"}'

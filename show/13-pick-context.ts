@@ -23,7 +23,7 @@ export const lab: Lab = {
     { title: "Two needs in one question", why: "The question needs the profile and the documents, so both are loaded. The emails are not.", question: "Given my profile, what is the label?", expect: "picked" },
     { title: "Capital letters", why: "The model reads the meaning, so shouting changes nothing.", question: "WHAT IS THE CARDIOZA DOSE???", expect: "picked" },
     { title: "Small talk", why: "No source helps. We load nothing, and the agent asks what the doctor needs.", question: "Hello there, how are you today?", expect: "unclear" },
-    { title: "EDGE: a word used in another way", why: "A doctor jokes about email. A word list would load the emails. The model reads the meaning, so it can load nothing.", question: "I never read my email anyway", expect: "unclear" },
+    { title: "EDGE: a word used in another way", why: "A doctor jokes about email. A word list will load the emails. The model reads the meaning, so it can load nothing.", question: "I never read my email anyway", expect: "unclear" },
     { title: "An empty question", why: "No question means no source helps, so nothing is loaded.", question: "", expect: "unclear" },
   ],
   play(question, flags) {
@@ -43,7 +43,7 @@ export const lab: Lab = {
     }
     print(field("Tokens", `${costOf(picked)} of ${everything}`, green));
     if (picked.length > 0) return "picked";
-    box("UNCLEAR", [yellow("No source matches. The agent should ask what the doctor needs.")], yellow);
+    box("UNCLEAR", [yellow("No source matches. The agent must ask what the doctor needs.")], yellow);
     return "unclear";
   },
 };

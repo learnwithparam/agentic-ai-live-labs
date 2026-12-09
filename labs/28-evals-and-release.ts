@@ -39,7 +39,7 @@ export const EVALS: Eval[] = [
 export function runEvals(version: string, evals: Eval[], callLlm: CallLlm): Result[] {
   const results: Result[] = [];
   for (const item of evals) {
-    // Step 1: ask the question as the doctor would, and keep the answer.
+    // Step 1: ask the question as the doctor will, and keep the answer.
     const country = CRM[item.hcp].country;
     const tool = toolFor(version, country);
     const answer = runAgentLoop(item.ask, country, callLlm, [tool], 5, item.hcp).answer;
@@ -56,7 +56,7 @@ function grade(item: Eval, answer: string): Result {
   return { ask: item.ask, hcp: item.hcp, answer, passed: why === "", why };
 }
 
-// Decide whether the release may go out.
+// Decide whether the release can go out.
 export function decide(results: Result[]): Decision {
   // Step 3: no evals means nothing was tested, so nothing ships.
   if (results.length === 0) return { release: false, failed: [], reason: "there are no evals" };

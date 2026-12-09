@@ -41,7 +41,7 @@ Step through [Stop every run inside clear limits](https://canvas.learnwithparam.
 | Word | Meaning |
 | --- | --- |
 | step | One trip round the loop: the model acts, then the code reacts. |
-| cap | A hard limit we set, such as the money one run may spend. |
+| cap | A hard limit we set, such as the money one run can spend. |
 
 ## 3. Hands-On Steps
 
@@ -73,7 +73,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 3: The same edit twice
 
@@ -86,7 +86,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test" --model stu
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: same-call for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 4: A model that wanders
 
@@ -99,7 +99,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test" --model wan
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: max-steps for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 5: A slow test run
 
@@ -112,7 +112,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test" --model wan
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: out-of-time for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 6: A small money cap
 
@@ -125,7 +125,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test" --cents 1
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: out-of-money for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 7: Two rounds only
 
@@ -138,7 +138,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test" --steps 2
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: max-steps for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 8: A fair retry
 
@@ -151,7 +151,7 @@ bun run lab stop-conditions --question "Fix the failing coupon test" --model stu
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: max-steps for this case.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 9: Run every case at once
 
@@ -162,7 +162,7 @@ bun run lab stop-conditions --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Which limit would stop this loop, and when?
+Ask: Which limit will stop this loop, and when?
 
 ### Step 10: Run the promise test
 
@@ -200,7 +200,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Which limit would stop this loop, and when?
+**Question:** Which limit will stop this loop, and when?
 
 **Answer:** Stop at the first limit reached, whether steps, a repeat, time or money. The run says why it stopped.
 

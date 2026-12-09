@@ -72,7 +72,7 @@ bun run lab plan-then-act --question "Draft the agenda for the board meeting."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: done for this case.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 3: A plan that books a room
 
@@ -98,7 +98,7 @@ bun run lab plan-then-act --question "Prep me for Thursday's board meeting." --a
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: done for this case.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 5: A plan with a tool we never gave
 
@@ -111,7 +111,7 @@ bun run lab plan-then-act --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 6: EDGE: a plan that books twice
 
@@ -124,7 +124,7 @@ bun run lab plan-then-act --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 7: EDGE: a plan that is too long
 
@@ -137,11 +137,11 @@ bun run lab plan-then-act --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: rejected for this case.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 8: EDGE: the first step finds nothing
 
-Monday has no free slot. Booking a room anyway would be a guess, so the run stops.
+Monday has no free slot. Booking a room anyway will be a guess, so the run stops.
 
 ```bash
 bun run lab plan-then-act --question "Prep me for Monday's board meeting." --approve
@@ -150,7 +150,7 @@ bun run lab plan-then-act --question "Prep me for Monday's board meeting." --app
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 9: Run every case at once
 
@@ -161,7 +161,7 @@ bun run lab plan-then-act --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Which step can never be undone? Should it run before Maya checks?
+Ask: Which step can never be undone? Does it run before Maya checks?
 
 ### Step 10: Run the promise test
 
@@ -199,7 +199,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Which step can never be undone? Should it run before Maya checks?
+**Question:** Which step can never be undone? Does it run before Maya checks?
 
 **Answer:** Check the whole plan before any step runs. A risky step waits for a person, and a failed step stops the rest.
 

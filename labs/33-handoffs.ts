@@ -5,7 +5,7 @@
 // The inbox bot writes replies, but the message holds a receipt, so it hands it back.
 // Without a guard, the two bots pass the message back and forth for ever.
 // So every message travels in an envelope. It is a typed packet with the receipt and its amount.
-// The envelope counts the hops and lists the bots it met. A pasted chat log would lose the amount.
+// The envelope counts the hops and lists the bots it met. A pasted chat log will lose the amount.
 // Too many hops, or a bot met twice, and the message goes to a person.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/33-handoffs.ts. You do not need them to learn.

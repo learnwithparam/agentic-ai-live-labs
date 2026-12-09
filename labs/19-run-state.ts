@@ -2,10 +2,10 @@
 //
 // The Talent Scout bot screens 120 applicants overnight. It scores each CV, one by one.
 // Halfway through, the program is restarted. If the bot kept its progress in memory, it is gone.
-// The bot would start again from applicant one. So the bot keeps a run record on disk.
+// The bot will start again from applicant one. So the bot keeps a run record on disk.
 // The record holds one entry for each applicant. It is saved after every try.
 // A restart reads the record and leaves the done applicants alone. Then it goes on.
-// If one applicant fails twice, the bot stops. It asks a person, because a third try would not help.
+// If one applicant fails twice, the bot stops. It asks a person, because a third try will not help.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/19-run-state.ts. You do not need them to learn.
 //
@@ -96,7 +96,7 @@ export function describeRun(run: Run, now = Date.now()): string {
   return `${run.status}: ${countDone(run)} of ${run.total} done`;
 }
 
-// Read a record back from disk, as another process would.
+// Read a record back from disk, as another process will.
 export function whatIsItDoing(id: string): string {
   const run = loadRun(id);
   if (run === null) return `no run named ${id}`;

@@ -79,7 +79,7 @@ bun run lab wakeups-and-board --question "Sweep the inbox every weekday at 9am."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: once for this case.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 3: A webhook arrives twice
 
@@ -92,7 +92,7 @@ bun run lab wakeups-and-board --question "Triage issue-103 when GitHub posts it.
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: once for this case.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 4: NAIVE: a worker waits for Maya
 
@@ -105,7 +105,7 @@ bun run lab wakeups-and-board --question "Draft the reply to the Acme contract m
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 5: Maya says yes a day later
 
@@ -118,7 +118,7 @@ bun run lab wakeups-and-board --question "Draft the reply to the Acme contract m
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: resumed for this case.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 6: EDGE: Maya clicks yes twice
 
@@ -131,7 +131,7 @@ bun run lab wakeups-and-board --question "Draft the reply to the Acme contract m
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: resumed for this case.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 7: EDGE: the model fails
 
@@ -144,7 +144,7 @@ bun run lab wakeups-and-board --question "Sweep the inbox every weekday at 9am."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: failed for this case.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 8: Run every case at once
 
@@ -155,7 +155,7 @@ bun run lab wakeups-and-board --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Which key would show that this slot already ran?
+Ask: Which key will show that this slot already ran?
 
 ### Step 9: Run the promise test
 
@@ -194,7 +194,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Which key would show that this slot already ran?
+**Question:** Which key will show that this slot already ran?
 
 **Answer:** Run each job once per slot, using its key. Every run appears on the board as a card.
 

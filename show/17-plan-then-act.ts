@@ -30,7 +30,7 @@ export const lab: Lab = {
     { title: "A plan with a tool we never gave", why: "A typed plan. There is no pay_invoice tool. The plan is rejected, and the calendar is never read.", question: BAD_TOOL, expect: "rejected" },
     { title: "EDGE: a plan that books twice", why: "The same booking appears two times. The check rejects it, so the double booking never happens.", question: TWICE, expect: "rejected" },
     { title: "EDGE: a plan that is too long", why: "A typed plan of six steps is over our limit of five. A long plan is a sign the model is lost.", question: TOO_LONG, expect: "rejected" },
-    { title: "EDGE: the first step finds nothing", why: "Monday has no free slot. Booking a room anyway would be a guess, so the run stops.", question: "Prep me for Monday's board meeting.", flags: { approve: "true" }, expect: "stopped" },
+    { title: "EDGE: the first step finds nothing", why: "Monday has no free slot. Booking a room anyway will be a guess, so the run stops.", question: "Prep me for Monday's board meeting.", flags: { approve: "true" }, expect: "stopped" },
   ],
   play(task, flags) {
     const model = modelFrom(flags);

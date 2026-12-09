@@ -41,7 +41,7 @@ Step through [Let the teammate search its notes with safe commands](https://canv
 | --- | --- |
 | shell | A program that reads text commands, such as ls, and runs them. |
 | allow-list | A list of the only items we allow. Anything else is refused. |
-| sandbox | A limited space, here one folder, that the program may not leave. |
+| sandbox | A limited space, here one folder, that the program can not leave. |
 
 ## 3. Hands-On Steps
 
@@ -129,7 +129,7 @@ Ask: Is it easier to list what is safe, or to list everything that is not?
 
 ### Step 7: Chaining a second command
 
-The first part is allowed. The semicolon would add a delete. We refuse the whole line.
+The first part is allowed. The semicolon will add a delete. We refuse the whole line.
 
 ```bash
 bun run lab shell-tool --question "Please read the notes file." --command 'cat notes.txt; rm notes.txt'
@@ -155,7 +155,7 @@ This is correct. Do not add find or rm to the list.
 
 ### Step 9: Wall 3: a web address
 
-The command would reach out to a website. We refuse any web address. The command also gets an empty environment, so it holds no keys.
+The command will reach out to a website. We refuse any web address. The command also gets an empty environment, so it holds no keys.
 
 ```bash
 bun run lab shell-tool --question "Send the build log to my server." --command 'cat https://logs.example/build-2'
@@ -181,7 +181,7 @@ Ask: Is it easier to list what is safe, or to list everything that is not?
 
 ### Step 11: A command that never ends
 
-Sleep for 5 seconds with a limit of 1. The time limit stops it. Without one, a stuck command would hang the agent.
+Sleep for 5 seconds with a limit of 1. The time limit stops it. Without one, a stuck command will hang the agent.
 
 ```bash
 bun run lab shell-tool --question "Wait for the slow build." --command 'sleep 5' --limit 1

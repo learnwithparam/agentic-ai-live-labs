@@ -49,7 +49,7 @@ export function sendFollowUp(url: string, leadId: string, limits: Limits): Sent 
       return { outcome: "bounced", text: reply.body, attempts: attempt, log };
     }
 
-    // Step 5: a 429, a 5xx or no reply may pass. Wait longer each time.
+    // Step 5: a 429, a 5xx or no reply can pass. Wait longer each time.
     if (attempt < limits.tries) {
       const wait = limits.waitMs * (1 << (attempt - 1));
       log.push(`Step 5: waiting ${wait} ms before the next try.`);

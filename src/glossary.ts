@@ -24,7 +24,7 @@ export const GLOSSARY: Record<string, Word> = {
 
   // The agent loop lab
   loop: { word: "loop", meaning: "The model asks for a tool, the code runs it, and the model reads the result." },
-  tool: { word: "tool", meaning: "A function the model may ask our code to run, such as a search." },
+  tool: { word: "tool", meaning: "A function the model can ask our code to run, such as a search." },
 
   // Tool schemas and structured output lab
   schema: { word: "schema", meaning: "The rules for a valid input: its fields, their types and which ones are required." },
@@ -34,7 +34,7 @@ export const GLOSSARY: Record<string, Word> = {
   // A shell tool, safely lab
   shell: { word: "shell", meaning: "A program that reads text commands, such as ls, and runs them." },
   "allow-list": { word: "allow-list", meaning: "A list of the only items we allow. Anything else is refused." },
-  sandbox: { word: "sandbox", meaning: "A limited space, here one folder, that the program may not leave." },
+  sandbox: { word: "sandbox", meaning: "A limited space, here one folder, that the program can not leave." },
 
   // MCP basics lab
   mcp: { word: "MCP", meaning: "Model Context Protocol. A standard way for an agent to find and call tools." },
@@ -102,7 +102,7 @@ export const GLOSSARY: Record<string, Word> = {
   // When tools fail lab
   timeout: { word: "timeout", meaning: "The longest time we wait for a reply before we give up on the call." },
   backoff: { word: "backoff", meaning: "Wait longer before each retry." },
-  transient: { word: "transient", meaning: "A failure that may pass if we try again, such as a brief outage." },
+  transient: { word: "transient", meaning: "A failure that can pass if we try again, such as a brief outage." },
 
   // Crash and resume lab
   ledger: { word: "ledger", meaning: "A file on disk that lists each step already finished." },
@@ -112,7 +112,7 @@ export const GLOSSARY: Record<string, Word> = {
 
   // Budgets lab
   millicent: { word: "millicent", meaning: "A thousandth of a cent. Using it keeps every amount a whole number." },
-  cap: { word: "cap", meaning: "A hard limit we set, such as the money one run may spend." },
+  cap: { word: "cap", meaning: "A hard limit we set, such as the money one run can spend." },
   "worst-case": { word: "worst case", meaning: "The most one call can cost, if the model uses its longest answer." },
   hop: { word: "hop", meaning: "One step where work passes from one bot or agent to another." },
 
@@ -124,7 +124,7 @@ export const GLOSSARY: Record<string, Word> = {
   identity: { word: "identity", meaning: "Who is calling: a named bot or a named person." },
   scope: { word: "scope", meaning: "A right, such as reading documents, that a token gives." },
   "least-privilege": { word: "least privilege", meaning: "Give each bot only the scopes it needs, and no more." },
-  "signed-token": { word: "signed token", meaning: "A note, signed by us, that lists what a bot may do and until when." },
+  "signed-token": { word: "signed token", meaning: "A note, signed by us, that lists what a bot can do and until when." },
 
   // Acting for a user lab
   "act-for-user": { word: "act for a user", meaning: "Do a task as a named person, with only the rights that person has." },
@@ -133,8 +133,8 @@ export const GLOSSARY: Record<string, Word> = {
 
   // Hooks lab
   hook: { word: "hook", meaning: "Code that runs before or after every tool call." },
-  "before-hook": { word: "before hook", meaning: "Code that runs first, and may stop the call." },
-  "after-hook": { word: "after hook", meaning: "Code that runs last, and may check or change the output." },
+  "before-hook": { word: "before hook", meaning: "Code that runs first, and can stop the call." },
+  "after-hook": { word: "after hook", meaning: "Code that runs last, and can check or change the output." },
   "fail-closed": { word: "fail closed", meaning: "If the check itself breaks, refuse the action." },
 
   // Traces and the audit ledger lab
@@ -201,7 +201,7 @@ export const GLOSSARY: Record<string, Word> = {
   "word-for-word": { word: "word for word", meaning: "The same words as the source, with nothing changed." },
 
   // Country rules and revocation lab
-  withdrawn: { word: "withdrawn", meaning: "The company took the document back, so no one may use it." },
+  withdrawn: { word: "withdrawn", meaning: "The company took the document back, so no one can use it." },
   cache: { word: "cache", meaning: "A store of saved answers, so the next ask is faster." },
   revoke: { word: "revoke", meaning: "Make a saved answer stop working in every place." },
 

@@ -21,7 +21,7 @@ export function naiveSend(url: string, leadId: string, cap = NAIVE_CAP): Sent {
     log.push(`Try ${attempt}: status ${reply.status}.`);
     if (reply.status === 200) return { outcome: "sent", text: reply.body, attempts: attempt, log };
   }
-  const text = "Still failing. The real bot would keep going.";
+  const text = "Still failing. The real bot will keep going.";
   return { outcome: "retried-a-no", text, attempts: cap, log };
 }
 

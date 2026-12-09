@@ -2,7 +2,7 @@
 //
 // Juniper's Coding Agent fixes the coupon test and pushes the fix. It can run shell commands and
 // read files. Two things must never happen. A force push must never rewrite main. A secret,
-// such as an API key, must never reach the model. The model could repeat it anywhere.
+// such as an API key, must never reach the model. The model can repeat it anywhere.
 // A rule in the prompt is only a hope. A hook is code that runs on every tool call.
 // A before hook can block a call. An after hook can change what the tool gave back.
 // If a hook itself crashes, the call is blocked. A broken check must never mean "go ahead".
@@ -53,7 +53,7 @@ export function runWithHooks(task: string, callLlm: CallLlm, hooks: Hooks): Ran 
       continue;
     }
 
-    // Step 3: the tool runs. Step 4: after hooks may change what comes out.
+    // Step 3: the tool runs. Step 4: after hooks can change what comes out.
     const output = runAfter(hooks.after, call, runTool(call, ran.pushes));
     ran.log.push(`Step 3 and 4: ${call.tool} ran. The model sees: ${output}`);
 
@@ -100,7 +100,7 @@ export const noForcePushToMain: Before = {
       if (word.startsWith("+")) force = true; // +main is a force push in disguise
       if (word === "main" || word === "+main") main = true;
     }
-    if (force && main) return "a force push to main would rewrite shared history";
+    if (force && main) return "a force push to main will rewrite shared history";
     return "";
   },
 };

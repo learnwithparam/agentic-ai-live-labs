@@ -73,7 +73,7 @@ bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: intact for this case.
 
 **Fix if stuck:**
-Ask: If one line changed, which fingerprint would stop matching?
+Ask: If one line changed, which fingerprint will stop matching?
 
 ### Step 3: EDGE: one word is changed
 
@@ -86,7 +86,7 @@ bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
-Ask: If one line changed, which fingerprint would stop matching?
+Ask: If one line changed, which fingerprint will stop matching?
 
 ### Step 4: EDGE: a line is removed
 
@@ -99,7 +99,7 @@ bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
-Ask: If one line changed, which fingerprint would stop matching?
+Ask: If one line changed, which fingerprint will stop matching?
 
 ### Step 5: EDGE: the end is cut off
 
@@ -112,7 +112,7 @@ bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
-Ask: If one line changed, which fingerprint would stop matching?
+Ask: If one line changed, which fingerprint will stop matching?
 
 ### Step 6: EDGE: the whole file is rewritten
 
@@ -125,7 +125,7 @@ bun run lab traces-and-audit --question "What is the dose of Cardioza?" --hcp dr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: caught for this case.
 
 **Fix if stuck:**
-Ask: If one line changed, which fingerprint would stop matching?
+Ask: If one line changed, which fingerprint will stop matching?
 
 ### Step 7: Run every case at once
 
@@ -136,7 +136,7 @@ bun run lab traces-and-audit --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: If one line changed, which fingerprint would stop matching?
+Ask: If one line changed, which fingerprint will stop matching?
 
 ### Step 8: Run the promise test
 
@@ -174,7 +174,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** If one line changed, which fingerprint would stop matching?
+**Question:** If one line changed, which fingerprint will stop matching?
 
 **Answer:** Write each step with a fingerprint of the one before it. Check the chain against the saved head.
 

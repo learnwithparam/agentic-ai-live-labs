@@ -3,7 +3,7 @@
 // The Inbox Manager sweeps the mail at 9am every weekday. The Bug Triage bot wakes when GitHub posts an issue.
 // Nobody asks the bot each time, so nobody sees what it did. A tick can run twice. A webhook can arrive twice.
 // So every wakeup gets a key: the job and its day, or the event id. A key runs once.
-// A draft may need Maya's yes. The bot does not wait all day. It saves the draft, and stops.
+// A draft can need Maya's yes. The bot does not wait all day. It saves the draft, and stops.
 // Her yes comes a day later as an event. It wakes the run again, from its own log.
 // Every run is a card on a board. The card says running, waiting, done or failed. A crash is never silent.
 // The run prints each step as it happens, with the same number as the step in the code.

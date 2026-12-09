@@ -1,6 +1,6 @@
 // Check the draft, then fix it
 //
-// Dr. Lee asks for the Cardioza dose. The model writes a draft. The draft might be wrong.
+// Dr. Lee asks for the Cardioza dose. The model writes a draft. The draft can be wrong.
 // So we check the draft before we show it. If it is wrong, the model gets two tries to fix it.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The pretend model and the screen output are in show/18-reflect-and-fix.ts. You do not need them to learn.

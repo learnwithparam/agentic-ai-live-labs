@@ -14,7 +14,7 @@ export const lab: Lab = {
   about:
     "Each example sends one mail through a team of bots: inbox, expense and a reply writer. Each handoff passes it to the next bot in an envelope. Pick the mail with --mail, and change the hop limit with --limit.",
   terms: ["handoff", "envelope", "hop", "loop-breaker"],
-  challenge: "Two bots can each think the other should do the work. The message goes back and forth, and the sender gets no reply. A pasted chat log also loses the amount.",
+  challenge: "Two bots can each think the other must do the work. The message goes back and forth, and the sender gets no reply. A pasted chat log also loses the amount.",
   promise: "Every message travels in an envelope with the receipt and its amount. It stops at the hop limit, or when it meets a bot twice. Then a person gets it, with the list of bots it met.",
   production: "Put the envelope on a queue, with its id, hop count and path. A loop breaker alerts Maya when a message is stopped. Keep the limit small. A lead that hands work down to bots is easy to stop. Bots that react to events, such as draft rejected, need the same hop count.",
   cases: [

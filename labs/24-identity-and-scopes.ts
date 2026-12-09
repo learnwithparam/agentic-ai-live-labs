@@ -2,8 +2,8 @@
 //
 // Our system has three bots. One answers dose questions. One writes to doctors. One reads reports.
 // A doctor asks the answer bot: "What is the dose of Cardioza, and can you email it to Dr. Lee?"
-// The answer bot should not send email. If all bots share one key, it can.
-// So each bot gets its own signed token, and the token lists the only things it may do.
+// The answer bot must not send email. If all bots share one key, it can.
+// So each bot gets its own signed token, and the token lists the only things it can do.
 // Every tool call shows its token first. Code checks the token, then the scope, then runs the tool.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/24-identity-and-scopes.ts. You do not need them to learn.

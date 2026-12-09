@@ -52,7 +52,7 @@ Step 1 shows the simple way that fails. Read what goes wrong, then read the rest
 A German doctor asks for the dose. Two chunks match equally well and the US chunk comes first. The doctor gets the US dose.
 
 ```bash
-bun run lab retrieval --question "What dose of Cardioza should an adult take?" --naive --country DE
+bun run lab retrieval --question "What dose of Cardioza does an adult take?" --naive --country DE
 ```
 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: wrong-country for this case.
@@ -193,7 +193,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 **Correct run:** Search only the doctor's country, score the chunks, and return the strong ones. Say so when none are strong.
 
-**Common wrong turn:** Searching all countries. The best match may come from another country, which gives the wrong dose.
+**Common wrong turn:** Searching all countries. The best match can come from another country, which gives the wrong dose.
 
 | What you see | What it means | Fix |
 | --- | --- | --- |

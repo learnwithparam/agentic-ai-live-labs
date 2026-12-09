@@ -5,7 +5,7 @@ import { modelFrom, type Lab } from "../src/runner";
 import { badgeGreen, badgeRed, box, dim, field, green, print, red, rule } from "../src/ui";
 import { routeMessage, routeNaive } from "../labs/29-routing";
 
-const RASH = "My patient got a rash after taking Cardioza. What should I do?";
+const RASH = "My patient got a rash after taking Cardioza. What do I do?";
 
 export const lab: Lab = {
   file: "29-routing.ts",

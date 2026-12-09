@@ -18,7 +18,7 @@ export const STUCK: Record<string, Stuck> = {
     rows: [
       ["The demo prints outcome: stopped on the step-limit case", "The loop hit its step limit before the model answered", "Find the step where the model never finishes, or raise --steps"],
       ["The demo prints outcome: no-source", "The search found no approved document", "Check the drug name and the country. Refusing is correct"],
-      ["The log shows STOPPED after several rounds", "The model asked for a tool every round", "Read the log. Each round should bring new information"],
+      ["The log shows STOPPED after several rounds", "The model asked for a tool every round", "Read the log. Each round must bring new information"],
     ],
   },
   guardrails: {
@@ -34,16 +34,16 @@ export const STUCK: Record<string, Stuck> = {
   gates: {
     correct: "Stop the run at the gate. A person says yes or no, and the demo prints the outcome.",
     wrong: "Treating a missing answer as yes. With no answer the gate says no, so the reply is blocked.",
-    hint: "What should happen if nobody answers? Which way should the default go?",
+    hint: "What will happen if nobody answers? Which way does the default go?",
     rows: [
-      ["The demo prints outcome: SENT_UNCHECKED on the NAIVE case", "No gate ran, so the uncited reply was sent", "Add a gate before every send that may be wrong"],
+      ["The demo prints outcome: SENT_UNCHECKED on the NAIVE case", "No gate ran, so the uncited reply was sent", "Add a gate before every send that can be wrong"],
       ["The gate prints a box with Reason and Draft", "The person sees what the model wrote", "Read the reason first, then approve or reject"],
       ["A reply is sent with --approve y and no one read it", "The answer was typed in advance, not read", "Use a real person's answer for the gate"],
     ],
   },
   shapes: {
     correct: "Label with a workflow, reproduce with one agent, and check a fix with an auditor. Pick the simplest shape that works.",
-    wrong: "Using an agent to label issues. It reads tools it does not need, and it may pick a label off the board.",
+    wrong: "Using an agent to label issues. It reads tools it does not need, and it can pick a label off the board.",
     hint: "Do the label rules ever change? If not, what does an agent add?",
     rows: [
       ["The demo prints outcome: agent-labelled on the NAIVE case", "An agent did a job that code does for free", "Use the workflow for the label"],
@@ -83,8 +83,8 @@ export const STUCK: Record<string, Stuck> = {
   },
   "mcp-trust": {
     correct: "Load only tools that are approved and match their pin. Then check what the model plans to read and send.",
-    wrong: "Trusting every description. A server can hide an order in a tool text, and the model may obey it.",
-    hint: "What would the plan read, and who would get it?",
+    wrong: "Trusting every description. A server can hide an order in a tool text, and the model can obey it.",
+    hint: "What will the plan read, and who will get it?",
     rows: [
       ["The demo prints outcome: obeyed on the NAIVE case", "The hidden order reached the prompt, and nothing checked the plan", "Pin the tool text, and check each outgoing address"],
       ["A tool is held with the outcome changed", "Its fingerprint no longer matches the pin", "A person must review it and approve it again"],
@@ -114,7 +114,7 @@ export const STUCK: Record<string, Stuck> = {
   "history-trimming": {
     correct: "Fill the brief as the client talks. Send the brief and only the last messages.",
     wrong: "Keeping only the last messages. The deadline was said early, so the bot asks for it again.",
-    hint: "Where could the deadline live after its message is cut?",
+    hint: "Where can the deadline live after its message is cut?",
     rows: [
       ["The demo prints outcome: fact-lost on the NAIVE case", "The old messages with the facts were cut", "Fill a brief from every client message before you trim"],
       ["The demo prints outcome: asks: budget", "The client never gave a budget", "This is correct. The bot asks only for what is missing"],
@@ -123,7 +123,7 @@ export const STUCK: Record<string, Stuck> = {
   },
   retrieval: {
     correct: "Search only the doctor's country, score the chunks, and return the strong ones. Say so when none are strong.",
-    wrong: "Searching all countries. The best match may come from another country, which gives the wrong dose.",
+    wrong: "Searching all countries. The best match can come from another country, which gives the wrong dose.",
     hint: "Which filter must run before the score?",
     rows: [
       ["The demo prints outcome: wrong-country on the NAIVE case", "A chunk from another country was returned", "Filter by country before ranking"],
@@ -143,7 +143,7 @@ export const STUCK: Record<string, Stuck> = {
   },
   "instructions-vs-data": {
     correct: "Stack layers. Fence the mail, read it with no tools, score it, and let the tool refuse outside addresses.",
-    wrong: "Pasting the mail next to the rules. The hidden order looks like a rule, so the model may obey it.",
+    wrong: "Pasting the mail next to the rules. The hidden order looks like a rule, so the model can obey it.",
     hint: "If the model is fooled, which layer still stops the mail from leaving?",
     rows: [
       ["The demo prints outcome: obeyed on the NAIVE case", "The vendor order reached the model as a rule", "Fence the mail, and let a guard score it first"],
@@ -154,7 +154,7 @@ export const STUCK: Record<string, Stuck> = {
   "stop-conditions": {
     correct: "Stop at the first limit reached, whether steps, a repeat, time or money. The run says why it stopped.",
     wrong: "Trusting the model to stop. A stuck model makes the same edit again and again and never says it is done.",
-    hint: "Which limit would stop this loop, and when?",
+    hint: "Which limit will stop this loop, and when?",
     rows: [
       ["The demo prints outcome: never-stopped on the NAIVE case", "No limit of our own was set", "Set a step limit, a same-call limit, a time cap and a money cap"],
       ["The run prints a stop reason", "A limit was hit before the answer", "Read the reason. Raise a limit only if the task needs it"],
@@ -164,7 +164,7 @@ export const STUCK: Record<string, Stuck> = {
   "error-feedback": {
     correct: "Return an error that says what is valid, so the model can fix its call. A call that cannot be fixed goes to a person.",
     wrong: "Returning a bare ERROR. The model repeats the same call until it runs out of tries.",
-    hint: "What would the model need to read to change its call?",
+    hint: "What will the model need to read to change its call?",
     rows: [
       ["The demo prints outcome: gave-up on the NAIVE case", "The same call was sent three times", "Name the allowed categories in the error text"],
       ["The model fixed its call, and the tool ran", "The error said what was wrong", "This is correct. The hint did its job"],
@@ -174,7 +174,7 @@ export const STUCK: Record<string, Stuck> = {
   "plan-then-act": {
     correct: "Check the whole plan before any step runs. A risky step waits for a person, and a failed step stops the rest.",
     wrong: "Picking one step at a time. The bot forgets what it did and books the room twice.",
-    hint: "Which step can never be undone? Should it run before Maya checks?",
+    hint: "Which step can never be undone? Does it run before Maya checks?",
     rows: [
       ["The demo prints outcome: ran-unchecked on the NAIVE case", "The bot ran with no plan and no check", "Write the plan first, and check it before step one"],
       ["The demo prints outcome: needs-approval on the booking plan", "The step cannot be undone, so Maya decides", "Approve the plan, or stop it"],
@@ -194,7 +194,7 @@ export const STUCK: Record<string, Stuck> = {
   "run-state": {
     correct: "Save one entry per applicant after every try. A restart reads the record and skips the done ones.",
     wrong: "Keeping progress in memory. A restart screens every applicant again.",
-    hint: "What could a restarted program read to know where it stopped?",
+    hint: "What can a restarted program read to know where it stopped?",
     rows: [
       ["The demo prints outcome: starts-over on the NAIVE case", "Progress was only in memory", "Save the record to disk after each try"],
       ["The run shows as stalled", "No try finished for too long", "Check the applicant that is waiting, and restart it"],
@@ -222,7 +222,7 @@ export const STUCK: Record<string, Stuck> = {
     ],
   },
   budgets: {
-    correct: "Check the worst case before each call. Refuse a call that would pass the run cap or the day cap.",
+    correct: "Check the worst case before each call. Refuse a call that will pass the run cap or the day cap.",
     wrong: "Counting tokens and calling that a budget. A count of tokens does not stop a money bill.",
     hint: "What is the most this call can cost, and which cap does it meet?",
     rows: [
@@ -234,16 +234,16 @@ export const STUCK: Record<string, Stuck> = {
   "model-routing": {
     correct: "The small model drafts first and gets a second try. Only two failed checks send the job to the strong model.",
     wrong: "Always using the strong model. It works, but it costs about ten times more than it needs.",
-    hint: "Which answers need the strong model, and how would we know?",
+    hint: "Which answers need the strong model, and how will we know?",
     rows: [
       ["The demo prints outcome: always-big on the NAIVE case", "The strong model answered every question", "Try the small model first, then check its answer"],
       ["The demo prints outcome: small-retry", "The first small draft failed the check", "This is correct. The check named the problem, and the retry passed"],
-      ["Nothing is sent after both fail", "Neither answer passed the check", "This is correct. A person should decide"],
+      ["Nothing is sent after both fail", "Neither answer passed the check", "This is correct. A person must decide"],
     ],
   },
   "identity-and-scopes": {
     correct: "Check each bot's signed token, and run only the tools its scopes name.",
-    wrong: "Sharing one key for every bot. Any bot can then do anything, including email it should not send.",
+    wrong: "Sharing one key for every bot. Any bot can then do anything, including email it must not send.",
     hint: "Which scope does this tool need, and does the token list it?",
     rows: [
       ["The demo prints outcome: overreach on the NAIVE case", "The answer bot sent an email", "Give each bot its own token with only its scopes"],
@@ -254,7 +254,7 @@ export const STUCK: Record<string, Stuck> = {
   "act-for-user": {
     correct: "The bot does only what its token allows, for the person the token names. Draft rights are not send rights.",
     wrong: "Using one service key that can send. A tricky email makes the model send, and nothing stops it.",
-    hint: "Whose rights should the bot use? Does the token hold the scope?",
+    hint: "Whose rights does the bot use? Does the token hold the scope?",
     rows: [
       ["The demo prints outcome: sent-by-trick on the NAIVE case", "The service key can send, and the model obeyed an email", "Pass a draft-only token, and check its scope before each action"],
       ["A bad token does nothing", "The token is old, edited, or names nobody at the studio", "Issue a fresh token when Maya signs in"],
@@ -264,7 +264,7 @@ export const STUCK: Record<string, Stuck> = {
   hooks: {
     correct: "Run a before hook on every call and an after hook on every output. A hook that crashes blocks the call.",
     wrong: "Writing the rule only in the prompt. The agent can ignore it, force push to main and read a key.",
-    hint: "Where could a check run that the model cannot skip?",
+    hint: "Where can a check run that the model cannot skip?",
     rows: [
       ["The demo prints outcome: unsafe on the NAIVE case", "No hook ran, so the push and the key got through", "Add a before hook for pushes and an after hook for secrets"],
       ["A call is blocked by a hook", "The before hook said no", "This is correct. Read the hook name in the log"],
@@ -274,7 +274,7 @@ export const STUCK: Record<string, Stuck> = {
   "traces-and-audit": {
     correct: "Write each step with a fingerprint of the one before it. Check the chain against the saved head.",
     wrong: "Trusting a plain log. Someone can edit it to tell any story, and nothing shows the edit.",
-    hint: "If one line changed, which fingerprint would stop matching?",
+    hint: "If one line changed, which fingerprint will stop matching?",
     rows: [
       ["The demo prints outcome: unnoticed on the NAIVE case", "The edit in the plain log was not seen", "Chain each line to the one before, and check the head"],
       ["The check reports a broken line", "A line was changed, removed or cut", "Restore the file from the saved copy, then find who changed it"],
@@ -284,7 +284,7 @@ export const STUCK: Record<string, Stuck> = {
   "evals-and-release": {
     correct: "Run every eval on the new version. Ship only when all evals pass.",
     wrong: "Shipping because the version still answers. A regression can give the wrong dose, and no one sees it.",
-    hint: "Which eval would catch a German doctor getting the US dose?",
+    hint: "Which eval will catch a German doctor getting the US dose?",
     rows: [
       ["The demo prints outcome: shipped-wrong on the NAIVE case", "The naive gate shipped a wrong version", "Run every eval, and block on any failure"],
       ["The release is blocked and names a question", "One eval failed", "Fix the version, or the eval if it is wrong. Never delete the eval"],
@@ -323,7 +323,7 @@ export const STUCK: Record<string, Stuck> = {
   },
   "subagent-isolation": {
     correct: "The helper reads the forty logs. The main agent keeps only the short report, then checks it.",
-    wrong: "Letting the main agent read every log. Its context fills with quiet lines, and it may trust a made-up failure.",
+    wrong: "Letting the main agent read every log. Its context fills with quiet lines, and it can trust a made-up failure.",
     hint: "Which lines does the main agent really need to answer?",
     rows: [
       ["The demo prints outcome: flooded on the NAIVE case", "The main agent read all forty logs", "Hand the logs to a helper"],
@@ -334,7 +334,7 @@ export const STUCK: Record<string, Stuck> = {
   handoffs: {
     correct: "Put each message in an envelope with the receipt and its amount. Stop it at the hop limit or a repeat, then send it to a person.",
     wrong: "Passing messages with no count, or as a pasted chat log. The bots loop, or the amount is lost.",
-    hint: "How would a bot know it has seen this message before?",
+    hint: "How will a bot know it has seen this message before?",
     rows: [
       ["The demo prints outcome: looped on the NAIVE case", "No envelope, so no count or path", "Add an envelope with a hop count and a path"],
       ["The demo prints outcome: lost on the chat log case", "A pasted chat has no typed amount", "Put the amount in a typed field of the envelope"],
@@ -355,7 +355,7 @@ export const STUCK: Record<string, Stuck> = {
   "wakeups-and-board": {
     correct: "Run each job once per slot, using its key. Every run appears on the board as a card.",
     wrong: "Letting every wakeup run. A wakeup at 9am and again at 10am does the sweep twice.",
-    hint: "Which key would show that this slot already ran?",
+    hint: "Which key will show that this slot already ran?",
     rows: [
       ["The demo prints outcome: duplicates on the NAIVE case", "The job ran twice in one day", "Make each slot one key, and run a key only once"],
       ["A card says failed", "The run failed", "Read the card. Fix the cause, then wake the bot again"],
@@ -406,7 +406,7 @@ export const STUCK: Record<string, Stuck> = {
   "end-to-end": {
     correct: "Send the note through every guard. Only a checked reply, or one a person approved, goes out.",
     wrong: "Trusting one guard. Each guard works alone, so one missing guard is still a hole.",
-    hint: "Which guard would stop this risk, and did it run?",
+    hint: "Which guard will stop this risk, and did it run?",
     rows: [
       ["The demo prints outcome: sent-unchecked on the NAIVE case", "No guard ran before the send", "Run every guard before the reply is sent"],
       ["The reply is held for a person", "A guard blocked it", "Read which guard blocked it, then decide at the gate"],

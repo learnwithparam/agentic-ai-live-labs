@@ -114,7 +114,7 @@ function searchTool(input: ToolInput): string {
   return searchApprovedDocs(input.query, input.country);
 }
 
-// The model may use only the tools in this list. Any other name is refused.
+// The model can use only the tools in this list. Any other name is refused.
 export const searchOnly: Tool[] = [{ name: "search_approved_docs", run: searchTool }];
 
 function findTool(tools: Tool[], name: string): Tool | undefined {

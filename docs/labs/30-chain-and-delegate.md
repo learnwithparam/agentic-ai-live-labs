@@ -27,7 +27,7 @@ flowchart LR
 
 **In production.**
 
-Run the same chain for every receipt, and hand each to its own worker. Never guess a match. Send what does not fit to Maya, with the reason. Cap how many workers an open ended lead may start.
+Run the same chain for every receipt, and hand each to its own worker. Never guess a match. Send what does not fit to Maya, with the reason. Cap how many workers an open ended lead can start.
 
 ![Hand work over using the asker's access.](../images/canvas/handoff.svg)
 

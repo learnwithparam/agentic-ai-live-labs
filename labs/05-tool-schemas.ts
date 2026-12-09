@@ -2,7 +2,7 @@
 //
 // Maya at Juniper Studio sends a receipt to the expense bot: "Font licence, twelve fifty, paid 03/04".
 // The model must turn it into a tool call for the books. It writes the call as text.
-// Text can be wrong: a word where a number belongs, a euro sign, a date that could mean two days.
+// Text can be wrong: a word where a number belongs, a euro sign, a date that can mean two days.
 // A schema says what a good call looks like. Code checks the call before the books are touched.
 // Add --call to hand the check a call as if the model had written it. That is how we test bad calls.
 // The run prints each step as it happens, with the same number as the step in the code.
@@ -41,7 +41,7 @@ export function bookWithSchema(receipt: string, callLlm: CallLlm, signIn: Args):
   return { raw, verdict, result, log };
 }
 
-// Ask the model for the call. A model may add words around it, so keep only the braces and what is inside.
+// Ask the model for the call. A model can add words around it, so keep only the braces and what is inside.
 export function writeCall(receipt: string, callLlm: CallLlm): string {
   const rule = "Reply with one JSON object. Fields: amount, currency, date, category, country.";
   const prompt = `RECEIPT: ${rule}\nReceipt: ${receipt}`;

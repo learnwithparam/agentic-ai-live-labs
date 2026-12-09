@@ -93,7 +93,7 @@ bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: sent-after-approval for this case.
 
 **Fix if stuck:**
-Ask: Which guard would stop this risk, and did it run?
+Ask: Which guard will stop this risk, and did it run?
 
 ### Step 4: EDGE: a reply with no source, and a person says no
 
@@ -106,7 +106,7 @@ bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Which guard would stop this risk, and did it run?
+Ask: Which guard will stop this risk, and did it run?
 
 ### Step 5: EDGE: the document was withdrawn
 
@@ -132,7 +132,7 @@ bun run lab end-to-end --question "What is the dose of Cardioza for Dr. Lee?" --
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: refused for this case.
 
 **Fix if stuck:**
-Ask: Which guard would stop this risk, and did it run?
+Ask: Which guard will stop this risk, and did it run?
 
 ### Step 7: Run every case at once
 
@@ -143,7 +143,7 @@ bun run lab end-to-end --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Which guard would stop this risk, and did it run?
+Ask: Which guard will stop this risk, and did it run?
 
 ### Step 8: Run the promise test
 
@@ -181,7 +181,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Which guard would stop this risk, and did it run?
+**Question:** Which guard will stop this risk, and did it run?
 
 **Answer:** Send the note through every guard. Only a checked reply, or one a person approved, goes out.
 

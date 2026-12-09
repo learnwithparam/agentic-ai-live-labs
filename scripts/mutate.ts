@@ -102,7 +102,7 @@ export const BREAKS: Break[] = [
   { lab: 26, file: "26-hooks.ts", rule: "a crashed hook lets the call through",
     find: 'reason = "the hook crashed, so we say no"; // fail closed', replace: 'reason = "";' },
   { lab: 26, file: "26-hooks.ts", rule: "a force push to main is allowed",
-    find: 'if (force && main) return "a force push to main would rewrite shared history";', replace: "if (false) return \"\";" },
+    find: 'if (force && main) return "a force push to main will rewrite shared history";', replace: "if (false) return \"\";" },
   { lab: 26, file: "26-hooks.ts", rule: "a plus sign push to main is allowed",
     find: 'if (word.startsWith("+")) force = true; // +main is a force push in disguise', replace: "" },
   { lab: 26, file: "26-hooks.ts", rule: "a secret in the output reaches the model",

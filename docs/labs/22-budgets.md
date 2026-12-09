@@ -25,7 +25,7 @@ flowchart LR
 
 **In production.**
 
-Price the worst case before each call. Refuse any call that would pass the run cap or the day cap. Keep the ledger in a shared database, and tell Maya when a cap is hit.
+Price the worst case before each call. Refuse any call that will pass the run cap or the day cap. Keep the ledger in a shared database, and tell Maya when a cap is hit.
 
 ![Send every model call through one gateway.](../images/canvas/ai-gateway.svg)
 
@@ -45,7 +45,7 @@ Step through [Stop every run inside clear limits](https://canvas.learnwithparam.
 | --- | --- |
 | budget | The most we allow ourselves to spend, in tokens, money, steps or time. |
 | millicent | A thousandth of a cent. Using it keeps every amount a whole number. |
-| cap | A hard limit we set, such as the money one run may spend. |
+| cap | A hard limit we set, such as the money one run can spend. |
 | worst case | The most one call can cost, if the model uses its longest answer. |
 | hop | One step where work passes from one bot or agent to another. |
 
@@ -83,7 +83,7 @@ Ask: What is the most this call can cost, and which cap does it meet?
 
 ### Step 3: A stuck bot and a run cap
 
-Each round sends the whole chat again, so each round costs more. The run cap of 1 cent stops it before the call that would pass it.
+Each round sends the whole chat again, so each round costs more. The run cap of 1 cent stops it before the call that will pass it.
 
 ```bash
 bun run lab budgets --question "Write a one line note for the receipt" --mail mail-receipt --model stuck
@@ -159,7 +159,7 @@ Ask: What is the most this call can cost, and which cap does it meet?
 
 ### Step 9: Run the promise test
 
-A call never starts if its worst case would pass a cap. What a call really cost is written to disk. A run with too many hops is refused.
+A call never starts if its worst case will pass a cap. What a call really cost is written to disk. A run with too many hops is refused.
 
 ```bash
 bun test tests/promises/22.test.ts
@@ -173,7 +173,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 **Stuck points.**
 
-**Correct run:** Check the worst case before each call. Refuse a call that would pass the run cap or the day cap.
+**Correct run:** Check the worst case before each call. Refuse a call that will pass the run cap or the day cap.
 
 **Common wrong turn:** Counting tokens and calling that a budget. A count of tokens does not stop a money bill.
 
@@ -195,6 +195,6 @@ The code that draws the screen is in `show/`. You can skip it.
 
 **Question:** What is the most this call can cost, and which cap does it meet?
 
-**Answer:** Check the worst case before each call. Refuse a call that would pass the run cap or the day cap.
+**Answer:** Check the worst case before each call. Refuse a call that will pass the run cap or the day cap.
 
 **Next:** [Model routing and caching](23-model-routing.md)

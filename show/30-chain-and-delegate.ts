@@ -22,7 +22,7 @@ export const lab: Lab = {
   terms: ["chain", "delegate", "lead", "worker"],
   challenge: "One long prompt matches, labels and files at once. It grabs the first bank line, so the books fill with wrong entries that look right.",
   promise: "Each receipt is matched to a real bank line and given a label the books use. One that does not match is held for a person. The other receipts still go. A lead that plans its own workers is capped at three.",
-  production: "Run the same chain for every receipt, and hand each to its own worker. Never guess a match. Send what does not fit to Maya, with the reason. Cap how many workers an open ended lead may start.",
+  production: "Run the same chain for every receipt, and hand each to its own worker. Never guess a match. Send what does not fit to Maya, with the reason. Cap how many workers an open ended lead can start.",
   cases: [
     { title: "NAIVE: one long prompt", why: "One prompt must match, label and file all the April receipts. It grabs the first bank line each time. Two entries are wrong, and the euro lunch is filed anyway.", question: "File all the April receipts", flags: { naive: "true" }, expect: "wrong-filing" },
     { title: "Three receipts, three chains", why: "The font licence and the cloud bill match and are filed. The Acme lunch is in euros. The bank line is in dollars. So it goes to a person.", question: "Match the April receipts to the bank and file them", expect: "partial" },

@@ -64,7 +64,7 @@ function showPlain(question: string, hcp: string, model: ReturnType<typeof model
   return "unnoticed";
 }
 
-// Edit the file as a thief would. A rewrite also makes new fingerprints for every line.
+// Edit the file as a thief will. A rewrite also makes new fingerprints for every line.
 function tamper(file: string, how: string): void {
   if (how === "") return;
   const lines = readFileSync(file, "utf8").split("\n").filter((line) => line.trim() !== "");

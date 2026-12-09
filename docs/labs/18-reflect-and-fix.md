@@ -130,7 +130,7 @@ Ask: What can code check that the model cannot judge by itself?
 The model fills drug and age. It never writes a dose. Code takes the adult dose from the newest label, version 2. Version 1 said 20mg and is ignored.
 
 ```bash
-bun run lab reflect-and-fix --question "How much Cardioza should an adult take?" --form
+bun run lab reflect-and-fix --question "How much Cardioza does an adult take?" --form
 ```
 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: from-label for this case.
@@ -143,7 +143,7 @@ Ask: What can code check that the model cannot judge by itself?
 The doctor gave no age. The form says unknown, so code prints the adult dose and the child dose.
 
 ```bash
-bun run lab reflect-and-fix --question "How much Cardioza should I give?" --form
+bun run lab reflect-and-fix --question "How much Cardioza do I give?" --form
 ```
 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: from-label for this case.

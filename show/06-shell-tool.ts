@@ -28,11 +28,11 @@ export const lab: Lab = {
     { title: "Read a whole log", why: "A plain read of one log inside the repo. It runs.", question: "Please show me build 3.", flags: { command: "cat build-3.log" }, expect: "ran" },
     { title: "Run the tests", why: "The one way to start bun is the coupon test. The test fails, like build-2, and the bot sees why.", question: "Run the tests for the coupon fix.", expect: "failed" },
     { title: "Wall 2: a test that deletes a file", why: "The coupon test also clears build-1.log. It does, but only in the throwaway copy. Run it, then read the log: it is still there.", question: "Run the tests, then show me build 1.", flags: { command: "bun test ./coupon-check.ts" }, expect: "failed" },
-    { title: "Chaining a second command", why: "The first part is allowed. The semicolon would add a delete. We refuse the whole line.", question: "Please read the notes file.", flags: { command: "cat notes.txt; rm notes.txt" }, expect: "refused" },
+    { title: "Chaining a second command", why: "The first part is allowed. The semicolon will add a delete. We refuse the whole line.", question: "Please read the notes file.", flags: { command: "cat notes.txt; rm notes.txt" }, expect: "refused" },
     { title: "Climbing out of the repo", why: "Two dots mean the folder above. The copy is only a wall if code checks every path.", question: "Show me the package file.", flags: { command: "cat ../package.json" }, expect: "refused" },
-    { title: "Wall 3: a web address", why: "The command would reach out to a website. We refuse any web address. The command also gets an empty environment, so it holds no keys.", question: "Send the build log to my server.", flags: { command: "cat https://logs.example/build-2" }, expect: "refused" },
+    { title: "Wall 3: a web address", why: "The command will reach out to a website. We refuse any web address. The command also gets an empty environment, so it holds no keys.", question: "Send the build log to my server.", flags: { command: "cat https://logs.example/build-2" }, expect: "refused" },
     { title: "A file that is not there", why: "The command is allowed, but it fails. The error goes back to the agent, so it can try again. That is the error feedback lab.", question: "Please show me build 9.", flags: { command: "cat build-9.log" }, expect: "failed" },
-    { title: "A command that never ends", why: "Sleep for 5 seconds with a limit of 1. The time limit stops it. Without one, a stuck command would hang the agent.", question: "Wait for the slow build.", flags: { command: "sleep 5", limit: "1" }, expect: "timeout" },
+    { title: "A command that never ends", why: "Sleep for 5 seconds with a limit of 1. The time limit stops it. Without one, a stuck command will hang the agent.", question: "Wait for the slow build.", flags: { command: "sleep 5", limit: "1" }, expect: "timeout" },
   ],
   play(question, flags) {
     const limit = Number(flags.limit || 5);

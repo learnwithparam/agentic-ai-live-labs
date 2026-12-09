@@ -6,7 +6,7 @@
 // its own: steps, the same call twice, time and money. Every stop prints its reason.
 // Each round sends the whole chat again, so each round costs more than the one before.
 // The clock and the price are pretend. Each tool is charged the time it usually takes, and
-// 100 tokens cost 1 cent. A real run would read a real clock and the real bill.
+// 100 tokens cost 1 cent. A real run will read a real clock and the real bill.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/15-stop-conditions.ts. You do not need them to learn.
 //

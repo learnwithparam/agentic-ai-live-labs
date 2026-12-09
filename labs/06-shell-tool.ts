@@ -65,7 +65,7 @@ export function runShell(command: string, repo = SANDBOX, limit = 5): ShellResul
   const words = command.trim().split(" ");
 
   // Wall 3: no web addresses. The command also gets an empty environment, so no keys.
-  if (command.includes("://")) return refuse("a web address could send data out");
+  if (command.includes("://")) return refuse("a web address can send data out");
 
   // Wall 2: work in one throwaway copy of the repo. The real repo is never touched.
   const copy = mkdtempSync(join(tmpdir(), "triage-"));

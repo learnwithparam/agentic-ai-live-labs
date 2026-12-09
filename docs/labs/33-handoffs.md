@@ -6,7 +6,7 @@ Each example sends one mail through a team of bots: inbox, expense and a reply w
 
 **The problem:**
 
-Two bots can each think the other should do the work. The message goes back and forth, and the sender gets no reply. A pasted chat log also loses the amount.
+Two bots can each think the other must do the work. The message goes back and forth, and the sender gets no reply. A pasted chat log also loses the amount.
 
 **Your goal:**
 Run every case below and match each result. Then you can explain this idea. Pass work between bots with a hop limit that breaks loops.
@@ -86,7 +86,7 @@ bun run lab handoffs --question "File the receipt from FontShop." --mail mail-re
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: delivered for this case.
 
 **Fix if stuck:**
-Ask: How would a bot know it has seen this message before?
+Ask: How will a bot know it has seen this message before?
 
 ### Step 4: A reply goes to the reply bot
 
@@ -99,7 +99,7 @@ bun run lab handoffs --question "Reply to the client who sent the contract." --m
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: delivered for this case.
 
 **Fix if stuck:**
-Ask: How would a bot know it has seen this message before?
+Ask: How will a bot know it has seen this message before?
 
 ### Step 5: EDGE: two bots send it back and forth
 
@@ -112,7 +112,7 @@ bun run lab handoffs --question "File the receipt and reply to the sender." --ma
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
-Ask: How would a bot know it has seen this message before?
+Ask: How will a bot know it has seen this message before?
 
 ### Step 6: EDGE: a message that fits no bot
 
@@ -125,7 +125,7 @@ bun run lab handoffs --question "Please pay my parking ticket." --mail mail-prob
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: human for this case.
 
 **Fix if stuck:**
-Ask: How would a bot know it has seen this message before?
+Ask: How will a bot know it has seen this message before?
 
 ### Step 7: EDGE: the hop limit is tiny
 
@@ -138,7 +138,7 @@ bun run lab handoffs --question "File the receipt from FontShop." --mail mail-re
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: stopped for this case.
 
 **Fix if stuck:**
-Ask: How would a bot know it has seen this message before?
+Ask: How will a bot know it has seen this message before?
 
 ### Step 8: Run every case at once
 
@@ -149,7 +149,7 @@ bun run lab handoffs --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: How would a bot know it has seen this message before?
+Ask: How will a bot know it has seen this message before?
 
 ### Step 9: Run the promise test
 
@@ -188,7 +188,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** How would a bot know it has seen this message before?
+**Question:** How will a bot know it has seen this message before?
 
 **Answer:** Put each message in an envelope with the receipt and its amount. Stop it at the hop limit or a repeat, then send it to a person.
 

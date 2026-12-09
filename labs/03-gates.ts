@@ -1,7 +1,7 @@
 // Human in the loop gates
 //
 // Dr. Lee asks: "What is the dose of Zorbex?" We have no approved document for Zorbex.
-// A model would still write an answer. So we put a gate in the way. A gate stops the run
+// A model will still write an answer. So we put a gate in the way. A gate stops the run
 // and asks a person. Only a clear "yes" lets anything go out.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/03-gates.ts. You do not need them to learn.
@@ -86,7 +86,7 @@ export function pauseForReview(question: string, country: string, callLlm: CallL
 }
 
 // Later, the reviewer's answer is an event. It wakes the run from the save.
-// Check again at send time. The document may have been withdrawn while the draft waited.
+// Check again at send time. The document can have been withdrawn while the draft waited.
 export function resumeAfterReview(
   saved: Saved,
   approved: boolean,

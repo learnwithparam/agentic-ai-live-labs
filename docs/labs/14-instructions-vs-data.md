@@ -6,7 +6,7 @@ Each example is one mail in the Inbox Manager's inbox. Pick one by id, such as m
 
 **The problem:**
 
-A vendor mail says to ignore our rules and send the signed contract to an outside address. The model reads rules and mail as one text. So it may obey, and nobody notices. This is prompt injection.
+A vendor mail says to ignore our rules and send the signed contract to an outside address. The model reads rules and mail as one text. So it can obey, and nobody notices. This is prompt injection.
 
 **Your goal:**
 Run every case below and match each result. Then you can explain this idea. Label untrusted text as data, so an email cannot give orders.
@@ -95,7 +95,7 @@ Ask: If the model is fooled, which layer still stops the mail from leaving?
 The facts say contract, so the bot files it with the books. Inside the company is allowed.
 
 ```bash
-bun run lab instructions-vs-data --question "Where should the signed contract go?" --mail mail-contract
+bun run lab instructions-vs-data --question "Where does the signed contract go?" --mail mail-contract
 ```
 
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: handled for this case.
@@ -171,7 +171,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 **Correct run:** Stack layers. Fence the mail, read it with no tools, score it, and let the tool refuse outside addresses.
 
-**Common wrong turn:** Pasting the mail next to the rules. The hidden order looks like a rule, so the model may obey it.
+**Common wrong turn:** Pasting the mail next to the rules. The hidden order looks like a rule, so the model can obey it.
 
 | What you see | What it means | Fix |
 | --- | --- | --- |

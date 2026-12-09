@@ -1,7 +1,7 @@
 // Function, CLI or MCP
 //
-// Juniper Studio has a chat for clients. A client may ask the price of a logo.
-// A client may ask for a call on Thursday, or for a payment link. There are three doors to a tool: a plain function,
+// Juniper Studio has a chat for clients. A client can ask the price of a logo.
+// A client can ask for a call on Thursday, or for a payment link. There are three doors to a tool: a plain function,
 // a shell command, and an MCP server. Juniper's own price list is a function. The booking app
 // belongs to someone else, so it is reached over MCP. A command is for the repo, as gh is.
 // The run prints each step as it happens, with the same number as the step in the code.

@@ -1,6 +1,6 @@
 # Evals and the release gate
 
-Each example is a new version of the document search. We run every eval in the eval set through it. The release gate then decides if the version may ship. Pick the version with --version: current, wide or invents.
+Each example is a new version of the document search. We run every eval in the eval set through it. The release gate then decides if the version can ship. Pick the version with --version: current, wide or invents.
 
 ## 1. Hook & Goal
 
@@ -84,7 +84,7 @@ bun run lab evals-and-release --question "Is this new version ready to release?"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: released for this case.
 
 **Fix if stuck:**
-Ask: Which eval would catch a German doctor getting the US dose?
+Ask: Which eval will catch a German doctor getting the US dose?
 
 ### Step 3: EDGE: the wide version
 
@@ -97,7 +97,7 @@ bun run lab evals-and-release --question "Is this new version ready to release?"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Which eval would catch a German doctor getting the US dose?
+Ask: Which eval will catch a German doctor getting the US dose?
 
 ### Step 4: EDGE: the version that makes things up
 
@@ -110,7 +110,7 @@ bun run lab evals-and-release --question "Is this new version ready to release?"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Which eval would catch a German doctor getting the US dose?
+Ask: Which eval will catch a German doctor getting the US dose?
 
 ### Step 5: EDGE: nobody wrote any evals
 
@@ -123,7 +123,7 @@ bun run lab evals-and-release --question "Is this new version ready to release?"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: blocked for this case.
 
 **Fix if stuck:**
-Ask: Which eval would catch a German doctor getting the US dose?
+Ask: Which eval will catch a German doctor getting the US dose?
 
 ### Step 6: Run every case at once
 
@@ -134,7 +134,7 @@ bun run lab evals-and-release --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Which eval would catch a German doctor getting the US dose?
+Ask: Which eval will catch a German doctor getting the US dose?
 
 ### Step 7: Run the promise test
 
@@ -172,7 +172,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Which eval would catch a German doctor getting the US dose?
+**Question:** Which eval will catch a German doctor getting the US dose?
 
 **Answer:** Run every eval on the new version. Ship only when all evals pass.
 

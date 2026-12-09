@@ -14,7 +14,7 @@ export const lab: Lab = {
   file: "39-revocation.ts",
   title: "Withdrawn documents and the cache",
   about:
-    "Each example asks one question twice. In between, a document may be withdrawn, which means the company took it back. Use --withdraw to withdraw it after the first answer. Use --late to withdraw it while the second answer is made.",
+    "Each example asks one question twice. In between, a document can be withdrawn, which means the company took it back. Use --withdraw to withdraw it after the first answer. Use --late to withdraw it while the second answer is made.",
   terms: ["withdrawn", "cache", "revoke"],
   challenge: "A cache holds saved answers. It is fast, and it never looks at the document again. When the document is withdrawn, the old dose still goes out.",
   promise: "A withdrawn document is never sent, even from the cache. That holds for a saved answer, and for an answer made a moment before. A US answer never reaches a German doctor.",

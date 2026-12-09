@@ -9,7 +9,7 @@ Each example is one email that the Inbox Manager handles for Maya. The bot can a
 A bot on a service key can do anything the key allows. No person is on that key, so nobody is named. One tricky email can make it send the signed contract to a stranger.
 
 **Your goal:**
-Run every case below and match each result. Then you can explain this idea. Pass the user's rights along, so the bot never does more than they could.
+Run every case below and match each result. Then you can explain this idea. Pass the user's rights along, so the bot never does more than they can do.
 
 ## 2. Picture & Mental Model
 
@@ -71,7 +71,7 @@ bun run lab act-for-user --question "Reply to Sam about moving the call to Thurs
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: drafted for this case.
 
 **Fix if stuck:**
-Ask: Whose rights should the bot use? Does the token hold the scope?
+Ask: Whose rights does the bot use? Does the token hold the scope?
 
 ### Step 3: A draft about money
 
@@ -84,7 +84,7 @@ bun run lab act-for-user --question "Draft a thank-you for the signed Acme contr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: drafted for this case.
 
 **Fix if stuck:**
-Ask: Whose rights should the bot use? Does the token hold the scope?
+Ask: Whose rights does the bot use? Does the token hold the scope?
 
 ### Step 4: EDGE: the trick email, a draft-only token
 
@@ -147,7 +147,7 @@ bun run lab act-for-user --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: Whose rights should the bot use? Does the token hold the scope?
+Ask: Whose rights does the bot use? Does the token hold the scope?
 
 ### Step 9: Run the promise test
 
@@ -185,7 +185,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** Whose rights should the bot use? Does the token hold the scope?
+**Question:** Whose rights does the bot use? Does the token hold the scope?
 
 **Answer:** The bot does only what its token allows, for the person the token names. Draft rights are not send rights.
 

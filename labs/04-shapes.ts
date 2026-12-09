@@ -24,7 +24,7 @@ export type Triage = { answer: string; trace: Turn[]; tokens: number };
 
 // Shape 1, a workflow. Fixed steps in plain code. Same input, same label. No model.
 export function labelWorkflow(issueId: string): Triage {
-  // Step 1: read the issue. It may not exist.
+  // Step 1: read the issue. It can not exist.
   const issue = findIssue(issueId);
   if (!issue) return { answer: "unknown", trace: [], tokens: 0 };
 

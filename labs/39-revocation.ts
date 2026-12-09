@@ -2,7 +2,7 @@
 //
 // Dr. Lee asks for the Cardioza dose. The bot saves the answer, so the next ask is fast.
 // Then the company withdraws the document. The label changed, and the old dose is now wrong.
-// The saved answer still holds the old dose. A fast bot would give it to Dr. Lee again.
+// The saved answer still holds the old dose. A fast bot will give it to Dr. Lee again.
 // So a withdrawal is written in a list, and every answer is checked against that list.
 // That includes a saved answer, and an answer made a moment ago. The country is part of the key.
 // The run prints each step as it happens, with the same number as the step in the code.
@@ -47,7 +47,7 @@ export function answerChecked(
   // Step 3: search only the documents that are not withdrawn.
   const answer = runAgentLoop(q, country, llm, [liveSearch(dir)]).answer;
   if (between) between();
-  // Step 4: check again just before sending. A withdrawal may have come in during the run.
+  // Step 4: check again just before sending. A withdrawal can have come in during the run.
   if (!isLive(answer, dir)) {
     log.push("Step 4: a document was withdrawn during the run. Nothing is sent.");
     return { answer: "No approved answer right now.", source: "blocked", log };

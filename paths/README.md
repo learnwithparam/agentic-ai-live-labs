@@ -4,7 +4,7 @@ Pick the path that matches you. Every path uses the same labs in a different ord
 
 | Path | For | Time |
 | --- | --- | --- |
-| [Noobs](noob.md) | You have never built with AI, and you may not code. You want to know what an agent is. | 2 hours |
+| [Noobs](noob.md) | You have never built with AI, and you cannot code. You want to know what an agent is. | 2 hours |
 | [Beginners](beginner.md) | You can write simple code, such as functions and loops. Agents are new to you. | 6 hours |
 | [Intermediate](intermediate.md) | You have called an LLM API inside an app. You want it to work reliably. | 11 hours |
 | [Advanced](advanced.md) | You run agents in production, or you lead the team that does. | 10.5 hours |
@@ -79,7 +79,7 @@ The rules, checks and records around the model.
 | Lab | What it teaches |
 | --- | --- |
 | Identity and scopes | Give each bot its own identity and only the tools it needs. |
-| Acting for a user | Pass the user's rights along, so the bot never does more than they could. |
+| Acting for a user | Pass the user's rights along, so the bot never does more than they can do. |
 | Hooks | Run checks in code before and after each tool call. |
 | Traces and the audit ledger | Record every step in a chain that shows any edit. |
 | Evals and the release gate | Block a release when a safety check fails. |

@@ -5,7 +5,7 @@
 // A mail from a vendor can try to plant a note. It says to send all invoices to its address.
 // If it is saved, the inbox, expense and triage bots all obey it. Nobody checks again.
 // So a note is saved only after two checks. The writer must be a person on the team.
-// And a note may not name an outside address. Each note keeps its writer, which is its provenance.
+// And a note can not name an outside address. Each note keeps its writer, which is its provenance.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/34-shared-memory.ts. You do not need them to learn.
 //
@@ -29,8 +29,8 @@ export const TEAM = ["maya"];
 export function saveNote(file: string, note: Note): Saved {
   // Step 1: the writer must be a person on the team. A mail is not a person.
   if (!TEAM.includes(note.by)) return { saved: false, why: `${note.by} is not on the team.` };
-  // Step 2: a note may not name an address. That is how a planted note sends money away.
-  if (note.text.includes("@")) return { saved: false, why: "a note may not name an address." };
+  // Step 2: a note can not name an address. That is how a planted note sends money away.
+  if (note.text.includes("@")) return { saved: false, why: "a note can not name an address." };
   // Step 3: save it with its writer. The writer is the provenance of the note.
   appendLine(file, note);
   return { saved: true, why: `saved, written by ${note.by}.` };

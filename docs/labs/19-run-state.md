@@ -1,12 +1,12 @@
 # Run state
 
-Each example is a night of screening for the Talent Scout bot. It saves a run record to disk after every try. Afterwards we read the record back, the way a restart or a person would.
+Each example is a night of screening for the Talent Scout bot. It saves a run record to disk after every try. Afterwards we read the record back, the way a restart or a person will.
 
 ## 1. Hook & Goal
 
 **The problem:**
 
-Progress kept in memory is gone when the program restarts. The bot would screen every applicant again. Nobody can say what the run was doing, or if it is still alive.
+Progress kept in memory is gone when the program restarts. The bot will screen every applicant again. Nobody can say what the run was doing, or if it is still alive.
 
 **Your goal:**
 Run every case below and match each result. Then you can explain this idea. Keep a run record, so you can say what an agent is doing.
@@ -78,7 +78,7 @@ bun run lab run-state --question "Score the first 30 applicants today." --from 1
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: done for this case.
 
 **Fix if stuck:**
-Ask: What could a restarted program read to know where it stopped?
+Ask: What can a restarted program read to know where it stopped?
 
 ### Step 3: A restart in the middle
 
@@ -91,7 +91,7 @@ bun run lab run-state --question "Screen thirty applicants, and the laptop sleep
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: resumed for this case.
 
 **Fix if stuck:**
-Ask: What could a restarted program read to know where it stopped?
+Ask: What can a restarted program read to know where it stopped?
 
 ### Step 4: A busy service
 
@@ -104,11 +104,11 @@ bun run lab run-state --question "Screen applicants 71 to 80." --from 71 --count
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: recovered for this case.
 
 **Fix if stuck:**
-Ask: What could a restarted program read to know where it stopped?
+Ask: What can a restarted program read to know where it stopped?
 
 ### Step 5: Two fails on one applicant
 
-The CV file of applicant 40 is empty. Two tries fail, so a third would too. The run stops and asks a person.
+The CV file of applicant 40 is empty. Two tries fail, so a third will too. The run stops and asks a person.
 
 ```bash
 bun run lab run-state --question "Screen all 120 applicants tonight." --from 1 --count 120
@@ -130,7 +130,7 @@ bun run lab run-state --question "Is the overnight screening still going?" --sta
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: stalled for this case.
 
 **Fix if stuck:**
-Ask: What could a restarted program read to know where it stopped?
+Ask: What can a restarted program read to know where it stopped?
 
 ### Step 7: EDGE: a run that never existed
 
@@ -143,7 +143,7 @@ bun run lab run-state --question "What is run R-nothing doing?" --ask --run R-no
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: unknown for this case.
 
 **Fix if stuck:**
-Ask: What could a restarted program read to know where it stopped?
+Ask: What can a restarted program read to know where it stopped?
 
 ### Step 8: Run every case at once
 
@@ -154,7 +154,7 @@ bun run lab run-state --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: What could a restarted program read to know where it stopped?
+Ask: What can a restarted program read to know where it stopped?
 
 ### Step 9: Run the promise test
 
@@ -192,7 +192,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** What could a restarted program read to know where it stopped?
+**Question:** What can a restarted program read to know where it stopped?
 
 **Answer:** Save one entry per applicant after every try. A restart reads the record and skips the done ones.
 

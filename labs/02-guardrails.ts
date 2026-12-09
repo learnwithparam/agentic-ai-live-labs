@@ -1,7 +1,7 @@
 // Guardrails and private details
 //
 // Dr. Lee types a note: "Patient: Jane Doe (SSN 123-45-6789) takes Cardioza. What is the dose?"
-// The note holds private details. A model must never read them, and nothing may go out
+// The note holds private details. A model must never read them, and nothing can go out
 // without an approved source. So we put one guardrail before the model and one after it.
 // The run prints each step as it happens, with the same number as the step in the code.
 // The examples and the screen output are in show/02-guardrails.ts. You do not need them to learn.

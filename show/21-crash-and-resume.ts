@@ -14,7 +14,7 @@ const ASK = "Send a follow-up to the 40 quiet leads";
 const KILLED = LEADS[16].id; // the 17th lead
 const FILE = "show/21-crash-and-resume.ts";
 
-// What each scenario does: the runs, in order. A run is "mode:die-point". The die point may be empty.
+// What each scenario does: the runs, in order. A run is "mode:die-point". The die point can be empty.
 const SCENARIOS: Record<string, string[]> = {
   naive: [`naive:send:${KILLED}`, "naive:"],
   clean: ["safe:"],
@@ -91,7 +91,7 @@ function judge(jobId: string): string {
   return outcome;
 }
 
-// The child program. It runs the job, and the kill point may end it before it returns.
+// The child program. It runs the job, and the kill point can end it before it returns.
 if (import.meta.main && process.argv[2] === "worker") {
   const [, , , jobId, mode, dieAt, live] = process.argv;
   const callLlm = modelFrom(live ? { live } : {});

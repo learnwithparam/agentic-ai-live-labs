@@ -72,7 +72,7 @@ bun run lab error-feedback --question "File the cloud hosting bill as hosting."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: answered for this case.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 3: A category the API does not know
 
@@ -85,7 +85,7 @@ bun run lab error-feedback --question "File the Acme client lunch."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 4: A receipt id with a typo
 
@@ -98,7 +98,7 @@ bun run lab error-feedback --question "Please book the train ticket as travel."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 5: EDGE: two mistakes in one call
 
@@ -111,7 +111,7 @@ bun run lab error-feedback --question "Next, the font licence receipt."
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: fixed for this case.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 6: A receipt that fits no category
 
@@ -124,7 +124,7 @@ bun run lab error-feedback --question "Can you file the team gift cards?"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: ask-person for this case.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 7: A receipt nobody has seen
 
@@ -137,7 +137,7 @@ bun run lab error-feedback --question "Please handle the parking fine from Frida
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: ask-person for this case.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 8: Run every case at once
 
@@ -148,7 +148,7 @@ bun run lab error-feedback --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: What would the model need to read to change its call?
+Ask: What will the model need to read to change its call?
 
 ### Step 9: Run the promise test
 
@@ -186,7 +186,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** What would the model need to read to change its call?
+**Question:** What will the model need to read to change its call?
 
 **Answer:** Return an error that says what is valid, so the model can fix its call. A call that cannot be fixed goes to a person.
 

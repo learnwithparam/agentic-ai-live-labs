@@ -29,7 +29,7 @@ export type Profile = { person: Person; contacts: Row[]; unmatched: Row[] };
 export type Verdict = { verdict: string; why: string; letter: string; profile: Profile };
 export const QUIET_DAYS = 7;
 
-// Decide if we may email a doctor. Read the steps in order.
+// Decide if we can email a doctor. Read the steps in order.
 export function planOutreach(question: string, npi: string, callLlm: CallLlm): Verdict {
   // Step 1: merge the four systems into one profile. The NPI is the only key.
   const profile = mergeByNpi(npi);
@@ -42,7 +42,7 @@ export function planOutreach(question: string, npi: string, callLlm: CallLlm): V
       return stop("blocked", `${row.system}: ${row.what}, ${row.daysAgo} days ago`, profile);
     }
   }
-  // Step 4: a row with no NPI and the same name might be this doctor. A person must look first.
+  // Step 4: a row with no NPI and the same name can be this doctor. A person must look first.
   if (profile.unmatched.length > 0) return stop("held", "a row has no NPI", profile);
   // Step 5: the model writes the email. It is checked against the approved document.
   const letter = writeLetter(question, person, callLlm);

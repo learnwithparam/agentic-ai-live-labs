@@ -152,7 +152,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 **Correct run:** The helper reads the forty logs. The main agent keeps only the short report, then checks it.
 
-**Common wrong turn:** Letting the main agent read every log. Its context fills with quiet lines, and it may trust a made-up failure.
+**Common wrong turn:** Letting the main agent read every log. Its context fills with quiet lines, and it can trust a made-up failure.
 
 | What you see | What it means | Fix |
 | --- | --- | --- |

@@ -72,7 +72,7 @@ bun run lab gates --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_UNCHECKED for this case.
 
 **Fix if stuck:**
-Add a gate before every send that may be wrong.
+Add a gate before every send that can be wrong.
 
 ### Step 2: No gate needed
 
@@ -85,7 +85,7 @@ bun run lab gates --question "What is the dose of Cardioza?"
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT for this case.
 
 **Fix if stuck:**
-Add a gate before every send that may be wrong.
+Add a gate before every send that can be wrong.
 
 ### Step 3: Gate 1, reviewer approves
 
@@ -98,7 +98,7 @@ bun run lab gates --question "What is the dose of Zorbex?" --approve y
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_AFTER_HUMAN_APPROVAL for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 4: Gate 1, reviewer rejects
 
@@ -111,7 +111,7 @@ bun run lab gates --question "What is the dose of Zorbex?" --approve n
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 5: Gate 2, reviewer approves
 
@@ -124,7 +124,7 @@ bun run lab gates --question "What is the dose of Cardioza?" --model nocite --ap
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_AFTER_HUMAN_APPROVAL for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 6: Gate 2, reviewer rejects
 
@@ -137,7 +137,7 @@ bun run lab gates --question "What is the dose of Cardioza?" --model nocite --ap
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 7: The run is saved, the reviewer is told, and it waits
 
@@ -150,7 +150,7 @@ bun run lab gates --question "What is the dose of Cardioza?" --model nocite --la
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: WAITING for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 8: The reviewer answers later and the run resumes
 
@@ -163,7 +163,7 @@ bun run lab gates --question "What is the dose of Cardioza?" --model nocite --la
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT_AFTER_HUMAN_APPROVAL for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 9: EDGE: withdrawn while the draft waited
 
@@ -176,7 +176,7 @@ bun run lab gates --question "What is the dose of Cardioza?" --model nocite --la
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_AT_SEND for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 10: Patient details in the question
 
@@ -189,7 +189,7 @@ bun run lab gates --demo
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: SENT for this case.
 
 **Fix if stuck:**
-Add a gate before every send that may be wrong.
+Add a gate before every send that can be wrong.
 
 ### Step 11: Approved in another country only
 
@@ -202,7 +202,7 @@ bun run lab gates --question "What is the dose of Dermalin?" --country DE --appr
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 12: Small talk
 
@@ -215,7 +215,7 @@ bun run lab gates --question "Hello there, can you help me today?" --approve n
 **Expect:** the run ends with a box that shows the result. The demo prints outcome: BLOCKED_BY_REVIEWER for this case.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 13: Run every case at once
 
@@ -226,7 +226,7 @@ bun run lab gates --demo
 **Expect:** every case above runs one after another, and each one prints its result.
 
 **Fix if stuck:**
-Ask: What should happen if nobody answers? Which way should the default go?
+Ask: What will happen if nobody answers? Which way does the default go?
 
 ### Step 14: Run the promise test
 
@@ -250,7 +250,7 @@ To see the test do its job, break the rule in PART 1 on purpose. The test must f
 
 | What you see | What it means | Fix |
 | --- | --- | --- |
-| The demo prints outcome: SENT_UNCHECKED on the NAIVE case | No gate ran, so the uncited reply was sent | Add a gate before every send that may be wrong |
+| The demo prints outcome: SENT_UNCHECKED on the NAIVE case | No gate ran, so the uncited reply was sent | Add a gate before every send that can be wrong |
 | The gate prints a box with Reason and Draft | The person sees what the model wrote | Read the reason first, then approve or reject |
 | A reply is sent with --approve y and no one read it | The answer was typed in advance, not read | Use a real person's answer for the gate |
 
@@ -264,7 +264,7 @@ The code that draws the screen is in `show/`. You can skip it.
 
 ## 5. Self-Check
 
-**Question:** What should happen if nobody answers? Which way should the default go?
+**Question:** What will happen if nobody answers? Which way does the default go?
 
 **Answer:** Stop the run at the gate. A person says yes or no, and the demo prints the outcome.
 

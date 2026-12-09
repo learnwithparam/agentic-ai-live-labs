@@ -1,6 +1,6 @@
 # Withdrawn documents and the cache
 
-Each example asks one question twice. In between, a document may be withdrawn, which means the company took it back. Use --withdraw to withdraw it after the first answer. Use --late to withdraw it while the second answer is made.
+Each example asks one question twice. In between, a document can be withdrawn, which means the company took it back. Use --withdraw to withdraw it after the first answer. Use --late to withdraw it while the second answer is made.
 
 ## 1. Hook & Goal
 
@@ -38,7 +38,7 @@ Step through [Answer only from the label in force today](https://canvas.learnwit
 
 | Word | Meaning |
 | --- | --- |
-| withdrawn | The company took the document back, so no one may use it. |
+| withdrawn | The company took the document back, so no one can use it. |
 | cache | A store of saved answers, so the next ask is faster. |
 | revoke | Make a saved answer stop working in every place. |
 
