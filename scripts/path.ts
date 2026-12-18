@@ -78,6 +78,7 @@ function renderIndex(): string {
     lines.push(`| [${path.name}](${path.id}.md) | ${path.forWho} | ${hoursText(path)} |`);
   }
   lines.push("", "Not sure? Start with Beginners. If you never code, start with Noobs.", "");
+  lines.push("Preparing for a security review? Use the [Governance path](governance.md).", "");
   lines.push("## All labs by track", "");
   for (const track of TRACKS) {
     lines.push(`### ${track.name}`, "", track.idea, "");

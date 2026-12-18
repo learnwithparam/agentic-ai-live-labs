@@ -12,6 +12,8 @@ Pick the path that matches you. Every path uses the same labs in a different ord
 
 Not sure? Start with Beginners. If you never code, start with Noobs.
 
+Preparing for a security review? Use the [Governance path](governance.md).
+
 ## All labs by track
 
 ### Foundations
